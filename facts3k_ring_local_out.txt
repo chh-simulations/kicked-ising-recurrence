@@ -1,0 +1,24 @@
+facts3k_ring_local.py
+
+S0. Gates
+[PASS] S0a cyclotomic polynomials over F_2: Phi_1, Phi_3, Phi_5, Phi_7, Phi_9 as integers: got [3, 7, 31, 127, 73], expected [3, 7, 31, 127, 73] (tol 0)
+[PASS] S0b the product of Phi_d over the divisors d of c is u^c + 1, odd c = 1 to 65: got 33, expected 33 (tol 0)
+[PASS] S0c o(d) divides 2^(2k) - 1, k the least exponent with 2^k = 1 or -1 modulo d, odd d = 5 to 129: got 63, expected 63 (tol 0)
+
+S1. The factor at u = 1
+[PASS] S1a order of M over F_2[u]/((u + 1)^(2^w)) is exactly 3 * 2^max(w-1, 0), w = 0 to 7: got [True, True, True, True, True, True, True, True], expected [True, True, True, True, True, True, True, True] (tol 0)
+[PASS] S1b the trace minus 1 has valuation 2: (T + 1)^(2^(w-1)) = 0 and (T + 1)^(2^(w-1) - 1) is not 0, w = 2 to 7: got [(False, True), (False, True), (False, True), (False, True), (False, True), (False, True)], expected [(False, True), (False, True), (False, True), (False, True), (False, True), (False, True)] (tol 0)
+
+S2. The factor at the primitive cube roots of unity
+[PASS] S2a order of M over F_2[u]/((u^2 + u + 1)^(2^w)) is exactly 2^(w+1), w = 0 to 6: got [True, True, True, True, True, True, True], expected [True, True, True, True, True, True, True] (tol 0)
+[PASS] S2b the trace has valuation 1: T^(2^w) = 0 and T^(2^w - 1) is not 0, w = 0 to 6: got [(False, True), (False, True), (False, True), (False, True), (False, True), (False, True), (False, True)], expected [(False, True), (False, True), (False, True), (False, True), (False, True), (False, True), (False, True)] (tol 0)
+[PASS] S2c (M + 1)^2 = T M, w = 0 to 6: got [True, True, True, True, True, True, True], expected [True, True, True, True, True, True, True] (tol 0)
+
+S3. The factors at roots of unity of order d > 3
+      recorded: 57 cases (d odd from 5 to 33, w = 0 to 3, degree of Phi_d^(2^w) at most 160); o(d) for d = 5 to 33: [5, 9, 7, 31, 63, 17, 255, 513, 65, 2047, 1025, 511, 3277, 341, 33]
+[PASS] S3a order of M over F_2[u]/(Phi_d^(2^w)) is exactly 2^w * o(d) (number of cases): got 57, expected 57 (tol 0)
+
+S4. Statement C assembled from the local orders
+[PASS] S4a the least common multiple of the local orders over the divisors d of c equals the exact order of the ring matrix, C = 2 to 130: got 129, expected 129 (tol 0)
+
+SUMMARY: 10 PASS, 0 WARN, 0 FAIL   (138 s)

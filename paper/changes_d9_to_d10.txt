@@ -1,0 +1,108 @@
+changes_d9_to_d10.txt   written by patch_T3_paper_d10.py
+
+Paper: from draft 9 (md5 e512a4e63122dac7fb37937a27dbc98b) to draft 10 (md5 019dfecbbe320d77f7ca704a73430336).
+Supplement: from draft 9 (md5 adc1cb9b389f483bd7cf6a1c4726a168) to draft 10 (md5 0debd076b76ff1c4fe55175f07cb6c76); its reference list is that of the paper.
+A: the fifth audit, with the name of the finding. P: the public copy of the scripts. M: header, date and version.
+17 replacements in the paper, 7 in the supplement. Open marks left in the paper: 0.
+The reference list is in the order of first citation: unchanged.
+
+PAPER
+
+1. M (header of the file)
+   old: % T3_paper.tex   draft 9, 2 December 2026, prepared for J. Phys. A: Math. Theor. \n % Made by patch_T3_paper_d9.py from draft 8; the chain is build_T3_paper.py (draft 0), then the patches d1 to d9.
+   new: % T3_paper.tex   draft 10, 3 December 2026, prepared for J. Phys. A: Math. Theor. \n % Made by patch_T3_paper_d10.py from draft 9; the chain is build_T3_paper.py (draft 0), then the patches d1 to d10.
+
+2. M (the number of the version in the properties of the PDF)
+   old: \hypersetup{pdfsubject={Version 9 of 2 December 2026}}
+   new: \hypersetup{pdfsubject={Version 10 of 3 December 2026}}
+
+3. M (the date on the title page)
+   old: \date{2 December 2026\\[2pt]
+   new: \date{3 December 2026\\[2pt]
+
+4. A, L1 (introduction: the sentence with the rule for the phase was too long to be read aloud; it is now four sentences)
+   old: The phase at the recurrence follows from the trace of one step (Sec.~\ref{sec:phase}): $U_F^{\Trec(N)}$ is the identity if $N$ is odd or $3$ divides $N+1$, and otherwise it is $\bigl(\tfrac{3}{N+1}\bigr)(-i)^{\Trec(N)/2}$, which is $i$ or $-i$, with the Jacobi symbol $\bigl(\tfrac{3}{N+1}\bigr)$ equal to $1$ if $N+1\equiv\pm1$ and to $-1$ if $N+1\equiv\pm5$ modulo $12$ (Theorem~\ref{thm:phase}); on the ring $U_C^{L(C)}=e^{3\pi i\,CL(C)/4}$ (Theorem~\ref{thm:phasering}).
+   new: The phase at the recurrence follows from the trace of one step (Sec.~\ref{sec:phase}). By Theorem~\ref{thm:phase}, $U_F^{\Trec(N)}$ is the identity if $N$ is odd or $3$ divides $N+1$, and otherwise it is $\bigl(\tfrac{3}{N+1}\bigr)(-i)^{\Trec(N)/2}$, which is $i$ or $-i$. The Jacobi symbol $\bigl(\tfrac{3}{N+1}\bigr)$ is $1$ if $N+1\equiv\pm1$ and $-1$ if $N+1\equiv\pm5$ modulo $12$. On the ring $U_C^{L(C)}=e^{3\pi i\,CL(C)/4}$ (Theorem~\ref{thm:phasering}).
+
+5. A, I1 (scope: the phase for g = 0 is stated in Sec. 3, so it is excepted here)
+   old: The phase at the recurrence is determined for the chain \eqref{eq:model} and the ring \eqref{eq:ring}, and not for the other fields of Sec.~\ref{sec:other}.
+   new: The phase at the recurrence is determined for the chain \eqref{eq:model} and the ring \eqref{eq:ring}, and for $g=0$ (Sec.~\ref{sec:related}); for the other fields of Sec.~\ref{sec:other} it is not.
+
+6. A, E2 (after Theorem 7: the order of the factors; the string stands on the left, as in the proof of part (b))
+   old: The operator for $g=3\pi/4$ is, up to a phase, that for $g=\pi/4$ times the Pauli string $\prod_jX_j$; this string commutes with $Q$
+   new: The operator for $g=3\pi/4$ is, up to a phase, the product $\bigl(\prod_jX_j\bigr)U_F$ of the Pauli string $\prod_jX_j$ and the operator $U_F$ for $g=\pi/4$, in this order; this string commutes with $Q$
+
+7. A, G3 (relation to earlier work, the rule sigma: why the maximal cycle length of the paper of 1984 is the order of the matrix)
+   old: the proof is said there to be simple and is not given.
+   new: the proof is said there to be simple and is not given. For an invertible linear map of a finite vector space the maximal cycle length is the order of the map, because there is a vector that a polynomial in the map sends to zero only if that polynomial in the map is zero.
+
+8. A, G2 (relation to earlier work, the chain with g = 0: the step from the remark on the total spin to the least period also uses the reflection)
+   old: is $N$ if $N+1$ divides $t$ and zero otherwise; it follows that no power of $T$ below the $2(N+1)$-th is a multiple of the identity.
+   new: is $N$ if $N+1$ divides $t$ and zero otherwise. A power of $T$ that is a multiple of the identity leaves this expectation at $N$, so its exponent is a multiple of $N+1$; and $T^{N+1}$, being the reflection, is not a multiple of the identity for $N\ge2$. It follows that no power of $T$ below the $2(N+1)$-th is a multiple of the identity.
+
+9. A, U1, L2 (the same paragraph: the phase for g = 0 had no reason; the appendix of Ref. [13] fixes the power N+1 up to a phase, and the reality of the matrices fixes the rest)
+   old: For $g=0$ the period of Theorem~\ref{thm:G}(a) is therefore in that paper in substance, and \eqref{eq:g0} adds the phase: $U_F^{2(N+1)}=(-i)^{(N+1)^2}$.
+   new: For $g=0$ the period of Theorem~\ref{thm:G}(a) is therefore in that paper in substance. The phase can be added. The proof in his appendix determines $T^{N+1}$ through its action on the operators $X_j$ and $Z_j$, that is, up to a phase. The matrices of $T$ and of the reflection are real, so this phase is $1$ or $-1$ and $T^{2(N+1)}$ is the identity. With \eqref{eq:g0} one obtains $U_F^{2(N+1)}=(-i)^{(N+1)^2}$ for $g=0$.
+
+10. A, G1 (after Corollary 3: why the vectors of the embedding are sent to vectors of the same kind)
+   old: which acts on their entries at the sites $1,\dots,N$ as $1+A$. So $M$ is the restriction
+   new: which acts on their entries at the sites $1,\dots,N$ as $1+A$. Indeed, the multiplication commutes with the reflection, and for such a vector $x$ the image has at the site $0$ the entry $x_{-1}+x_0+x_1=2x_1=0$ and at the site $N+1$ the entry $x_N+x_{N+1}+x_{N+2}=2x_N=0$, because $x_{N+2}=x_{-N}=x_N$. So $M$ is the restriction
+
+11. A, E1, I3 (proof of Theorem 7(a): the matrix M_0 is the matrix of Ref. [13] entry for entry; what is exchanged is the order of the two parts of the vectors)
+   old: (a) Let $M_0=\begin{pmatrix}A&1\\1&0\end{pmatrix}$; with the two halves of the coordinates exchanged it is the matrix of Eq.~(9) of Ref.~\cite{Raussendorf}. As in Lemma~\ref{lem:cyclic}, with $B=A$, it is cyclic with minimal polynomial
+   new: (a) Let $M_0=\begin{pmatrix}A&1\\1&0\end{pmatrix}$. Entry for entry it is the matrix of Eq.~(9) of Ref.~\cite{Raussendorf}, which acts there on vectors written with the $z$ part first; the Hadamard gates that relate $U_F$ to $T$ exchange the two parts. As in Lemma~\ref{lem:cyclic}, with $B=A$, the matrix $M_0$ is cyclic with minimal polynomial
+
+12. A, U4 (section on the checks: the archive also lists the checks made without a dated prediction)
+   old: these predictions are in the same archive.
+   new: these predictions are in the same archive, with a list of the checks that were made without one.
+
+13. M (section on the checks: five audits)
+   old: The findings of the four audits, of two reviews
+   new: The findings of the five audits, of two reviews
+
+14. A, I1 (open question 2: the phase for g = 0 is given in Sec. 3)
+   old: Section~\ref{sec:phase} gives the phase at the recurrence for the chain \eqref{eq:model} and the ring \eqref{eq:ring}. For the other fields
+   new: Section~\ref{sec:phase} gives the phase at the recurrence for the chain \eqref{eq:model} and the ring \eqref{eq:ring}, and Sec.~\ref{sec:related} gives it for $g=0$. For the other fields
+
+15. P, A, U2 (data availability statement: the repository beside the Zenodo record; the statement supposes that the record is published with these files)
+   old: They are openly available at Zenodo, \href{https://doi.org/10.5281/zenodo.24726489}{doi:10.5281/zenodo.24726489}. The checks are listed
+   new: They are openly available at Zenodo, \href{https://doi.org/10.5281/zenodo.24726489}{doi:10.5281/zenodo.24726489}, and the same files are kept in the repository \url{https://github.com/chh-simulations/kicked-ising-recurrence}. The checks are listed
+
+16. A, U5 (AI disclosure statement: five audits, and what has not been audited)
+   old: Four such audits were made: of the first version of the proofs, of the first draft of this paper, of the corrections that followed, and of the seventh draft, where the subject was what had been written after the third audit. The findings and the outcome of each are in the archive; the report of the fourth names what it did not check. The corrections that answer the fourth audit, and the changes of the ninth draft, which followed a second review and the reading of two sources, were checked by scripts and have not been audited again.
+   new: Five such audits were made. The first three were of the first version of the proofs, of the first draft of this paper and of the corrections that followed. The fourth was of the seventh draft, where the subject was what had been written after the third audit. The fifth was of the ninth draft, where the subject was every change made after the seventh: the answers to the fourth audit and to a second review, and what is said of two sources that had then been read in full. The findings and the outcome of each are in the archive; the reports of the fourth and of the fifth name what they did not check. The corrections that answer the fifth audit were checked by scripts and have not been audited again.
+
+17. A, U3 (AI disclosure statement: the form of Theorem 9 with the Jacobi symbol is that of the second agent)
+   old: In the sessions the same rule had been found and proved before the report of that agent arrived; the proof of Theorem~\ref{thm:free} was written after it.
+   new: In the sessions the same rule had been found and proved, in another form, before the report of that agent arrived; the form of Theorem~\ref{thm:phase} with the Jacobi symbol is the one that agent gave. The proof of Theorem~\ref{thm:free} was written after its report.
+
+SUPPLEMENT
+
+S1. M (header of the file)
+   old: % T3_supplement.tex   supplementary material to T3_paper.tex, draft 9, 2 December 2026
+   new: % T3_supplement.tex   supplementary material to T3_paper.tex, draft 10, 3 December 2026
+
+S2. A, I2 (header of the file: the patches that changed it)
+   old: and changed by patch_T3_paper_d7.py.
+   new: and changed by the patches d7 to d10.
+
+S3. M (title page)
+   old: \date{2 December 2026}
+   new: \date{3 December 2026}
+
+S4. P (where the scripts are: the repository beside the Zenodo record)
+   old: which also holds their outputs and the dated predictions written before the runs.
+   new: which also holds their outputs and the dated predictions written before the runs. The same files are kept in the repository \url{https://github.com/chh-simulations/kicked-ising-recurrence}.
+
+S5. M (five auditors, with the folder of the fifth)
+   old: The four auditors and the second AI agent named in the paper wrote programs of their own, which are in the archive (the folders \texttt{audit/auditor\_files} to \texttt{audit/auditor4\_files} and
+   new: The five auditors and the second AI agent named in the paper wrote programs of their own, which are in the archive (the folders \texttt{audit/auditor\_files} to \texttt{audit/auditor5\_files} and
+
+S6. M (the item on the audits)
+   old: \item The findings of the four audits were recomputed before the text was changed; the scripts are \texttt{facts3n}, \texttt{facts3p}, \texttt{facts3o} and \texttt{facts3y}.
+   new: \item The findings of the five audits were recomputed before the text was changed; the scripts are \texttt{facts3n}, \texttt{facts3p}, \texttt{facts3o}, \texttt{facts3y} and \texttt{facts4a}.
+
+S7. A (a new item: the checks made with the gate of the fifth audit)
+   old: none led to the correction of a statement (\texttt{facts3z} Z7). \n \end{itemize}
+   new: none led to the correction of a statement (\texttt{facts3z} Z7). \n \item The findings of the fifth audit, of draft~9. The chain with $g=0$: the operator from its definition against the circuit of Eq.~\eqref{P-eq:g0}, and its period and phase, for $N=2$ to $7$; the power $N+1$ of the transition function of Ref.~\cite{Raussendorf} against the reflection, in exact integer arithmetic, for $N=2$ to $8$, and on the state with all qubits in $|0\rangle$ for $N=9$ to $16$; the matrix of that function in both orders of the coordinates, for $N=2$ to $6$ (\texttt{facts4a} A1, A2). The operator for $g=3\pi/4$ as the product of $\prod_jX_j$ and $U_F$ in this order, for $N=2$ to $7$ (A3). The step added to the paragraph after Corollary~\ref{P-cor:chainring}, for $N=2$ to $64$ (A4). The greatest cycle length against the order of the matrix, over all states, for rings of $3$ to $9$ sites and chains of $2$ to $9$ sites (A6). \n \end{itemize}
+

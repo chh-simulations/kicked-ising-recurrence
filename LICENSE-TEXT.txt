@@ -1,0 +1,14 @@
+Licence of the text
+
+Everything in this repository that is not a program is licensed under the
+Creative Commons Attribution 4.0 International licence (CC BY 4.0):
+https://creativecommons.org/licenses/by/4.0/
+
+This covers the sources and the PDF files of the paper and of its supplement,
+the lists of changes, the files of predictions, the outputs of the programs,
+and the reports and outcome files of the audits.
+
+Copyright (c) 2026 Plamen Stoychev.
+
+The programs (files ending in .py and .sh) are under the MIT licence; see the
+file LICENSE.

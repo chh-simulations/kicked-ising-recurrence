@@ -1,0 +1,73 @@
+facts3s_partners_gate.py   python 3.13.18
+
+N1  the polynomials G_d, the orders o(d) and the partners, odd d from 5 to 129
+[PASS] N1a G_d has degree phi(d), is squarefree and has no root 0 (number of d): got 63, expected 63 (tol 0)
+[PASS] N1b l^D(d) = 1 modulo G_d, D(d) from the stored table, so that the order o(d) divides D(d) (number of d): got 63, expected 63 (tol 0)
+[PASS] N1c [P1] for odd p = 5..129 the least common multiple of o(d) over the divisors d > 3 of p is D(p) (number of p): got 63, expected 63 (tol 0)
+[PASS] N1d o(d) for d = 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33 (the values printed by facts3b): got [5, 9, 7, 31, 63, 17, 255, 513, 65, 2047, 1025, 511, 3277, 341, 33], expected [5, 9, 7, 31, 63, 17, 255, 513, 65, 2047, 1025, 511, 3277, 341, 33] (tol 0)
+[PASS] N1e the roots of G_d by their exact orders: the multiplicities add up to phi(d), and the least common multiple of the orders is o(d) (number of d): got (63, 63), expected (63, 63) (tol 0)
+      partners of 5, 7, 9, 15, 17, 31, 33: 5: [(5, 4)], 7: [(9, 6)], 9: [(7, 6)], 15: [(17, 8)], 17: [(15, 8), (17, 8)], 31: [(11, 10), (31, 20)], 33: [(33, 20)]
+      largest number of partners of one d: 3 (d = 63); largest o(d): 36028797018963967 (d = 121)
+
+N2  the suborder of 2 on partners
+[PASS] N2a [P2] every partner n of d has the suborder of d, for odd d = 5..129 (pairs with another suborder): got [], expected [] (tol 0)
+[PASS] N2b hence every partner divides 2^(2r) - 1, r the suborder of d (pairs that do not): got [], expected [] (tol 0)
+[PASS] N2c Remark 1 of the paper: o(d) divides 2^(2r) - 1 (number of d): got 63, expected 63 (tol 0)
+      note: P2 was written for odd d up to 257; the stored table ends at 129, so the test covers 5..129 here and the vertices 255 and 257 in N3
+
+N3  the level sets V_1 to V_8 and the labels, against the text layer of Figure 1 of Zaidenberg
+[PASS] N3a the text layer of Figure 1 is found between "(V1)" and "Figure 1.": got (1, True, True), expected (1, True, True) (tol 0)
+[PASS] N3b [P3] the odd n with suborder r, r = 1..8, are the vertices of V_r in the text layer of the figure: got [[1, 3], [5], [7, 9], [15, 17], [11, 31, 33], [13, 21, 63, 65], [43, 127, 129], [51, 85, 255, 257]], expected [[1, 3], [5], [7, 9], [15, 17], [11, 31, 33], [13, 21, 63, 65], [43, 127, 129], [51, 85, 255, 257]] (tol 0)
+[PASS] N3c these sets, as predicted on the board: got [[1, 3], [5], [7, 9], [15, 17], [11, 31, 33], [13, 21, 63, 65], [43, 127, 129], [51, 85, 255, 257]], expected [[1, 3], [5], [7, 9], [15, 17], [11, 31, 33], [13, 21, 63, 65], [43, 127, 129], [51, 85, 255, 257]] (tol 0)
+[PASS] N3d [P3] the labels of the computed edges of V_2 to V_8 (loops once) are the labels in the text layer: got [[4], [6], [8, 8], [10, 20, 20], [12, 12, 12, 12, 24], [14, 28, 28, 42, 56], [16, 16, 16, 32, 48, 64, 144]], expected [[4], [6], [8, 8], [10, 20, 20], [12, 12, 12, 12, 24], [14, 28, 28, 42, 56], [16, 16, 16, 32, 48, 64, 144]] (tol 0)
+[PASS] N3e [P4] at every vertex n of V_2 to V_8 the labels add up to phi(n); the labels are symmetric; no partner lies outside the level set (exceptions): got ([], [], []), expected ([], [], []) (tol 0)
+[PASS] N3g the computed edges with their labels are the 24 edges of V_2 to V_8 as read on the page image of Figure 1 (page 9 of the PDF; the image, not the text layer, shows which vertices an edge joins): got {(5, 5): 4, (7, 9): 6, (15, 17): 8, (17, 17): 8, (11, 31): 10, (31, 31): 20, (33, 33): 20, (13, 63): 12, (21, 65): 12, (63, 63): 12, (63, 65): 12, (65, 65): 24, (43, 127): 28, (43, 129): 14, (127, 127): 56, (127, 129): 42, (129, 129): 28, (51, 85): 16, (51, 257): 16, (85, 255): 16, (85, 257): 32, (255, 255): 48, (255, 257): 64, (257, 257): 144}, expected {(5, 5): 4, (7, 9): 6, (15, 17): 8, (17, 17): 8, (11, 31): 10, (31, 31): 20, (33, 33): 20, (13, 63): 12, (63, 63): 12, (63, 65): 12, (65, 65): 24, (21, 65): 12, (127, 127): 56, (127, 129): 42, (43, 127): 28, (129, 129): 28, (43, 129): 14, (255, 255): 48, (255, 257): 64, (257, 257): 144, (85, 255): 16, (85, 257): 32, (51, 257): 16, (51, 85): 16} (tol 0)
+[PASS] N3f the vertices 1 and 3: G_1 = l^2 + l + 1 with two roots of order 3, and G_3 = (l + 1)^2: got (7, 5), expected (7, 5) (tol 0)
+      labels of V_7 and V_8: [14, 28, 28, 42, 56]  [16, 16, 16, 32, 48, 64, 144]
+
+N4  the fractal example of Poulsen Nautrup and Briegel: X_i -> X_(i-1) Z_i X_(i+1), Z_i -> X_(i-1) Y_i X_(i+1)
+[PASS] N4a [P5] M' c = c M_C with c = [[1, 1], [0, 1]], C = 3..130 (number of C): got 128, expected 128 (tol 0)
+[PASS] N4b [P5] the order of M' is the stored L(C), C = 3..130 (number of C): got 128, expected 128 (tol 0)
+[PASS] N4c L(C) exceeds 12 C at 94 of the 128 sizes, and L(2^k) = 3 . 2^(k-1) for k = 2..7: got (94, [6, 12, 24, 48, 96, 192]), expected (94, [6, 12, 24, 48, 96, 192]) (tol 0)
+
+Q1  M. Zaidenberg, arXiv:0706.2228v2
+[PASS] Q1a arXiv stamp, title and author: got 1, expected 1 (tol 0)
+[PASS] Q1b Definition 1.14 (partners) and the graph, after a suggestion of D. Zagier: got (1, 1, 1), expected (1, 1, 1) (tol 0)
+[PASS] Q1c the equation of partners: got 1, expected 1 (tol 0)
+[PASS] Q1d Proposition 1.15, credited to Zagier; the suborder is constant on components; the level sets divide 2^(2r) - 1: got (1, 1, 1), expected (1, 1, 1) (tol 0)
+[PASS] Q1e the figures were computed by Zagier; twelve level sets: got (1, 1), expected (1, 1) (tol 0)
+[PASS] Q1f the curve: got 1, expected 1 (tol 0)
+[PASS] Q1g what it says of Hunziker, Machiavelo and Park, and the two reference entries: got (1, 1, 1), expected (1, 1, 1) (tol 0)
+[PASS] Q1h words that do not occur: clifford, pauli, quantum, unitary: got [0, 0, 0, 0], expected [0, 0, 0, 0] (tol 0)
+
+Q2  K. Sutner, Complex Systems 13 (2001) 245-270
+[PASS] Q2a title, author, journal line: got (1, True), expected (1, True) (tol 0)
+[PASS] Q2b the subject: fixed and periodic boundary conditions; rules 150 and 90; four systems; the same polynomials: got (1, 1, 1), expected (1, 1, 1) (tol 0)
+[PASS] Q2c the order on a generalised eigenspace: the least power of two not below the exponent, times the period (the sentence, and the two phrases that follow within 120 characters): got (1, True, True), expected (1, True, True) (tol 0)
+[PASS] Q2d Theorem 4: the nilpotency index and the order of the regular part: got 1, expected 1 (tol 0)
+[PASS] Q2e words that do not occur: clifford, pauli, quantum, unitary: got [0, 0, 0, 0], expected [0, 0, 0, 0] (tol 0)
+
+Q3  R. Barua, S. Ramakrishnan, Theor. Comput. Sci. 154 (1996) 349-366 (a scan; its text layer has reading errors)
+[PASS] Q3a journal line and authors: got (1, 1, 1), expected (1, 1, 1) (tol 0)
+[PASS] Q3b Corollary 4.7, as the text layer has it (the page image has "n >= m" and "kernel of sigma+ on P_{m,n}"): got (1, 1), expected (1, 1) (tol 0)
+[PASS] Q3c words that do not occur: clifford, pauli, quantum, unitary: got [0, 0, 0, 0], expected [0, 0, 0, 0] (tol 0)
+
+Q4  H. Poulsen Nautrup, H. J. Briegel, arXiv:2312.13185v2
+[PASS] Q4a title, authors, arXiv stamp: got (1, 1), expected (1, 1) (tol 0)
+[PASS] Q4b Lemma 1 in full: got 1, expected 1 (tol 0)
+[PASS] Q4c the fractal example, Eq. (3): got (2, 1, 1), expected (2, 1, 1) (tol 0)
+[PASS] Q4d ring and boundaries; phases set aside: got (1, 1, 2), expected (1, 1, 2) (tol 0)
+[PASS] Q4e the word "Sutner" does not occur: got 0, expected 0 (tol 0)
+
+Q5  A. Bojic, arXiv:2611.33216v1
+[PASS] Q5a arXiv stamp; the subject is the first-order rule on a cycle; the order found: got (1, 1, 1), expected (1, 1, 1) (tol 0)
+[PASS] Q5b words that do not occur: Sutner, second-order, Clifford, Pauli: got [0, 0, 0, 0], expected [0, 0, 0, 0] (tol 0)
+
+Q6  J. Kantic, C. Qureshi, D. Panario, F. C. Legl, arXiv:2604.01548v1
+[PASS] Q6a arXiv stamp, title, the subject: got (1, 1, 1), expected (1, 1, 1) (tol 0)
+[PASS] Q6b words that do not occur: Sutner, Clifford, Pauli, Chebyshev: got [0, 0, 0, 0], expected [0, 0, 0, 0] (tol 0)
+
+Q7  W. Boyles, arXiv:2201.03452v5
+[PASS] Q7a arXiv stamp; the word "period" does not occur; the reference to Hunziker, Machiavelo and Park: got (1, 0, 1), expected (1, 0, 1) (tol 0)
+
+SUMMARY: 44 PASS, 0 WARN, 0 FAIL   [3 s]

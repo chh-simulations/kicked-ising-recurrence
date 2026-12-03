@@ -1,0 +1,171 @@
+facts3_t3_pred.py   python 3.13.18   numpy 2.5.3   NMAX = 128   workers = 2
+closed form: candidate_P of facts1_ki_recurrence.py, md5 c684c7083662a515a361c875cd193857
+
+S0  gates of the implementation
+[PASS] S0a product through BLAS = integer product (random matrices and powers of M); 61 cases; mismatches: got 0, expected 0 (tol 0)
+[PASS] S0b matrix of one step = [[1 + A, 1], [1, 0]], N = 2..130; 129 sizes; mismatches: got 0, expected 0 (tol 0)
+[PASS] S0c bit-parallel step with phases = tableau of one step, generators and random Paulis, 12 sizes; 4710 cases; mismatches: got 0, expected 0 (tol 0)
+[PASS] S0d tableau of one step = dense conjugation by U_F on every generator, N = 2..6: got True, expected True (tol 0)
+[PASS] S0e dense T_rec, N = 2..10, against the values quoted from arXiv:2610.17137v1: got [8, 12, 10, 48, 18, 24, 56, 60, 62], expected [8, 12, 10, 48, 18, 24, 56, 60, 62] (tol 0)
+[PASS] S0f brute force with phases (path C), N = 2..10, against the same values: got [8, 12, 10, 48, 18, 24, 56, 60, 62], expected [8, 12, 10, 48, 18, 24, 56, 60, 62] (tol 0)
+
+S1  table: N, v, q, P, T_rec, T_rec/P, R, factorisation of P
+       2  0    3  P = 4  T_rec = 8  ratio 2  R = Q  [2^2]
+       3  2    1  P = 12  T_rec = 12  ratio 1  R = 1  [2^2 * 3]
+       4  0    5  P = 10  T_rec = 10  ratio 1  R = 1  [2 * 5]
+       5  1    3  P = 24  T_rec = 48  ratio 2  R = Q  [2^3 * 3]
+       6  0    7  P = 18  T_rec = 18  ratio 1  R = 1  [2 * 3^2]
+       7  3    1  P = 24  T_rec = 24  ratio 1  R = 1  [2^3 * 3]
+       8  0    9  P = 28  T_rec = 56  ratio 2  R = Q  [2^2 * 7]
+       9  1    5  P = 60  T_rec = 60  ratio 1  R = 1  [2^2 * 3 * 5]
+      10  0   11  P = 62  T_rec = 62  ratio 1  R = 1  [2 * 31]
+      11  2    3  P = 48  T_rec = 96  ratio 2  R = Q  [2^4 * 3]
+      12  0   13  P = 126  T_rec = 126  ratio 1  R = 1  [2 * 3^2 * 7]
+      13  1    7  P = 36  T_rec = 36  ratio 1  R = 1  [2^2 * 3^2]
+      14  0   15  P = 340  T_rec = 680  ratio 2  R = Q  [2^2 * 5 * 17]
+      15  4    1  P = 48  T_rec = 48  ratio 1  R = 1  [2^4 * 3]
+      16  0   17  P = 510  T_rec = 510  ratio 1  R = 1  [2 * 3 * 5 * 17]
+      17  1    9  P = 168  T_rec = 336  ratio 2  R = Q  [2^3 * 3 * 7]
+      18  0   19  P = 1026  T_rec = 1026  ratio 1  R = 1  [2 * 3^3 * 19]
+      19  2    5  P = 120  T_rec = 120  ratio 1  R = 1  [2^3 * 3 * 5]
+      20  0   21  P = 2340  T_rec = 4680  ratio 2  R = Q  [2^2 * 3^2 * 5 * 13]
+      21  1   11  P = 372  T_rec = 372  ratio 1  R = 1  [2^2 * 3 * 31]
+      22  0   23  P = 4094  T_rec = 4094  ratio 1  R = 1  [2 * 23 * 89]
+      23  3    3  P = 96  T_rec = 192  ratio 2  R = Q  [2^5 * 3]
+      24  0   25  P = 2050  T_rec = 2050  ratio 1  R = 1  [2 * 5^2 * 41]
+      25  1   13  P = 252  T_rec = 252  ratio 1  R = 1  [2^2 * 3^2 * 7]
+      26  0   27  P = 2044  T_rec = 4088  ratio 2  R = Q  [2^2 * 7 * 73]
+      27  2    7  P = 72  T_rec = 72  ratio 1  R = 1  [2^3 * 3^2]
+      28  0   29  P = 6554  T_rec = 6554  ratio 1  R = 1  [2 * 29 * 113]
+      29  1   15  P = 2040  T_rec = 4080  ratio 2  R = Q  [2^3 * 3 * 5 * 17]
+      30  0   31  P = 682  T_rec = 682  ratio 1  R = 1  [2 * 11 * 31]
+      31  5    1  P = 96  T_rec = 96  ratio 1  R = 1  [2^5 * 3]
+      32  0   33  P = 4092  T_rec = 8184  ratio 2  R = Q  [2^2 * 3 * 11 * 31]
+      33  1   17  P = 1020  T_rec = 1020  ratio 1  R = 1  [2^2 * 3 * 5 * 17]
+      34  0   35  P = 8190  T_rec = 8190  ratio 1  R = 1  [2 * 3^2 * 5 * 7 * 13]
+      35  2    9  P = 336  T_rec = 672  ratio 2  R = Q  [2^4 * 3 * 7]
+      36  0   37  P = 7182  T_rec = 7182  ratio 1  R = 1  [2 * 3^3 * 7 * 19]
+      37  1   19  P = 2052  T_rec = 2052  ratio 1  R = 1  [2^2 * 3^3 * 19]
+      38  0   39  P = 16380  T_rec = 32760  ratio 2  R = Q  [2^2 * 3^2 * 5 * 7 * 13]
+      39  3    5  P = 240  T_rec = 240  ratio 1  R = 1  [2^4 * 3 * 5]
+      40  0   41  P = 2097150  T_rec = 2097150  ratio 1  R = 1  [2 * 3 * 5^2 * 11 * 31 * 41]
+      41  1   21  P = 4680  T_rec = 9360  ratio 2  R = Q  [2^3 * 3^2 * 5 * 13]
+      42  0   43  P = 32766  T_rec = 32766  ratio 1  R = 1  [2 * 3 * 43 * 127]
+      43  2   11  P = 744  T_rec = 744  ratio 1  R = 1  [2^3 * 3 * 31]
+      44  0   45  P = 92820  T_rec = 185640  ratio 2  R = Q  [2^2 * 3 * 5 * 7 * 13 * 17]
+      45  1   23  P = 24564  T_rec = 24564  ratio 1  R = 1  [2^2 * 3 * 23 * 89]
+      46  0   47  P = 16777214  T_rec = 16777214  ratio 1  R = 1  [2 * 47 * 178481]
+      47  4    3  P = 192  T_rec = 384  ratio 2  R = Q  [2^6 * 3]
+      48  0   49  P = 4194306  T_rec = 4194306  ratio 1  R = 1  [2 * 3^2 * 43 * 5419]
+      49  1   25  P = 12300  T_rec = 12300  ratio 1  R = 1  [2^2 * 3 * 5^2 * 41]
+      50  0   51  P = 262140  T_rec = 524280  ratio 2  R = Q  [2^2 * 3 * 5 * 17 * 257]
+      51  2   13  P = 504  T_rec = 504  ratio 1  R = 1  [2^3 * 3^2 * 7]
+      52  0   53  P = 134217730  T_rec = 134217730  ratio 1  R = 1  [2 * 5 * 53 * 157 * 1613]
+      53  1   27  P = 12264  T_rec = 24528  ratio 2  R = Q  [2^3 * 3 * 7 * 73]
+      54  0   55  P = 51150  T_rec = 51150  ratio 1  R = 1  [2 * 3 * 5^2 * 11 * 31]
+      55  3    7  P = 144  T_rec = 144  ratio 1  R = 1  [2^4 * 3^2]
+      56  0   57  P = 1048572  T_rec = 2097144  ratio 2  R = Q  [2^2 * 3^3 * 7 * 19 * 73]
+      57  1   29  P = 39324  T_rec = 39324  ratio 1  R = 1  [2^2 * 3 * 29 * 113]
+      58  0   59  P = 1073741822  T_rec = 1073741822  ratio 1  R = 1  [2 * 233 * 1103 * 2089]
+      59  2   15  P = 4080  T_rec = 8160  ratio 2  R = Q  [2^4 * 3 * 5 * 17]
+      60  0   61  P = 2147483646  T_rec = 2147483646  ratio 1  R = 1  [2 * 3^2 * 7 * 11 * 31 * 151 * 331]
+      61  1   31  P = 4092  T_rec = 4092  ratio 1  R = 1  [2^2 * 3 * 11 * 31]
+      62  0   63  P = 16380  T_rec = 32760  ratio 2  R = Q  [2^2 * 3^2 * 5 * 7 * 13]
+      63  6    1  P = 192  T_rec = 192  ratio 1  R = 1  [2^6 * 3]
+      64  0   65  P = 8190  T_rec = 8190  ratio 1  R = 1  [2 * 3^2 * 5 * 7 * 13]
+      65  1   33  P = 8184  T_rec = 16368  ratio 2  R = Q  [2^3 * 3 * 11 * 31]
+      66  0   67  P = 17179869186  T_rec = 17179869186  ratio 1  R = 1  [2 * 3^2 * 67 * 683 * 20857]
+      67  2   17  P = 2040  T_rec = 2040  ratio 1  R = 1  [2^3 * 3 * 5 * 17]
+      68  0   69  P = 5592404  T_rec = 11184808  ratio 2  R = Q  [2^2 * 23 * 89 * 683]
+      69  1   35  P = 16380  T_rec = 16380  ratio 1  R = 1  [2^2 * 3^2 * 5 * 7 * 13]
+      70  0   71  P = 68719476734  T_rec = 68719476734  ratio 1  R = 1  [2 * 31 * 71 * 127 * 122921]
+      71  3    9  P = 672  T_rec = 1344  ratio 2  R = Q  [2^5 * 3 * 7]
+      72  0   73  P = 524286  T_rec = 524286  ratio 1  R = 1  [2 * 3^3 * 7 * 19 * 73]
+      73  1   37  P = 14364  T_rec = 14364  ratio 1  R = 1  [2^2 * 3^3 * 7 * 19]
+      74  0   75  P = 4299165700  T_rec = 8598331400  ratio 2  R = Q  [2^2 * 5^2 * 17 * 41 * 61681]
+      75  2   19  P = 4104  T_rec = 4104  ratio 1  R = 1  [2^3 * 3^3 * 19]
+      76  0   77  P = 2147483646  T_rec = 2147483646  ratio 1  R = 1  [2 * 3^2 * 7 * 11 * 31 * 151 * 331]
+      77  1   39  P = 32760  T_rec = 65520  ratio 2  R = Q  [2^3 * 3^2 * 5 * 7 * 13]
+      78  0   79  P = 1099511627778  T_rec = 1099511627778  ratio 1  R = 1  [2 * 3^2 * 2731 * 22366891]
+      79  4    5  P = 480  T_rec = 480  ratio 1  R = 1  [2^5 * 3 * 5]
+      80  0   81  P = 536870908  T_rec = 1073741816  ratio 2  R = Q  [2^2 * 7 * 73 * 262657]
+      81  1   41  P = 4194300  T_rec = 4194300  ratio 1  R = 1  [2^2 * 3 * 5^2 * 11 * 31 * 41]
+      82  0   83  P = 4398046511102  T_rec = 4398046511102  ratio 1  R = 1  [2 * 13367 * 164511353]
+      83  2   21  P = 9360  T_rec = 18720  ratio 2  R = Q  [2^4 * 3^2 * 5 * 13]
+      84  0   85  P = 131070  T_rec = 131070  ratio 1  R = 1  [2 * 3 * 5 * 17 * 257]
+      85  1   43  P = 65532  T_rec = 65532  ratio 1  R = 1  [2^2 * 3 * 43 * 127]
+      86  0   87  P = 3518651970356  T_rec = 7037303940712  ratio 2  R = Q  [2^2 * 17 * 29 * 113 * 15790321]
+      87  3   11  P = 1488  T_rec = 1488  ratio 1  R = 1  [2^4 * 3 * 31]
+      88  0   89  P = 8388606  T_rec = 8388606  ratio 1  R = 1  [2 * 3 * 23 * 89 * 683]
+      89  1   45  P = 185640  T_rec = 371280  ratio 2  R = Q  [2^3 * 3 * 5 * 7 * 13 * 17]
+      90  0   91  P = 33554430  T_rec = 33554430  ratio 1  R = 1  [2 * 3^2 * 5 * 7 * 13 * 17 * 241]
+      91  2   23  P = 49128  T_rec = 49128  ratio 1  R = 1  [2^3 * 3 * 23 * 89]
+      92  0   93  P = 4194300  T_rec = 8388600  ratio 2  R = Q  [2^2 * 3 * 5^2 * 11 * 31 * 41]
+      93  1   47  P = 100663284  T_rec = 100663284  ratio 1  R = 1  [2^2 * 3 * 47 * 178481]
+      94  0   95  P = 137438953470  T_rec = 137438953470  ratio 1  R = 1  [2 * 3^3 * 5 * 7 * 13 * 19 * 37 * 73 * 109]
+      95  5    3  P = 384  T_rec = 768  ratio 2  R = Q  [2^7 * 3]
+      96  0   97  P = 33554434  T_rec = 33554434  ratio 1  R = 1  [2 * 97 * 257 * 673]
+      97  1   49  P = 8388612  T_rec = 8388612  ratio 1  R = 1  [2^2 * 3^2 * 43 * 5419]
+      98  0   99  P = 4325244  T_rec = 8650488  ratio 2  R = Q  [2^2 * 3 * 7 * 11 * 31 * 151]
+      99  2   25  P = 24600  T_rec = 24600  ratio 1  R = 1  [2^3 * 3 * 5^2 * 41]
+     100  0  101  P = 2251799813685250  T_rec = 2251799813685250  ratio 1  R = 1  [2 * 5^3 * 41 * 101 * 8101 * 268501]
+     101  1   51  P = 524280  T_rec = 1048560  ratio 2  R = Q  [2^3 * 3 * 5 * 17 * 257]
+     102  0  103  P = 4503599627370498  T_rec = 4503599627370498  ratio 1  R = 1  [2 * 3^2 * 307 * 2857 * 6529 * 43691]
+     103  3   13  P = 1008  T_rec = 1008  ratio 1  R = 1  [2^4 * 3^2 * 7]
+     104  0  105  P = 67108860  T_rec = 134217720  ratio 2  R = Q  [2^2 * 3^2 * 5 * 7 * 13 * 17 * 241]
+     105  1   53  P = 805306380  T_rec = 805306380  ratio 1  R = 1  [2^2 * 3 * 5 * 53 * 157 * 1613]
+     106  0  107  P = 18014398509481982  T_rec = 18014398509481982  ratio 1  R = 1  [2 * 6361 * 69431 * 20394401]
+     107  2   27  P = 24528  T_rec = 49056  ratio 2  R = Q  [2^4 * 3 * 7 * 73]
+     108  0  109  P = 45812984490  T_rec = 45812984490  ratio 1  R = 1  [2 * 3^2 * 5 * 7 * 13 * 19 * 37 * 73 * 109]
+     109  1   55  P = 102300  T_rec = 102300  ratio 1  R = 1  [2^2 * 3 * 5^2 * 11 * 31]
+     110  0  111  P = 274877906940  T_rec = 549755813880  ratio 2  R = Q  [2^2 * 3^3 * 5 * 7 * 13 * 19 * 37 * 73 * 109]
+     111  4    7  P = 288  T_rec = 288  ratio 1  R = 1  [2^5 * 3^2]
+     112  0  113  P = 178956970  T_rec = 178956970  ratio 1  R = 1  [2 * 5 * 29 * 43 * 113 * 127]
+     113  1   57  P = 2097144  T_rec = 4194288  ratio 2  R = Q  [2^3 * 3^3 * 7 * 19 * 73]
+     114  0  115  P = 11728124029610  T_rec = 11728124029610  ratio 1  R = 1  [2 * 5 * 23 * 89 * 397 * 683 * 2113]
+     115  2   29  P = 78648  T_rec = 78648  ratio 1  R = 1  [2^3 * 3 * 29 * 113]
+     116  0  117  P = 67108860  T_rec = 134217720  ratio 2  R = Q  [2^2 * 3^2 * 5 * 7 * 13 * 17 * 241]
+     117  1   59  P = 6442450932  T_rec = 6442450932  ratio 1  R = 1  [2^2 * 3 * 233 * 1103 * 2089]
+     118  0  119  P = 25669142010  T_rec = 25669142010  ratio 1  R = 1  [2 * 3^2 * 5 * 17 * 97 * 257 * 673]
+     119  3   15  P = 8160  T_rec = 16320  ratio 2  R = Q  [2^5 * 3 * 5 * 17]
+     120  0  121  P = 72057594037927934  T_rec = 72057594037927934  ratio 1  R = 1  [2 * 23 * 31 * 89 * 881 * 3191 * 201961]
+     121  1   61  P = 4294967292  T_rec = 4294967292  ratio 1  R = 1  [2^2 * 3^2 * 7 * 11 * 31 * 151 * 331]
+     122  0  123  P = 4398046511100  T_rec = 8796093022200  ratio 2  R = Q  [2^2 * 3 * 5^2 * 11 * 17 * 31 * 41 * 61681]
+     123  2   31  P = 8184  T_rec = 8184  ratio 1  R = 1  [2^3 * 3 * 11 * 31]
+     124  0  125  P = 2251799813685250  T_rec = 2251799813685250  ratio 1  R = 1  [2 * 5^3 * 41 * 101 * 8101 * 268501]
+     125  1   63  P = 32760  T_rec = 65520  ratio 2  R = Q  [2^3 * 3^2 * 5 * 7 * 13]
+     126  0  127  P = 32766  T_rec = 32766  ratio 1  R = 1  [2 * 3 * 43 * 127]
+     127  7    1  P = 384  T_rec = 384  ratio 1  R = 1  [2^7 * 3]
+     128  0  129  P = 65532  T_rec = 131064  ratio 2  R = Q  [2^2 * 3 * 43 * 127]
+
+S2  regression on N = 2..64 against the record of 24 November (facts1_out.txt)
+[PASS] S2a sizes found in the record: got 63, expected 63 (tol 0)
+[PASS] S2b P and T_rec of this run equal the record, N = 2..64; mismatches: got 0, expected 0 (tol 0)
+
+S3  exactness of P and T_rec, N = 2..128
+[PASS] S3a path B: C^P has identity bits; sizes where it has not: got 0, expected 0 (tol 0)
+[PASS] S3b path B: C^(P/p) has not identity bits for every prime p of P; sizes where minimality fails: got 0, expected 0 (tol 0)
+[PASS] S3c every prime in the factorisation of the verified multiple E is below the bound of the deterministic primality test; sizes where not: got 0, expected 0 (tol 0)
+      recorded: largest prime used 28059810762433; largest E has 111 bits
+[PASS] S3d phases of C^P on the generators are signs, and (C^P)^2 is the identity with phases; sizes where not: got 0, expected 0 (tol 0)
+[PASS] S3e brute force (path C) gives the same P and T_rec for the 77 sizes with T_rec <= 100000; mismatches: got 0, expected 0 (tol 0)
+      recorded: of these, sizes in 65..128: [65, 67, 69, 71, 73, 75, 77, 79, 83, 85, 87, 91, 95, 99, 103, 107, 111, 115, 119, 123, 125, 126, 127]
+
+S4  the predictions of 24 November on N = 65..128
+[PASS] S4a Pred-1: closed form = exact P for the 64 sizes N = 65..128; mismatches: got 0, expected 0 (tol 0)
+[PASS] S4b Pred-2: the sizes with T_rec = 2P are those with 3 | N + 1, N = 65..128: got [65, 68, 71, 74, 77, 80, 83, 86, 89, 92, 95, 98, 101, 104, 107, 110, 113, 116, 119, 122, 125, 128], expected [65, 68, 71, 74, 77, 80, 83, 86, 89, 92, 95, 98, 101, 104, 107, 110, 113, 116, 119, 122, 125, 128] (tol 0)
+[PASS] S4c every T_rec is P or 2P; sizes where not: got 0, expected 0 (tol 0)
+[PASS] S4d Pred-3: T_rec(127): got 384, expected 384 (tol 0)
+[PASS] S4e closed form = exact P also on N = 2..64 (repeat of 24 November); mismatches: got 0, expected 0 (tol 0)
+
+S5  Pred-9 (30 November): the Pauli R with U_F^P = phase * R, N = 2..128
+[PASS] S5a R = Q for the 43 sizes with 3 | N + 1; sizes where not: got 0, expected 0 (tol 0)
+[PASS] S5b R = identity for the 84 other sizes; sizes where not: got 0, expected 0 (tol 0)
+[PASS] S5c U_F Q U_F^-1 = +Q for the sizes with 3 | N + 1; sizes where not: got 0, expected 0 (tol 0)
+
+S6  recorded (not checks)
+      largest T_rec in N = 2..128: N = 120, T_rec = 72057594037927934
+      sizes N + 1 = 2^v: [(3, 12), (7, 24), (15, 48), (31, 96), (63, 192), (127, 384)]  (3(N + 1): [12, 24, 48, 96, 192, 384])
+      the twelve shortest recurrences in 65..128: [(111, 288), (127, 384), (79, 480), (95, 768), (103, 1008), (71, 1344), (87, 1488), (67, 2040), (75, 4104), (123, 8184), (73, 14364), (119, 16320)]
+
+SUMMARY: 21 PASS, 0 WARN, 0 FAIL   [202 s]

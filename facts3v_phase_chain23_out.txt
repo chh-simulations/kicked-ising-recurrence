@@ -1,0 +1,8 @@
+facts3v_phase.py   chain U_F   sizes [23]   numpy 2.5.3
+[PASS] N = 23: least n with |<psi|U^n psi>| = 1, against the stored period; then gamma = omega^k with k: got (192, 192), expected (192, 192) (tol 0)
+      k = 0   |c - omega^k| = 4.2e-13   | |c| - 1 | = 4.2e-13   [541 s]
+
+chain  size: k (gamma = omega^k, omega = exp(i pi/4)):
+   23:0
+
+SUMMARY: 1 PASS, 0 WARN, 0 FAIL   [541 s]

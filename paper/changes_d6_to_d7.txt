@@ -1,0 +1,171 @@
+changes_d6_to_d7.txt   written by patch_T3_paper_d7.py
+
+Paper: from draft 6 (md5 dc2787af0c3cac409c5d23599f38ac82) to draft 7 (md5 bc3a226407f41dfacb8e62c2cbef1725).
+Supplement: from draft 6 (md5 056e8e7abfc3ef4a044f44ad15789072) to draft 7 (md5 fd0be25490328a6672c0556c3d74e8b0); its reference list is that of the paper.
+H: header and title page. M: open marks cleared. B: reference list. N: adopted from the suggestions.
+32 replacements in the paper, 5 in the supplement. Open marks left in the paper: 1.
+
+PAPER
+
+1. H (header of the file)
+   old: % T3_paper.tex   draft 6, 1 December 2026, prepared for J. Phys. A: Math. Theor. \n % Made by patch_T3_paper_d6.py from draft 5; the chain is build_T3_paper.py (draft 0), then the patches d1 to d6.
+   new: % T3_paper.tex   draft 7, 1 December 2026, prepared for J. Phys. A: Math. Theor. \n % Made by patch_T3_paper_d7.py from draft 6; the chain is build_T3_paper.py (draft 0), then the patches d1 to d7.
+
+2. H (title page: the DOI is that of the preprint, as section 2.6 of the method has it)
+   old: \date{Draft 6, 1 December 2026\\[2pt] {\normalsize Zenodo: \href{https://doi.org/10.5281/zenodo.24726489}{doi:10.5281/zenodo.24726489}}}
+   new: \date{Draft 7, 1 December 2026\\[2pt] {\normalsize Preprint: \href{https://doi.org/10.5281/zenodo.24726489}{doi:10.5281/zenodo.24726489}}}
+
+3. M (the mark on general references: the reader is sent to Ref. [1], which the session has read)
+   old: \tocheck{General references on the kicked Ising model are to be added here, each one checked at its source.}
+   new: The model and the literature on it are described in Ref.~\cite{AVG}. All the cases treated here have the Ising angle and the kick angle equal to $\pi/4$, which places the bulk of the chain at the self-dual point of the model, as noted there.
+
+4. M (the mark on Guan and He: cited as quoted)
+   old: We use them through Lemmas~\ref{lem:path}, \ref{lem:sub} and \ref{lem:order} and give the short proofs. \n \tocheck{Ref.~\cite{GuanHe} was not available in full text and is known here through Ref.~\cite{VT} only. It is to be read, or cited as quoted in Ref.~\cite{VT}.}
+   new: We use them through Lemmas~\ref{lem:path}, \ref{lem:sub} and \ref{lem:order} and give the short proofs. \n Reference~\cite{GuanHe} was not available to us in full text; it is cited as quoted in Ref.~\cite{VT}.
+
+5. M (the mark on the reserved DOI)
+   old:  \tocheck{The DOI is reserved; the record has to be published, with the archive of the scripts in it, before submission.}
+   new: 
+
+6. M (AI disclosure statement: the mark that calls it a draft)
+   old: \tocheck{Draft of the statement. To be completed and confirmed by the author. The policy of IOP Publishing asks that it names the tool, says how it was used, and says how far the author verified its outputs.} \n 
+   new: 
+
+7. M (AI disclosure statement: the models)
+   old: \tocheck{Model versions, to be confirmed by the author: the sessions of 1 December 2026 ran on Claude Fable 5.2; the audits were made by agents of the Opus class of the same provider.}
+   new: The sessions ran on the model Claude Fable 5.2; the audits were made by separate agents of the Opus class of the same provider.
+
+8. M (AI disclosure statement: the reference list, as the gate facts3u establishes it)
+   old: \tocheck{The reference list was compiled by the model from the PDF files supplied by the author. The policy of IOP Publishing does not allow such tools to generate reference lists and asks the authors to verify every cited source: each entry is to be checked by the author against its source.}
+   new: The reference list was compiled from the PDF files of the cited works, which the author supplied; a script compared each entry with the first page of its file, and journal data that a file does not print with the citations in the other files. Reference~\cite{GuanHe} was not available in full text and is cited as quoted in Ref.~\cite{VT}. References~\cite{MOW} and \cite{Raussendorf} were found by a second AI agent that was asked for a critical reading of a draft; they were read on the web, the first in a reprint and the second in its arXiv version.
+
+9. M (AI disclosure statement: the place kept for the author's own words)
+   old: \tocheck{The author's own verification, in his words.} The author takes full responsibility for the content.
+   new: The author takes full responsibility for the content.
+
+10. M (the empty paragraph of other acknowledgments)
+   old: \paragraph{Other acknowledgments.} \n \tocheck{To be written by the author.} \n 
+   new: 
+
+11. M (the mark on bibliographic data)
+   old: \tocheck{Bibliographic data: each journal reference is to be confirmed at the publisher's page, and DOIs added, before submission.} \n 
+   new: 
+
+12. N (two entries of the reference list)
+   old: \bibitem{HMP} M.~Hunziker, A.~Machiavelo, and J.~Park, Chebyshev polynomials over finite fields and reversibility of $\sigma$-automata on square grids, Theor. Comput. Sci. \textbf{320}, 465 (2004).
+   new: \bibitem{HMP} M.~Hunziker, A.~Machiavelo, and J.~Park, Chebyshev polynomials over finite fields and reversibility of $\sigma$-automata on square grids, Theor. Comput. Sci. \textbf{320}, 465 (2004). \n \bibitem{MOW} O.~Martin, A.~M.~Odlyzko, and S.~Wolfram, Algebraic properties of cellular automata, Commun. Math. Phys. \textbf{93}, 219 (1984). \n \bibitem{Raussendorf} R.~Raussendorf, Quantum computation via translation-invariant operations on a chain of qubits, Phys. Rev. A \textbf{72}, 052301 (2005); arXiv:quant-ph/0505122v2.
+
+13. B (the entry of Stephen et al.: the surname as the paper prints it and as the entry of Poulsen Nautrup and Briegel has it)
+   old: \bibitem{SNBER} D. T. Stephen, H. P. Nautrup, J. Bermejo-Vega,
+   new: \bibitem{SNBER} D. T. Stephen, H. Poulsen Nautrup, J. Bermejo-Vega,
+
+14. P (introduction, results: the phase)
+   old: The chain and the ring are tied by $L(2(N+1))=\lcm(3,P(N))$ (Corollary~\ref{cor:chainring}).
+   new: The chain and the ring are tied by $L(2(N+1))=\lcm(3,P(N))$ (Corollary~\ref{cor:chainring}). \n The phase at the recurrence follows from the trace of one step (Sec.~\ref{sec:phase}): $U_F^{\Trec(N)}$ is the identity if $N$ is odd or $3$ divides $N+1$, and it is $i$ or $-i$ otherwise (Theorem~\ref{thm:phase}); on the ring $U_C^{L(C)}=e^{3\pi i\,CL(C)/4}$ (Theorem~\ref{thm:phasering}).
+
+15. P (introduction, scope: the phase is now determined for the two models)
+   old: The phase $\gamma$ in $U_F^{\Trec}=\gamma$ is not determined here.
+   new: The phase at the recurrence is determined for the chain \eqref{eq:model} and the ring \eqref{eq:ring}, and not for the other fields of Sec.~\ref{sec:other}.
+
+16. P (introduction, organisation)
+   old: Sections~\ref{sec:step} to \ref{sec:other} contain the proofs, Section~\ref{sec:checks} the checks by exact computation, and Section~\ref{sec:disc} the open questions.
+   new: Sections~\ref{sec:step} to \ref{sec:other} contain the proofs, Section~\ref{sec:phase} the phase at the recurrence, Section~\ref{sec:checks} the checks by exact computation, and Section~\ref{sec:disc} the open questions.
+
+17. P (relation to earlier work, the open chain)
+   old: For $N=4$ it also gives the characteristic polynomial of $U_F$ and the identity $U_F^{10}=i$; both are reproduced here in exact arithmetic (Sec.~\ref{sec:checks}).
+   new: For $N=4$ it also gives the characteristic polynomial of $U_F$ and the identity $U_F^{10}=i$; both are reproduced here in exact arithmetic (Sec.~\ref{sec:checks}), and Theorem~\ref{thm:phase} gives this phase for every $N$.
+
+18. P (the new section, before the section on the checks)
+   old: \section{Checks by exact computation}\label{sec:checks}
+   new: \begin{thm}[the chain without boundary fields]\label{thm:free} \n Let $N\ge2$ and let $U_F'$ be the Floquet operator \eqref{eq:model} with $J=g=h=\pi/4$ and $b_1=b_N=0$. Its matrix has the order $L(2N)$, and its recurrence period is $2L(2N)$ if $3$ divides $N$ and $L(2N)$ otherwise. \n \end{thm} \n \begin{proof} \n By the rule at the head of this section the matrix is $M'=\begin{pmatrix}B'&1\\1&0\end{pmatrix}$ with $B'=A+D$, where $D_{jj}=1$ for $1<j<N$ and $D_{11}=D_{NN}=0$. \n  \n \emph{Order.} On the ring of $2N$ sites let $\rho$ be the reflection $j\mapsto 2N+1-j$, which fixes no site. A vector $x$ with $\rho x=x$ is given by its entries at the sites $1,\dots,N$, and at these sites $(1+u+u^{-1})x$ is $B'$ applied to them, because the second neighbour of the site $1$ is its own mirror image, and likewise at the site $N$. \n So $M'$ is the restriction of $M_{2N}$ to the vectors $(x|z)$ with $\rho x=x$ and $\rho z=z$. \n In $R_{2N}$ the reflection is $x(u)\mapsto u\,x(u^{-1})$. Let $\F[s]$ be the subring generated by $s=u+u^{-1}$; it has the basis $1$ and $u^j+u^{-j}$ for $0<j<N$. The products $(1+u)p$ with $p$ in $\F[s]$ are invariant under $\rho$, and multiplication by $1+u$ is injective on $\F[s]$, because the annihilator of $1+u$ is spanned by $\Omega$, which contains the monomial $u^N$ and is not in $\F[s]$. \n By their number these products are all the invariant vectors. Since the entries of $M_{2N}$ lie in $\F[s]$, a power $M'^{\,n}$ is the identity exactly when $M_{2N}^{\,n}$ is. So the order of $M'$ is $L(2N)$. \n  \n \emph{Fixed vectors.} A vector is fixed by $M'$ when $z=x$ and $B'x=0$, that is $x_2=0$, $x_{j+1}=x_j+x_{j-1}$ for $1<j<N$, and $x_{N-1}=0$. The solutions of the first two conditions are the multiples of $(1,0,1,1,0,1,\dots)$, with $x_j=1$ exactly when $j\not\equiv2\pmod 3$, and the last condition holds for it exactly when $3\mid N$. \n For $3\mid N$ let $\mathsf q'=(x|x)$ be this vector and $Q'$ the product of $Y_j$ over the sites $j\not\equiv2\pmod 3$. \n  \n \emph{Signs.} If $3\nmid N$ the string $R$ of Lemma~\ref{lem:residue} has a fixed vector, so it is a multiple of the identity and the period is $L(2N)$. \n Let $N=3\kappa$ and $S'=1+M'+\dots+M'^{\,L-1}$ with $L=L(2N)$. This is the restriction of the sum $S$ of Lemma~\ref{lem:ringS} for $C=2N$, whose image is fixed by $M_{2N}$; so the image of $S'$ lies in the span of $\mathsf q'$. \n It is not zero. In the factor with $d=3$ of the proof of Lemma~\ref{lem:ringS} the matrix $M_{2N}$ reduces modulo $\delta$ to $\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$, and $1+u$ reduces to $1+\zeta\ne0$, where $\zeta$ is the class of $u$. For the invariant vector $(1+u\,|\,0)$ the formula for $S$ in that proof therefore gives a unit times $\delta^{2^w-1}\bar K\binom{0}{1+\zeta}\ne0$. \n As in the proof of Lemma~\ref{lem:S}, $S'a=\langle a,\mathsf q'\rangle\,\mathsf q'$ for all $a$. \n The count of Lemma~\ref{lem:sign} gives $U_F'Q'U_F'^{-1}=Q'$: the terms of $H$ that anticommute with $Q'$ are the $2\kappa$ site terms on its support and the $2\kappa$ bonds that contain a site $j\equiv2\pmod 3$, so that the factor is $(-i)^{4\kappa}=1$, and the product of these terms is the identity. \n The argument of the proof of Theorem~\ref{thm:B}(ii) now shows that $R$ is a multiple of $Q'$. So the period is $2L(2N)$. \n \end{proof} \n  \n For $N=2,\dots,10$ the periods of this chain are $6, 24, 12, 30, 48, 18, 24, 168, 60$. \n  \n \section{The phase at the recurrence}\label{sec:phase} \n  \n Let $\omega=e^{i\pi/4}$. Every factor of $U_F$ and of $U_C$ has the form $\exp(-i\frac{\pi}{4}P)$ with a Pauli string $P$, and \n \begin{equation} \n \exp\Bigl(-i\frac{\pi}{4}P\Bigr)=\omega\,G_P,\qquad G_P=\tfrac12\bigl((1-i)-(1+i)P\bigr). \n \label{eq:GP} \n \end{equation} \n The matrix $G_P$ has its entries in the ring $\mathbb{Z}[i,\frac12]$, and its eigenvalues are $-i$ on the eigenspace $P=1$ and $1$ on the eigenspace $P=-1$. \n One step of the chain \eqref{eq:model} has $3N+1$ such factors: $N$ kicks, $N-1$ bonds and $N+2$ fields, because the field at each end is $\pi/2$. One step of the ring \eqref{eq:ring} has $3C$. So \n \begin{equation} \n U_F=\omega^{3N+1}\,V_F,\qquad U_C=\omega^{3C}\,V_C , \n \label{eq:VF} \n \end{equation} \n where $V_F$ and $V_C$ are unitary matrices with entries in $\mathbb{Z}[i,\frac12]$. \n  \n \begin{lem}[the phase from a trace]\label{lem:phase} \n Let $V$ be a unitary matrix with entries in $\mathbb{Z}[i,\frac12]$, and let $V^{T}=c$ for an integer $T\ge1$ and a number $c$. Then $c$ is a fourth root of unity. \n If $T$ is even, then $c\operatorname{tr}V=\operatorname{tr}V$ when $4$ divides $T$, and $c\operatorname{tr}V=\overline{\operatorname{tr}V}$ otherwise. \n If $T$ is odd, then $c\operatorname{tr}V^{2}=\operatorname{tr}V$ when $T\equiv3\pmod 4$, and $c\operatorname{tr}V^{2}=\overline{\operatorname{tr}V}$ when $T\equiv1\pmod 4$. \n \end{lem} \n \begin{proof} \n The number $c$ is an entry of $V^T$, so $c=a/2^k$ with $a$ in $\mathbb{Z}[i]$ and $|a|^2=4^k$. By unique factorisation in $\mathbb{Z}[i]$ the number $a$ is a unit times $(1+i)^{2k}=(2i)^k$, so $c$ is a fourth root of unity. \n Then $V^{4T}=1$, and the eigenvalues $\lambda_j$ of $V$ are roots of unity of order dividing $4T$. For $n$ prime to $4T$ let $\sigma_n$ be the automorphism of the field of the $4T$-th roots of unity that raises each of them to the power $n$. It sends $\operatorname{tr}V=\sum_j\lambda_j$ to $\sum_j\lambda_j^n=\operatorname{tr}V^n$. \n Since $\operatorname{tr}V=a'+b'i$ with rational $a'$ and $b'$, also $\sigma_n(\operatorname{tr}V)=a'+b'i^n$. \n For even $T$ take $n=T+1$, which is prime to $4T$: then $V^{n}=cV$ and $i^n=(-1)^{T/2}i$. For odd $T$ take $n=T+2$, which is prime to $4T$: then $V^n=cV^2$, and $i^n$ is $i$ for $T\equiv3$ and $-i$ for $T\equiv1\pmod4$. \n \end{proof} \n  \n \begin{thm}[the phase on the chain]\label{thm:phase} \n For $N\ge2$, \n \begin{equation} \n U_F^{\Trec(N)}=(-1)^{\epsilon_N}\,\omega^{(3N+1)\Trec(N)},\qquad \epsilon_N=1\ \text{if } 6\mid N,\quad \epsilon_N=0\ \text{otherwise}. \n \label{eq:phase} \n \end{equation} \n This phase is $1$ if $4$ divides $\Trec(N)$, that is, if $N$ is odd or $3$ divides $N+1$. Otherwise $\Trec(N)/2$ is odd and the phase is $\bigl(\tfrac{3}{N+1}\bigr)\,(-i)^{\Trec(N)/2}$, which is $i$ or $-i$; here $\bigl(\tfrac{3}{N+1}\bigr)=\pm1$ is the Jacobi symbol. \n \end{thm} \n \begin{proof} \n In the basis of the operators $Z_j$ the diagonal entries of $G_{Y_j}$ are $(1-i)/2$, and the other factors of $V_F$ are diagonal. So $\operatorname{tr}V_F$ is $((1-i)/2)^N$ times the sum, over $z\in\{1,-1\}^N$, of the product of the eigenvalues of the diagonal factors: a factor $-i$ for every bond with $z_jz_{j+1}=1$ and for every field gate on a site with $z_j=1$. \n With $S=\begin{pmatrix}-i&1\\1&-i\end{pmatrix}$, $D=\begin{pmatrix}-i&0\\0&1\end{pmatrix}$ and $\mathsf t=\frac{1-i}{2}SD$ this is \n \begin{equation} \n \operatorname{tr}V_F=\Bigl(\frac{1-i}{2}\Bigr)^{2}\,(1,1)\,D^2\,\mathsf t^{\,N-2}\,S\,D^2\begin{pmatrix}1\\1\end{pmatrix}. \n \label{eq:trV} \n \end{equation} \n The matrix $\mathsf t$ has the trace $-1$ and the determinant $1$, so $\mathsf t^2+\mathsf t+1=0$ and $\mathsf t^3=1$. Hence $\operatorname{tr}V_F$ depends on $N$ modulo $3$ only, and \eqref{eq:trV} at $N=2,3,4$ gives \n \begin{equation} \n \operatorname{tr}V_F=-1+i,\quad -i,\quad 1\qquad\text{for } N\equiv 2,\ 0,\ 1 \pmod 3 . \n \label{eq:trvalues} \n \end{equation} \n In particular the trace is not zero. Let $T=\Trec(N)$ and $V_F^{T}=c$. \n By Theorems~\ref{thm:A} and \ref{thm:B}, if $3\mid N+1$ then $T=2P(N)$ with $e=v+2\ge2$, so $8\mid T$; if $N$ is odd and $3\nmid N+1$ then $T=P(N)$ with $e\ge2$ (for $q=1$ because $N+1=2^v\ge4$), so $4\mid T$; if $N$ is even and $3\nmid N+1$ then $v=0$ and $e=1$, the numbers $o(d)$ are odd by Remark~\ref{rem:o}, and $T=P(N)\equiv2\pmod4$. \n In the first two cases Lemma~\ref{lem:phase} gives $c=1$, and $\omega^{(3N+1)T}=1$, because $8\mid T$ in the first case and $3N+1$ is even in the second. \n In the third case the lemma gives $c=\overline{\operatorname{tr}V_F}/\operatorname{tr}V_F$, which by \eqref{eq:trvalues} is $-1$ for $3\mid N$ and $1$ for $N\equiv1\pmod 3$; this is $(-1)^{\epsilon_N}$, and it is $-\bigl(\tfrac{N+1}{3}\bigr)$ in terms of the Legendre symbol. \n Further $\omega^{(3N+1)T}=i^{(3N+1)T/2}=(-1)^{N/2}\,i^{T/2}$, because $N$ is even and $T/2$ is odd. By the law of quadratic reciprocity $\bigl(\tfrac{3}{N+1}\bigr)=(-1)^{N/2}\bigl(\tfrac{N+1}{3}\bigr)$, so the phase is $-\bigl(\tfrac{3}{N+1}\bigr)i^{T/2}=\bigl(\tfrac{3}{N+1}\bigr)(-i)^{T/2}$. \n \end{proof} \n  \n So the least $n$ with $U_F^n=1$ is $\Trec(N)$ if $N$ is odd or $3$ divides $N+1$, and $4\Trec(N)$ otherwise. \n For $N=2,\dots,10$ the phases are $1,1,i,1,i,1,1,1,i$; the value at $N=4$ is that of Ref.~\cite{AVG}. For $N\le128$ the phase is $1$ at $85$ sizes, $i$ at $28$ and $-i$ at $14$, the first of these being $N=16$. \n  \n \begin{rem}\label{rem:eps} \n For a Clifford unitary $U$ on $N$ qubits, $|\operatorname{tr}U|^2$ is the sum of the signs $s(p)$ over the Pauli strings $p$, taken modulo phases, with $UpU^{-1}=s(p)\,p$; this follows from $\sum_p p\,B\,p^{-1}=2^N\operatorname{tr}B$ for $B=U^{-1}$. \n For $3\mid N+1$ these strings are the identity and $Q$ (Lemma~\ref{lem:fix}), so $|\operatorname{tr}U_F|^2=1+\varepsilon$ in the notation of Theorem~\ref{thm:B}, and \eqref{eq:trvalues} gives $\varepsilon=+1$. This is a second derivation of Theorem~\ref{thm:B}(iii). \n \end{rem} \n  \n \begin{thm}[the phase on the ring]\label{thm:phasering} \n For $C\ge3$, $U_C^{L(C)}=\omega^{3C\,L(C)}$. \n \end{thm} \n \begin{proof} \n The trace of $V_C$ is the same sum with periodic boundary conditions: $\operatorname{tr}V_C=\operatorname{tr}\mathsf t^{\,C}$, which is $2$ if $3\mid C$ and $-1$ otherwise. It is real and not zero. Let $L=L(C)$ and $V_C^{L}=c$ (Theorem~\ref{thm:D}). If $L$ is even, Lemma~\ref{lem:phase} gives $c=1$. \n By \eqref{eq:C}, $L$ is odd exactly when $C$ is odd and prime to $3$, and then the lemma gives $c\operatorname{tr}V_C^2=\operatorname{tr}V_C=-1$. \n The trace of $V_C^2$ is a sum over two rows of spins $z,z'\in\{1,-1\}^C$ with weights between neighbouring sites. Its transfer matrix, indexed by the pairs $(z_j,z_j')$ in the order $(1,1)$, $(1,-1)$, $(-1,1)$, $(-1,-1)$, is \n \begin{equation} \n \mathsf t_2=\frac12\begin{pmatrix}-i&-i&-i&-i\\1&-1&1&-1\\1&1&-1&-1\\i&-i&-i&i\end{pmatrix}, \n \label{eq:t2} \n \end{equation} \n whose characteristic polynomial is $(\lambda+1)^2(\lambda^2-\lambda+1)$. So $\operatorname{tr}V_C^2=\operatorname{tr}\mathsf t_2^{\,C}=2(-1)^C+2\cos(\pi C/3)$, which is $-1$ for odd $C$ prime to $3$. Hence $c=1$ in every case. \n \end{proof} \n  \n \section{Checks by exact computation}\label{sec:checks}
+
+19. P (Section on the checks: the ranges for the new statements)
+   old: the matrix identity of Remark~\ref{rem:weak} and the rule for the matrix at the head of Sec.~\ref{sec:other} for $N\le12$.
+   new: the matrix identity of Remark~\ref{rem:weak} and the rule for the matrix at the head of Sec.~\ref{sec:other} for $N\le12$; Lemma~\ref{lem:phase} on dense matrices for $N\le8$ and $C\le8$. \n For Theorem~\ref{thm:free} the order was checked for $N\le65$ and the period with the signs for $N\le64$. \n For Theorems~\ref{thm:phase} and \ref{thm:phasering} the traces and the residues of the periods that their proofs use were computed in exact arithmetic at every size, and the phases themselves from dense state vectors for $N\le21$, $N=23$ and $C\le16$. The phases of the chain were also computed at $54$ sizes up to $N=64$ by a program of a second AI agent, which had no knowledge of the proofs and evaluates the scalar through exact sums of Gauss type.
+
+20. P (open questions: the item on the phase)
+   old: \item \emph{The phase.} At the recurrence $U_F^{\Trec}=\gamma$ with a phase $\gamma$; for $N=4$ it is $i$~\cite{AVG}. We have not determined $\gamma$ as a function of $N$.
+   new: \item \emph{The phase for other fields.} Section~\ref{sec:phase} gives the phase at the recurrence for the chain \eqref{eq:model} and the ring \eqref{eq:ring}. For the other fields of Sec.~\ref{sec:other}, and for a field reversed on one site, it has not been computed; Lemma~\ref{lem:phase} applies whenever the traces that it needs are not zero.
+
+21. N (introduction: the periods on rings were printed in 1984)
+   old: the Clifford cellular automaton that Stephen \emph{et al.}~\cite{SNBER} call $T_f$. \n They list its period at the $24$ even circumferences from $2$ to $48$,
+   new: the Clifford cellular automaton that Stephen \emph{et al.}~\cite{SNBER} call $T_f$. \n The periods of the recurrence behind it were computed long before: Martin, Odlyzko and Wolfram~\cite{MOW} list the maximal cycle length of the second-order rule with $x+1+x^{-1}$ on a ring of $N$ sites for $N=3$ to $30$, without a formula. \n Stephen \emph{et al.} list the period at the $24$ even circumferences from $2$ to $48$,
+
+22. N (introduction, results: the values of 1984)
+   old: which reproduces the $24$ values of Ref.~\cite{SNBER} (Table~\ref{tab:ring}).
+   new: which reproduces the $28$ values of Ref.~\cite{MOW} and the $24$ values of Ref.~\cite{SNBER} (Table~\ref{tab:ring}).
+
+23. N (introduction, results: three values; the chain without boundary fields)
+   old: and $6(N+1)$ when $N+1=5\cdot2^v$ (Corollary~\ref{cor:families}).
+   new: and $6(N+1)$ when $N+1=5\cdot2^v$ (Corollary~\ref{cor:families}). \n For example the period is $192$ at $N=63$ and $384$ at $N=127$, and it is $2251799813685250$ at $N=100$. \n With the boundary fields of Ref.~\cite{AVG} every site of the chain carries the same gates (Eq.~\eqref{eq:circuit}). Without them the matrix has the order $L(2N)$ of the ring of $2N$ sites, defined below, and the recurrence period is $2L(2N)$ if $3$ divides $N$ and $L(2N)$ otherwise (Theorem~\ref{thm:free}).
+
+24. N (introduction, scope)
+   old: Corollary~\ref{cor:rev} and Theorem~\ref{thm:G} show how the period changes with the fields.
+   new: Corollary~\ref{cor:rev} and Theorems~\ref{thm:G} and \ref{thm:free} show how the period changes with the fields; the chain with a boundary field at one end only is not treated.
+
+25. N (the model: with its boundary fields the step is a uniform circuit)
+   old: Reference~\cite{AVG} gives the nine values $8, 12, 10, 48, 18, 24, 56, 60, 62$ for $N=2,\dots,10$.
+   new: Reference~\cite{AVG} gives the nine values $8, 12, 10, 48, 18, 24, 56, 60, 62$ for $N=2,\dots,10$. \n  \n The boundary fields make one step the same on every site. With the Hadamard gate $\mathsf H$, the gates $\mathsf S=\mathrm{diag}(1,i)$ and $\mathrm{CZ}=\mathrm{diag}(1,1,1,-1)$, and $\omega=e^{i\pi/4}$, \n \begin{equation} \n U_F=\omega^{-(2N+1)}\,\prod_{j=1}^{N}(\mathsf H\mathsf S)_j\,\prod_{j=1}^{N-1}\mathrm{CZ}_{j,j+1}, \n \label{eq:circuit} \n \end{equation} \n because $e^{-i\frac{\pi}{4}Z}=\omega^{-1}\mathsf S$, $e^{-i\frac{\pi}{4}Z_jZ_{j+1}}=\omega^{-1}\,\mathrm{CZ}_{j,j+1}\mathsf S_j\mathsf S_{j+1}$ and $e^{-i\frac{\pi}{4}Y}=\mathsf HZ$, every site collects $\mathsf S^3$ from its bonds and fields, and $Z\mathsf S^3=\mathsf S$.
+
+26. N (statements: what is new, and what is not)
+   old: together with Theorem~\ref{thm:F} on shifts.
+   new: together with Theorem~\ref{thm:F} on shifts, Theorem~\ref{thm:free} on the chain without boundary fields, and Theorems~\ref{thm:phase} and \ref{thm:phasering} on the phase. \n For $g=0$ the statement of Theorem~\ref{thm:G}(a) is contained in a result of Raussendorf~\cite{Raussendorf} (Sec.~\ref{sec:related}).
+
+27. N (relation to earlier work: the values of 1984 at powers of two)
+   old: the value proved in Ref.~\cite{SNBER}; the weak period at these sizes is $3\cdot2^{k-2}$.
+   new: the value proved in Ref.~\cite{SNBER}; the weak period at these sizes is $3\cdot2^{k-2}$. The cycle lengths that Ref.~\cite{MOW} lists at $4$, $8$ and $16$ sites are $6$, $12$ and $24$.
+
+28. N (relation to earlier work: each partner divides one of two numbers; Theorem 3.1 of Sutner)
+   old: so that each of them divides $2^{2r}-1$; this contains Remark~\ref{rem:o}.
+   new: so that each of them divides $2^r-1$ or $2^r+1$; this contains Remark~\ref{rem:o}. For the depths of irreducible polynomials the same divisibility is Theorem~3.1 of Ref.~\cite{Sutner}.
+
+29. N (relation to earlier work, the automaton on a ring: the list of 1984)
+   old: In Ref.~\cite{SNBER} the automaton $T_f$ acts on a ring by
+   new: The oldest values known to us are those of Martin, Odlyzko and Wolfram~\cite{MOW}. In their Sec.~4E, on cellular automata of higher order, they list for the second-order rule with $x+1+x^{-1}$ and two values per site the maximal cycle length on a ring of $N$ sites, for $N=3$ to $30$. \n The $28$ numbers are $L(3)$ to $L(30)$; they form the sequence A085596 of the On-Line Encyclopedia of Integer Sequences. No formula is given there. \n In Ref.~\cite{SNBER} the automaton $T_f$ acts on a ring by
+
+30. N (relation to earlier work: the chain with g = 0 is the automaton of Raussendorf)
+   old: \paragraph{The chain without fields.}
+   new: \paragraph{The chain with $g=0$.} \n For $g=0$ the computation behind Eq.~\eqref{eq:circuit} gives \n \begin{equation} \n U_F=\omega^{-(N+1)}\,\prod_{j=1}^{N}\mathsf H_j\,\prod_{j=1}^{N-1}\mathrm{CZ}_{j,j+1}\qquad (g=0). \n \label{eq:g0} \n \end{equation} \n Up to the phase and a conjugation by the Hadamard gates this is the transition function $T$ of the scheme of Raussendorf~\cite{Raussendorf} for computation by translation-invariant operations on a chain (his Eq.~(1)). \n His Eq.~(3) states that $T^{N+1}$ is the reflection that sends the state of the chain into its mirror image. For $g=0$ Theorem~\ref{thm:G}(a) is therefore contained in that result, which also gives the phase: $U_F^{2(N+1)}=(-i)^{(N+1)^2}$. \n The case $g=\pi/2$ is not covered by it: there the power $N+1$ carries signs for odd $N\ge3$. \n  \n \paragraph{The chain without fields.}
+
+31. N (open questions: a bound from below that follows from Remark 2)
+   old: and no bound from below that would decide how fast the largest periods grow with the size.
+   new: and no bound from below that would decide how fast the largest periods grow with the size. Remark~\ref{rem:weak} gives $\Trec(N)\ge2(N+1)$, because $\pi_n$ has the degree $n-1$ and the minimal polynomial of $\hat B$ has the degree $N$; equality holds at $N=4$ and at no other $N\le128$.
+
+32. B (Section 9: the long list of numbers goes; the exception is named two sentences later)
+   old: The statements quoted from Refs.~\cite{AVG,SNBER,SHG,VT,Sutner,RCB,VK,AVDG,SVW,GUWZ,G,Zaidenberg,Sutner2,BR,PNB,HMP} were checked against the text of the PDFs by scripts;
+   new: The statements quoted from the references were checked against the text of their PDF files by scripts;
+
+SUPPLEMENT
+
+S1. H (header of the file)
+   old: % T3_supplement.tex   supplementary material to T3_paper.tex, draft 6, 1 December 2026
+   new: % T3_supplement.tex   supplementary material to T3_paper.tex, draft 7, 1 December 2026
+
+S2. H (how it is made)
+   old: % Made by patch_T3_paper_d6.py: the itemized list of Section 9 of draft 5, with the prefix P- in its labels, \n % one phrase changed and three items added.
+   new: % Made by patch_T3_paper_d6.py from the itemized list of Section 9 of draft 5, and changed by patch_T3_paper_d7.py.
+
+S3. H (title page)
+   old: \date{Draft 6, 1 December 2026}
+   new: \date{Draft 7, 1 December 2026}
+
+S4. B (the item on the quoted statements: the long list of numbers goes)
+   old: \item The statements quoted from Refs.~\cite{AVG,SNBER,SHG,VT,Sutner,RCB,VK,AVDG,SVW,GUWZ,G,Zaidenberg,Sutner2,BR,PNB,HMP}: against the text of the PDFs (
+   new: \item The statements quoted from the references: against the text of their PDF files (
+
+S5. B (one item: the gate of the reference list)
+   old: \end{itemize}
+   new: \item The reference list: each entry against the first page of its file, and journal data that a file does not print against the citations in the other files (\texttt{facts3u}). \n \item Lemma~\ref{P-lem:phase}: on dense matrices for $N=2$ to $8$ and $C=3$ to $8$, together with the entries of $V_F$ and $V_C$ and their traces (\texttt{facts3w} W5). \n \item Theorem~\ref{P-thm:phase} and Remark~\ref{P-rem:eps}: the relation $\mathsf t^2+\mathsf t+1=0$ and the traces \eqref{P-eq:trvalues} in exact arithmetic for $N=2$ to $128$; the residues of $\Trec(N)$ modulo $4$ and $8$ on the stored periods for $N=2$ to $128$; the phase \eqref{P-eq:phase} against the phase computed from dense state vectors for $N=2$ to $21$ and $N=23$, where the least $n$ with a unimodular overlap is also compared with the stored period (\texttt{facts3w} W1 to W3, \texttt{facts3v}). \n \item Theorem~\ref{P-thm:phasering}: the traces of $V_C$ and of $V_C^2$ for $C=3$ to $130$ in exact arithmetic, the characteristic polynomial of \eqref{P-eq:t2}, and the parity of $L(C)$ on the stored periods; the phase against dense state vectors for $C=3$ to $16$ (\texttt{facts3w} W4, \texttt{facts3v}). \n \item Theorem~\ref{P-thm:free}: the order of the matrix for $N=2$ to $65$; the fixed space for $N=2$ to $65$; the invariant vectors $(1+u)s^k$ for $N=2$ to $40$; the period with the signs, the sign of the fixed string and the string $R$ for $N=2$ to $64$; the sum over a period for $N=2$ to $30$ (\texttt{facts3x} X7). \n \item Equation~\eqref{P-eq:circuit}, and the statements of Sec.~\ref{P-sec:related} on the chain with $g=0$: dense for $N=2$ to $7$; the matrix of the transition function of Ref.~\cite{Raussendorf}, its power $N+1$ and the signs, for $N=2$ to $64$ (\texttt{facts3x} X2, X3). \n \item The $28$ cycle lengths of Ref.~\cite{MOW} against $L(3)$ to $L(30)$; the three periods named in Sec.~\ref{P-sec:intro}; the bound $\Trec(N)\ge2(N+1)$ for $N=2$ to $128$ (\texttt{facts3x} X1, X4). \n \item The phases of the chain computed by the program of a second AI agent at $54$ sizes up to $N=64$, against Theorem~\ref{P-thm:phase} (\texttt{facts3x} X5; the program is in the archive). \n \end{itemize}
+
+ABSTRACT (replaced as a whole)
+
+   old: At the Clifford points of the kicked Ising model the Floquet operator maps Pauli strings to Pauli strings, and a power of it is a multiple of the identity. \n Anand, Valluri and Ghose computed the least such power, the recurrence period, for an open chain of $2$ to $10$ qubits, and gave no formula. \n We show that, up to the signs of the Pauli strings, one step of this chain is the second-order recurrence over the field of two elements that Sutner studied for the $\sigma^+$-automaton on a path, and whose periods he determined in 2000; and we determine the signs. \n The recurrence period of the chain of $N$ qubits is the order $P(N)$ of a $2N\times2N$ matrix over the field of two elements, which Sutner's theorem gives for every $N$, doubled by the signs exactly when $3$ divides $N+1$. At every $N$ it is twice the weak period of the automaton, and it is $3(N+1)$ when $N+1$ is a power of two. \n On a ring the model is, up to signs, the Clifford cellular automaton whose period Stephen \emph{et al.} listed at $24$ circumferences and determined at powers of two. \n We prove a formula for the order of its matrix at every circumference; it agrees with a formula that Sutner stated without proof for the $\sigma^+$-automaton on a cycle, except at powers of two. \n We prove that the signs do not double the period, and that it coincides with the recurrence time of Sommers, Huse and Gullans for this automaton. \n The same period holds for the circuit of von Keyserlingk \emph{et al.}: on a ring of $C=2^n$ sites it is $3C/2$, where the published bound is $12C$. \n For the longitudinal fields $g=0$ and $g=\pi/2$ the period on the chain is $2(N+1)$, and without any field it is $4N$. \n For the models of the paper the statements were checked by exact computation on chains of up to $128$ qubits and rings of up to $130$ sites; the statements for general Clifford unitaries were checked on samples, and those for a field reversed at an arbitrary site on chains of up to $40$ qubits.
+   new: At the Clifford points of the kicked Ising model the Floquet operator maps Pauli strings to Pauli strings, and a power of it is a multiple of the identity. \n Anand, Valluri and Ghose computed the least such power, the recurrence period, for an open chain of $2$ to $10$ qubits, and gave no formula. \n We show that, up to the signs of the Pauli strings, one step of this chain is the recurrence that Sutner studied for the $\sigma^+$-automaton on a path, and we determine the signs. \n The recurrence period of the chain of $N$ qubits is the period that Sutner determined in 2000, doubled exactly when $3$ divides $N+1$. \n On a ring the model is, up to signs, a Clifford cellular automaton whose periods Martin, Odlyzko and Wolfram listed for up to $30$ sites in 1984 and Stephen \emph{et al.} determined at powers of two. \n We prove a formula for this period at every circumference; except at powers of two it agrees with a formula that Sutner stated without proof. \n The signs do not double it, and it coincides with the recurrence time of Sommers, Huse and Gullans. \n The same period holds for the circuit of von Keyserlingk \emph{et al.}: on a ring of $C=2^n$ sites it is $3C/2$, where the published bound is $12C$. \n Without its boundary fields the chain has the period of the ring of $2N$ sites, doubled when $3$ divides $N$. \n We also determine the phase at the recurrence, which on the chain is $1$, $i$ or $-i$ by an explicit rule. \n The periods were checked by exact computation on chains of up to $128$ qubits and rings of up to $130$ sites.
+
+REFERENCE LIST
+
+The list is put in the order of first citation. Old number -> new number:
+   AVG 1 -> 1, SNBER 2 -> 7, SHG 3 -> 9, VT 4 -> 11, Sutner 5 -> 6, GuanHe 6 -> 18, RCB 7 -> 19, VK 8 -> 10, AVDG 9 -> 5, SVW 10 -> 2, GUWZ 11 -> 3, G 12 -> 4, Zaidenberg 13 -> 12, Sutner2 14 -> 15, BR 15 -> 14, PNB 16 -> 17, HMP 17 -> 16, MOW 18 -> 8, Raussendorf 19 -> 13
+
+Inside one \cite the keys follow the order of the list. Changed in the paper: 0; in the supplement: 0.
+

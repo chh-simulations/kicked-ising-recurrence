@@ -1,0 +1,34 @@
+
+\section{Relation to earlier work}\label{sec:related}
+
+\paragraph{The open chain.}
+Reference~\cite{AVG} introduces the family \eqref{eq:model} with $g$ a multiple of $\pi/4$, defines the recurrence period, and reports the nine values for $N=2$ to $10$ in a figure.
+For $N=4$ it also gives the characteristic polynomial of $U_F$ and the identity $U_F^{10}=i$; both are reproduced here in exact arithmetic (Sec.~\ref{sec:checks}).
+Theorems~\ref{thm:A} and \ref{thm:B} give the period for every $N$, and Theorem~\ref{thm:G}(a,b) gives it for the other members of the family.
+
+\paragraph{The automaton on a ring.}
+In Ref.~\cite{SNBER} the automaton $T_f$ is defined by $X_i\mapsto X_{i-1}Y_iX_{i+1}$, $Z_i\mapsto X_i$ on a ring, and the signs of Pauli strings are left out throughout.
+Its period is called there a ``wildly fluctuating function of $N$'', where $N$ is the circumference. It is listed for the even circumferences from $2$ to $48$,
+and it is proved that at a circumference $2^k$ the period of an automaton of this kind is $2^k$ or $3\cdot2^{k-1}$, according to the constant term of the trace of its matrix. The general case is described as difficult.
+Theorem~\ref{thm:C} gives the period at every circumference and reproduces the $24$ listed values. Theorem~\ref{thm:D} adds the signs, which Ref.~\cite{SNBER} does not consider.
+
+\paragraph{Recurrence up to a shift.}
+Reference~\cite{SHG} defines, for a Clifford automaton with matrix $M$ on a ring of $m$ cells, the recurrence time $\tau(m)$ as the least power with $M^{\tau}=u^{r}$ for some shift $r$.
+It writes the matrix of the self-dual kicked Ising circuit at its Clifford point, the matrix $M_{\mathrm{SDKI}}$ of Eq.~\eqref{eq:sdki} below, and credits it to Ref.~\cite{VK}.
+For automata with one qubit per cell it quotes the bound $3m/2$ at $m=2^k$ from Ref.~\cite{SNBER}. No formula at general $m$ is given there.
+By Theorem~\ref{thm:F}, $\tau(m)=L(m)$ for this automaton at every $m$.
+
+\paragraph{The unitary itself.}
+Reference~\cite{VK} states that translation-invariant Clifford circuits have exact recurrences of the unitary on time scales linear in the system size, and proves for centred translation-invariant automata that the recurrence time of the unitary is at most $12C$ at $C=2^n$.
+Its explicit circuit, Eq.~(33) there, has the matrix $M_{\mathrm{SDKI}}$. Corollary~\ref{cor:general} gives the period of that circuit: it is $L(C)$ at every $C\ge3$.
+At powers of two this is $3C/2$. At other sizes the period is not bounded by $12C$: it exceeds $12C$ at $94$ of the $128$ sizes from $3$ to $130$, the first being $C=15$ with the period $510$.
+\tocheck{This paragraph rests on version 1 of the arXiv paper. The journal version is to be read before submission.}
+
+\paragraph{Tools.}
+The characteristic polynomial of the path over $\F$ with its factorisation, and the rule that gives the order of a matrix over $\F$ from its Jordan blocks, are in Ref.~\cite{VT}, which credits them to Refs.~\cite{Sutner} and \cite{GuanHe}.
+We use them through Lemmas~\ref{lem:path}, \ref{lem:sub} and \ref{lem:order} and give the short proofs.
+\tocheck{Refs.~\cite{Sutner} and \cite{GuanHe} are known here through Ref.~\cite{VT} only. They are to be read, or cited as quoted in Ref.~\cite{VT}.}
+
+\paragraph{The chain without fields.}
+After a change of basis on each site the chain of Theorem~\ref{thm:G}(c) is the open chain of Ref.~\cite{RCB}. The comparison is made at the end of Sec.~\ref{sec:other}.
+

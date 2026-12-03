@@ -1,0 +1,59 @@
+facts3y_audit4_gates.py: the findings of the fourth audit, recomputed
+stored results: T_rec for N = 2..128, L for C = 2..130
+
+Y1  findings E1, G2: the reflection j -> 2N+1-j of the ring of 2N sites, N = 2..40   [PY1]
+[PASS] Y1a sizes where the reflection fixes a site, or the neighbours of 1 are not (2, 2N) with 2N the image of 1, or those of N are not (N-1, N+1) with N+1 the image of N: got [], expected [] (tol 0)
+[PASS] Y1b sizes where (1 + u + 1/u) x at the sites 1..N differs from B' applied to x there, for an invariant x: got [], expected [] (tol 0)
+[PASS] Y1c sizes where the reflection fails to commute with 1 + u + 1/u, or where rho(u x) differs from (1/u) rho(x): got [], expected [] (tol 0)
+[PASS] Y1d sizes where the reflection commutes with the multiplication by u itself: got [], expected [] (tol 0)
+[PASS] Y1e sizes where the ring matrix does not map invariant pairs to invariant pairs, or its restriction is not M': got [], expected [] (tol 0)
+
+Y2  finding U1: T = (CZ on every bond)(H on every site); what T^(N+1) = mirror gives for the period, N = 2..64   [PY2]
+[PASS] Y2a the open divisors at N = 2 (N + 1 = 3): got [2], expected [2] (tol 0)
+[PASS] Y2b the sizes N = 2..64 with no open divisor: got [3, 7, 15, 31, 63], expected [3, 7, 15, 31, 63] (tol 0)
+[PASS] Y2c sizes where T^(N+1) is not the mirror with every sign +: got [], expected [] (tol 0)
+[PASS] Y2d sizes where T^(2(N+1)) is not the identity map with every sign +: got [], expected [] (tol 0)
+[PASS] Y2e pairs (N, m), m an open divisor, with T^m the identity map (a period below 2(N+1)): got [], expected [] (tol 0)
+      so the period 2(N+1) holds at every size, and Eq. (3) alone fixes it at 5 of the 63 sizes
+
+Y3  finding U2: the dated record, the report of the second agent, draft 6   [PY3]
+[PASS] Y3a the headings of sections 10, 11, 12, 13, 15 of Entry 6 with their times (21:02, 21:05, 21:09, 21:13, 21:31), each once, in this order: got ([1, 1, 1, 1, 1], True), expected ([1, 1, 1, 1, 1], True) (tol 0)
+[PASS] Y3b the record says when the second agent was started and what it was given ("was started at 20:44 (no context; inputs: draft 6"): got 1, expected 1 (tol 0)
+[PASS] Y3c the report of the second agent: the rule with the Jacobi symbol, and the period of the chain without boundary fields, each once: got (1, 1), expected (1, 1) (tol 0)
+[PASS] Y3d draft 6: "We have not determined $\gamma$ as a function of $N$" once; the labels thm:phase, thm:free, lem:phase, sec:phase absent: got (1, 0, 0, 0, 0), expected (1, 0, 0, 0, 0) (tol 0)
+
+Y4  finding U3: the dated predictions of the paper stage   [PY4]
+      tags printed by the outputs of facts3t, facts3w, facts3x: PW1 PW2 PW3 PW4 PW5 PX7a PX7b PX7c PX7d PX7e PX7f Q2 Q3 Q4 Q5 Q6 Q7
+[PASS] Y4a these tags: got ['PW1', 'PW2', 'PW3', 'PW4', 'PW5', 'PX7a', 'PX7b', 'PX7c', 'PX7d', 'PX7e', 'PX7f', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7'], expected ['PW1', 'PW2', 'PW3', 'PW4', 'PW5', 'PX7a', 'PX7b', 'PX7c', 'PX7d', 'PX7e', 'PX7f', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7'] (tol 0)
+[PASS] Y4b tags without a line "- TAG." in the extract predictions_T3_paper_stage.md: got [], expected [] (tol 0)
+[PASS] Y4c number of blocks of the extract (15 since the predictions of Entry 7, for the gate facts3z, were added on 2 December): got 15, expected 15 (tol 0)
+[PASS] Y4d blocks of the extract that do not stand verbatim in the record, or whose heading is not a heading there: got [], expected [] (tol 0)
+[PASS] Y4e tags without a line "- TAG." in the record: got [], expected [] (tol 0)
+
+Y5  finding G3: one step as a matrix of Gaussian integers, W = 2^g V; the phase without floating point   [PY5]
+[PASS] Y5a (2 G_Y)^2 = -4 Y, and for a diagonal string (2 G)^2 = -4 p on the eigenvalue p: (-2i)^2 = -4, 2^2 = 4: got (True, (-4, 0), (4, 0)), expected (True, (-4, 0), (4, 0)) (tol 0)
+[PASS] Y5b chain, N = 2..6: the number g of gates of one step: got [7, 10, 13, 16, 19], expected [7, 10, 13, 16, 19] (tol 0)
+[PASS] Y5c chain, N = 2..6: tr W / 2^g, as pairs (real, imaginary): got [(-1, 1), (0, -1), (1, 0), (-1, 1), (0, -1)], expected [(-1, 1), (0, -1), (1, 0), (-1, 1), (0, -1)] (tol 0)
+[PASS] Y5d chain, N = 2..6: W^T_rec is a scalar, and the scalar divided by 2^(g T_rec): got ['1', '1', '1', '1', '-1'], expected ['1', '1', '1', '1', '-1'] (tol 0)
+[PASS] Y5e hence U_F^T_rec = c omega^((3N+1) T_rec) for N = 2..6: got ['1', '1', 'i', '1', 'i'], expected ['1', '1', 'i', '1', 'i'] (tol 0)
+[PASS] Y5f ring, C = 3..7: the stored L(C): got [6, 6, 15, 12, 9], expected [6, 6, 15, 12, 9] (tol 0)
+[PASS] Y5g ring, C = 3..7: tr W / 2^(3C): got [(2, 0), (-1, 0), (-1, 0), (2, 0), (-1, 0)], expected [(2, 0), (-1, 0), (-1, 0), (2, 0), (-1, 0)] (tol 0)
+[PASS] Y5h ring, C = 3..7: W^L is a scalar, and the scalar divided by 2^(3 C L): got ['1', '1', '1', '1', '1'], expected ['1', '1', '1', '1', '1'] (tol 0)
+
+Y6  numbers of the report against the stored results   [PY6]
+[PASS] Y6a the sizes N <= 128 with the phase -i: got [16, 24, 40, 42, 48, 54, 64, 76, 88, 90, 96, 108, 118, 126], expected [16, 24, 40, 42, 48, 54, 64, 76, 88, 90, 96, 108, 118, 126] (tol 0)
+[PASS] Y6b the counts of 1, i, -i for N = 2..128, and whether the phase is 1 exactly when 4 | T_rec: got (85, 28, 14, True), expected (85, 28, 14, True) (tol 0)
+[PASS] Y6c the stored T_rec(2..11): got [8, 12, 10, 48, 18, 24, 56, 60, 62, 96], expected [8, 12, 10, 48, 18, 24, 56, 60, 62, 96] (tol 0)
+[PASS] Y6d the stored L(47), L(49), T_rec(39), T_rec(40): got (25165821, 2097153, 240, 2097150), expected (25165821, 2097153, 240, 2097150) (tol 0)
+[PASS] Y6e the number of C = 3..130 with L(C) > 12 C, the first of them with its L, the largest L and its C: got (94, 15, 510, 108086391056891901, 121), expected (94, 15, 510, 108086391056891901, 121) (tol 0)
+[PASS] Y6f the odd d from 5 to 129 in the auditor's file of o(d): got True, expected True (tol 0)
+[PASS] Y6g sizes N = 2..128 where Theorems 1 and 2 with the auditor's o(d) do not give the stored T_rec: got [], expected [] (tol 0)
+[PASS] Y6h sizes C = 3..130 where Theorem 3 with the auditor's o(d) does not give the stored L: got [], expected [] (tol 0)
+
+Y7  the text   [PY7]
+[PASS] Y7a draft 7: the places of the labels lem:residue and lem:ringS among the lemmas, and their number: got (7, 15, 17), expected (7, 15, 17) (tol 0)
+[PASS] Y7b draft 7: "Lemma~\ref{lem:residue} has a fixed vector" and "its own mirror image", each once: got (1, 1), expected (1, 1) (tol 0)
+[PASS] Y7c draft 8: number of occurrences of each phrase objected to, and of the open marks: got [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], expected [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] (tol 0)
+[PASS] Y7d draft 8: the sentences that answer the findings, each once: got [1, 1, 1, 1, 1, 1, 1, 1, 1], expected [1, 1, 1, 1, 1, 1, 1, 1, 1] (tol 0)
+
+SUMMARY: 39 PASS, 0 WARN, 0 FAIL   [5 s]

@@ -1,0 +1,18 @@
+Theorem C (C=2..130) failures: []
+  L(C), C=2..40: 2:3, 3:6, 4:6, 5:15, 6:12, 7:9, 8:12, 9:42, 10:30, 11:93, 12:24, 13:63, 14:18, 15:510, 16:24, 17:255, 18:84, 19:513, 20:60, 21:1170, 22:186, 23:6141, 24:48, 25:3075, 26:126, 27:3066, 28:36, 29:9831, 30:1020, 31:1023, 32:48, 33:2046, 34:510, 35:4095, 36:168, 37:3591, 38:1026, 39:8190, 40:120
+Theorem F (no M^(L/p) of the form u^d 1), C=2..130: failures []
+Lemma 15 (S=0 if 3∤C; image=fixed dim 2; kernel=orthogonal), C=3..130: failures []
+Theorem F proof, M_C^(L/2) == (1+u^(C/4)+u^(-C/4))1 at C=2^w, and == u^(C/2)1 ? : [(4, 6, True, False), (8, 12, True, False), (16, 24, True, False), (32, 48, True, False), (64, 96, True, False), (128, 192, True, False)]
+Corollary 3, N=2..64: failures []
+Theorems D, E, G(d) with exact signs, C=3..50:
+  C=3 L=6 (0.0s)
+  C=4 L=6 (0.0s)
+  C=5 L=15 (0.0s)
+  C=6 L=12 (0.0s)
+  C=7 L=9 (0.0s)
+  C=8 L=12 (0.0s)
+  C=9 L=42 (0.0s)
+  C=10 L=30 (0.0s)
+  C=11 L=93 (0.0s)
+  C=12 L=24 (0.0s)
+  failures: []

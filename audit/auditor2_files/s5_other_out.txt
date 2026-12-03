@@ -1,0 +1,257 @@
+N=2 G(a)g0=6 g2=6 G(b)=8 G(c)=8 resPi=True rev=True fam=None OK
+N=3 G(a)g0=8 g2=8 G(b)=12 G(c)=12 resPi=True rev=True fam=True OK
+N=4 G(a)g0=10 g2=10 G(b)=10 G(c)=16 resPi=True rev=True fam=None OK
+N=5 G(a)g0=12 g2=12 G(b)=48 G(c)=20 resPi=True rev=True fam=True OK
+N=6 G(a)g0=14 g2=14 G(b)=18 G(c)=24 resPi=True rev=True fam=None OK
+N=7 G(a)g0=16 g2=16 G(b)=24 G(c)=28 resPi=True rev=True fam=True OK
+N=8 G(a)g0=18 g2=18 G(b)=56 G(c)=32 resPi=True rev=True fam=None OK
+N=9 G(a)g0=20 g2=20 G(b)=60 G(c)=36 resPi=True rev=True fam=True OK
+N=10 G(a)g0=22 g2=22 G(b)=62 G(c)=40 resPi=True rev=True fam=None OK
+N=11 G(a)g0=24 g2=24 G(b)=96 G(c)=44 resPi=True rev=True fam=True OK
+N=12 G(a)g0=26 g2=26 G(b)=126 G(c)=48 resPi=True rev=True fam=None OK
+N=13 G(a)g0=28 g2=28 G(b)=36 G(c)=52 resPi=True rev=True fam=True OK
+N=14 G(a)g0=30 g2=30 G(b)=680 G(c)=56 resPi=True rev=True fam=None OK
+N=15 G(a)g0=32 g2=32 G(b)=48 G(c)=60 resPi=True rev=True fam=True OK
+N=16 G(a)g0=34 g2=34 G(b)=510 G(c)=64 resPi=True rev=True fam=None OK
+N=17 G(a)g0=36 g2=36 G(b)=336 G(c)=68 resPi=True rev=True fam=None OK
+N=18 G(a)g0=38 g2=38 G(b)=1026 G(c)=72 resPi=True rev=True fam=None OK
+N=19 G(a)g0=40 g2=40 G(b)=120 G(c)=76 resPi=True rev=True fam=True OK
+N=20 G(a)g0=42 g2=42 G(b)=4680 G(c)=80 resPi=True rev=True fam=None OK
+N=21 G(a)g0=44 g2=44 G(b)=372 G(c)=84 resPi=True rev=True fam=None OK
+N=22 G(a)g0=46 g2=46 G(b)=4094 G(c)=88 resPi=True rev=True fam=None OK
+N=23 G(a)g0=48 g2=48 G(b)=192 G(c)=92 resPi=True rev=True fam=True OK
+N=24 G(a)g0=50 g2=50 G(b)=2050 G(c)=96 resPi=True rev=True fam=None OK
+N=25 G(a)g0=52 g2=52 G(b)=252 G(c)=100 resPi=True rev=True fam=None OK
+N=26 G(a)g0=54 g2=54 G(b)=4088 G(c)=104 resPi=True rev=True fam=None OK
+N=27 G(a)g0=56 g2=56 G(b)=72 G(c)=108 resPi=True rev=True fam=True OK
+N=28 G(a)g0=58 g2=58 G(b)=6554 G(c)=112 resPi=True rev=True fam=None OK
+N=29 G(a)g0=60 g2=60 G(b)=4080 G(c)=116 resPi=True rev=True fam=None OK
+N=30 G(a)g0=62 g2=62 G(b)=682 G(c)=120 resPi=True rev=True fam=None OK
+N=31 G(a)g0=64 g2=64 G(b)=96 G(c)=124 resPi=True rev=True fam=True OK
+N=32 G(a)g0=66 g2=66 G(b)=8184 G(c)=128 resPi=True rev=True fam=None OK
+N=33 G(a)g0=68 g2=68 G(b)=1020 G(c)=132 resPi=True rev=True fam=None OK
+N=34 G(a)g0=70 g2=70 G(b)=8190 G(c)=136 resPi=True rev=True fam=None OK
+N=35 G(a)g0=72 g2=72 G(b)=672 G(c)=140 resPi=True rev=True fam=None OK
+N=36 G(a)g0=74 g2=74 G(b)=7182 G(c)=144 resPi=True rev=True fam=None OK
+N=37 G(a)g0=76 g2=76 G(b)=2052 G(c)=148 resPi=True rev=True fam=None OK
+N=38 G(a)g0=78 g2=78 G(b)=32760 G(c)=152 resPi=True rev=True fam=None OK
+N=39 G(a)g0=80 g2=80 G(b)=240 G(c)=156 resPi=True rev=True fam=True OK
+N=40 G(a)g0=82 g2=82 G(b)=2097150 G(c)=160 resPi=True rev=True fam=None OK
+N=41 G(a)g0=84 g2=84 G(b)=9360 G(c)=164 resPi=True rev=True fam=None OK
+N=42 G(a)g0=86 g2=86 G(b)=32766 G(c)=168 resPi=True rev=True fam=None OK
+N=43 G(a)g0=88 g2=88 G(b)=744 G(c)=172 resPi=True rev=True fam=None OK
+N=44 G(a)g0=90 g2=90 G(b)=185640 G(c)=176 resPi=True rev=True fam=None OK
+N=45 G(a)g0=92 g2=92 G(b)=24564 G(c)=180 resPi=True rev=True fam=None OK
+N=46 G(a)g0=94 g2=94 G(b)=16777214 G(c)=184 resPi=True rev=True fam=None OK
+N=47 G(a)g0=96 g2=96 G(b)=384 G(c)=188 resPi=True rev=True fam=True OK
+N=48 G(a)g0=98 g2=98 G(b)=4194306 G(c)=192 resPi=True rev=True fam=None OK
+N=49 G(a)g0=100 g2=100 G(b)=12300 G(c)=196 resPi=True rev=True fam=None OK
+N=50 G(a)g0=102 g2=102 G(b)=524280 G(c)=200 resPi=True rev=True fam=None OK
+N=51 G(a)g0=104 g2=104 G(b)=504 G(c)=204 resPi=True rev=True fam=None OK
+N=52 G(a)g0=106 g2=106 G(b)=134217730 G(c)=208 resPi=True rev=True fam=None OK
+N=53 G(a)g0=108 g2=108 G(b)=24528 G(c)=212 resPi=True rev=True fam=None OK
+N=54 G(a)g0=110 g2=110 G(b)=51150 G(c)=216 resPi=True rev=True fam=None OK
+N=55 G(a)g0=112 g2=112 G(b)=144 G(c)=220 resPi=True rev=True fam=True OK
+N=56 G(a)g0=114 g2=114 G(b)=2097144 G(c)=224 resPi=True rev=True fam=None OK
+N=57 G(a)g0=116 g2=116 G(b)=39324 G(c)=228 resPi=True rev=True fam=None OK
+N=58 G(a)g0=118 g2=118 G(b)=1073741822 G(c)=232 resPi=True rev=True fam=None OK
+N=59 G(a)g0=120 g2=120 G(b)=8160 G(c)=236 resPi=True rev=True fam=None OK
+N=60 G(a)g0=122 g2=122 G(b)=2147483646 G(c)=240 resPi=True rev=True fam=None OK
+N=61 G(a)g0=124 g2=124 G(b)=4092 G(c)=244 resPi=True rev=True fam=None OK
+N=62 G(a)g0=126 g2=126 G(b)=32760 G(c)=248 resPi=True rev=True fam=None OK
+N=63 G(a)g0=128 g2=128 G(b)=192 G(c)=252 resPi=True rev=True fam=True OK
+N=64 G(a)g0=130 g2=130 G(b)=8190 G(c)=256 resPi=True rev=True fam=None OK
+N=65 G(a)g0=132 g2=132 G(b)=16368 G(c)=260 resPi=True rev=True fam=None OK
+N=66 G(a)g0=134 g2=134 G(b)=17179869186 G(c)=264 resPi=True rev=True fam=None OK
+N=67 G(a)g0=136 g2=136 G(b)=2040 G(c)=268 resPi=True rev=True fam=None OK
+N=68 G(a)g0=138 g2=138 G(b)=11184808 G(c)=272 resPi=True rev=True fam=None OK
+N=69 G(a)g0=140 g2=140 G(b)=16380 G(c)=276 resPi=True rev=True fam=None OK
+N=70 G(a)g0=142 g2=142 G(b)=68719476734 G(c)=280 resPi=True rev=True fam=None OK
+N=71 G(a)g0=144 g2=144 G(b)=1344 G(c)=284 resPi=True rev=True fam=None OK
+N=72 G(a)g0=146 g2=146 G(b)=524286 G(c)=288 resPi=True rev=True fam=None OK
+N=73 G(a)g0=148 g2=148 G(b)=14364 G(c)=292 resPi=True rev=True fam=None OK
+N=74 G(a)g0=150 g2=150 G(b)=8598331400 G(c)=296 resPi=True rev=True fam=None OK
+N=75 G(a)g0=152 g2=152 G(b)=4104 G(c)=300 resPi=True rev=True fam=None OK
+N=76 G(a)g0=154 g2=154 G(b)=2147483646 G(c)=304 resPi=True rev=True fam=None OK
+N=77 G(a)g0=156 g2=156 G(b)=65520 G(c)=308 resPi=True rev=True fam=None OK
+N=78 G(a)g0=158 g2=158 G(b)=1099511627778 G(c)=312 resPi=True rev=True fam=None OK
+N=79 G(a)g0=160 g2=160 G(b)=480 G(c)=316 resPi=True rev=True fam=True OK
+N=80 G(a)g0=162 g2=162 G(b)=1073741816 G(c)=320 resPi=True rev=True fam=None OK
+N=81 G(a)g0=164 g2=164 G(b)=4194300 G(c)=324 resPi=True rev=True fam=None OK
+N=82 G(a)g0=166 g2=166 G(b)=4398046511102 G(c)=328 resPi=True rev=True fam=None OK
+N=83 G(a)g0=168 g2=168 G(b)=18720 G(c)=332 resPi=True rev=True fam=None OK
+N=84 G(a)g0=170 g2=170 G(b)=131070 G(c)=336 resPi=True rev=True fam=None OK
+N=85 G(a)g0=172 g2=172 G(b)=65532 G(c)=340 resPi=True rev=True fam=None OK
+N=86 G(a)g0=174 g2=174 G(b)=7037303940712 G(c)=344 resPi=True rev=True fam=None OK
+N=87 G(a)g0=176 g2=176 G(b)=1488 G(c)=348 resPi=True rev=True fam=None OK
+N=88 G(a)g0=178 g2=178 G(b)=8388606 G(c)=352 resPi=True rev=True fam=None OK
+N=89 G(a)g0=180 g2=180 G(b)=371280 G(c)=356 resPi=True rev=True fam=None OK
+N=90 G(a)g0=182 g2=182 G(b)=33554430 G(c)=360 resPi=True rev=True fam=None OK
+N=91 G(a)g0=184 g2=184 G(b)=49128 G(c)=364 resPi=True rev=True fam=None OK
+N=92 G(a)g0=186 g2=186 G(b)=8388600 G(c)=368 resPi=True rev=True fam=None OK
+N=93 G(a)g0=188 g2=188 G(b)=100663284 G(c)=372 resPi=True rev=True fam=None OK
+N=94 G(a)g0=190 g2=190 G(b)=137438953470 G(c)=376 resPi=True rev=True fam=None OK
+N=95 G(a)g0=192 g2=192 G(b)=768 G(c)=380 resPi=True rev=True fam=True OK
+N=96 G(a)g0=194 g2=194 G(b)=33554434 G(c)=384 resPi=True rev=True fam=None OK
+N=97 G(a)g0=196 g2=196 G(b)=8388612 G(c)=388 resPi=True rev=True fam=None OK
+N=98 G(a)g0=198 g2=198 G(b)=8650488 G(c)=392 resPi=True rev=True fam=None OK
+N=99 G(a)g0=200 g2=200 G(b)=24600 G(c)=396 resPi=True rev=True fam=None OK
+N=100 G(a)g0=202 g2=202 G(b)=2251799813685250 G(c)=400 resPi=True rev=True fam=None OK
+N=101 G(a)g0=204 g2=204 G(b)=1048560 G(c)=404 resPi=True rev=True fam=None OK
+N=102 G(a)g0=206 g2=206 G(b)=4503599627370498 G(c)=408 resPi=True rev=True fam=None OK
+N=103 G(a)g0=208 g2=208 G(b)=1008 G(c)=412 resPi=True rev=True fam=None OK
+N=104 G(a)g0=210 g2=210 G(b)=134217720 G(c)=416 resPi=True rev=True fam=None OK
+N=105 G(a)g0=212 g2=212 G(b)=805306380 G(c)=420 resPi=True rev=True fam=None OK
+N=106 G(a)g0=214 g2=214 G(b)=18014398509481982 G(c)=424 resPi=True rev=True fam=None OK
+N=107 G(a)g0=216 g2=216 G(b)=49056 G(c)=428 resPi=True rev=True fam=None OK
+N=108 G(a)g0=218 g2=218 G(b)=45812984490 G(c)=432 resPi=True rev=True fam=None OK
+N=109 G(a)g0=220 g2=220 G(b)=102300 G(c)=436 resPi=True rev=True fam=None OK
+N=110 G(a)g0=222 g2=222 G(b)=549755813880 G(c)=440 resPi=True rev=True fam=None OK
+N=111 G(a)g0=224 g2=224 G(b)=288 G(c)=444 resPi=True rev=True fam=True OK
+N=112 G(a)g0=226 g2=226 G(b)=178956970 G(c)=448 resPi=True rev=True fam=None OK
+N=113 G(a)g0=228 g2=228 G(b)=4194288 G(c)=452 resPi=True rev=True fam=None OK
+N=114 G(a)g0=230 g2=230 G(b)=11728124029610 G(c)=456 resPi=True rev=True fam=None OK
+N=115 G(a)g0=232 g2=232 G(b)=78648 G(c)=460 resPi=True rev=True fam=None OK
+N=116 G(a)g0=234 g2=234 G(b)=134217720 G(c)=464 resPi=True rev=True fam=None OK
+N=117 G(a)g0=236 g2=236 G(b)=6442450932 G(c)=468 resPi=True rev=True fam=None OK
+N=118 G(a)g0=238 g2=238 G(b)=25669142010 G(c)=472 resPi=True rev=True fam=None OK
+N=119 G(a)g0=240 g2=240 G(b)=16320 G(c)=476 resPi=True rev=True fam=None OK
+N=120 G(a)g0=242 g2=242 G(b)=72057594037927934 G(c)=480 resPi=True rev=True fam=None OK
+N=121 G(a)g0=244 g2=244 G(b)=4294967292 G(c)=484 resPi=True rev=True fam=None OK
+N=122 G(a)g0=246 g2=246 G(b)=8796093022200 G(c)=488 resPi=True rev=True fam=None OK
+N=123 G(a)g0=248 g2=248 G(b)=8184 G(c)=492 resPi=True rev=True fam=None OK
+N=124 G(a)g0=250 g2=250 G(b)=2251799813685250 G(c)=496 resPi=True rev=True fam=None OK
+N=125 G(a)g0=252 g2=252 G(b)=65520 G(c)=500 resPi=True rev=True fam=None OK
+N=126 G(a)g0=254 g2=254 G(b)=32766 G(c)=504 resPi=True rev=True fam=None OK
+N=127 G(a)g0=256 g2=256 G(b)=384 G(c)=508 resPi=True rev=True fam=True OK
+N=128 G(a)g0=258 g2=258 G(b)=131064 G(c)=512 resPi=True rev=True fam=None OK
+chainring N=2..64 checked
+C=3 G(d)=12 exp=12 OK
+C=4 G(d)=4 exp=4 OK
+C=5 G(d)=20 exp=20 OK
+C=6 G(d)=6 exp=6 OK
+C=7 G(d)=28 exp=28 OK
+C=8 G(d)=8 exp=8 OK
+C=9 G(d)=36 exp=36 OK
+C=10 G(d)=10 exp=10 OK
+C=11 G(d)=44 exp=44 OK
+C=12 G(d)=12 exp=12 OK
+C=13 G(d)=52 exp=52 OK
+C=14 G(d)=14 exp=14 OK
+C=15 G(d)=60 exp=60 OK
+C=16 G(d)=16 exp=16 OK
+C=17 G(d)=68 exp=68 OK
+C=18 G(d)=18 exp=18 OK
+C=19 G(d)=76 exp=76 OK
+C=20 G(d)=20 exp=20 OK
+C=21 G(d)=84 exp=84 OK
+C=22 G(d)=22 exp=22 OK
+C=23 G(d)=92 exp=92 OK
+C=24 G(d)=24 exp=24 OK
+C=25 G(d)=100 exp=100 OK
+C=26 G(d)=26 exp=26 OK
+C=27 G(d)=108 exp=108 OK
+C=28 G(d)=28 exp=28 OK
+C=29 G(d)=116 exp=116 OK
+C=30 G(d)=30 exp=30 OK
+C=31 G(d)=124 exp=124 OK
+C=32 G(d)=32 exp=32 OK
+C=33 G(d)=132 exp=132 OK
+C=34 G(d)=34 exp=34 OK
+C=35 G(d)=140 exp=140 OK
+C=36 G(d)=36 exp=36 OK
+C=37 G(d)=148 exp=148 OK
+C=38 G(d)=38 exp=38 OK
+C=39 G(d)=156 exp=156 OK
+C=40 G(d)=40 exp=40 OK
+C=41 G(d)=164 exp=164 OK
+C=42 G(d)=42 exp=42 OK
+C=43 G(d)=172 exp=172 OK
+C=44 G(d)=44 exp=44 OK
+C=45 G(d)=180 exp=180 OK
+C=46 G(d)=46 exp=46 OK
+C=47 G(d)=188 exp=188 OK
+C=48 G(d)=48 exp=48 OK
+C=49 G(d)=196 exp=196 OK
+C=50 G(d)=50 exp=50 OK
+C=51 G(d)=204 exp=204 OK
+C=52 G(d)=52 exp=52 OK
+C=53 G(d)=212 exp=212 OK
+C=54 G(d)=54 exp=54 OK
+C=55 G(d)=220 exp=220 OK
+C=56 G(d)=56 exp=56 OK
+C=57 G(d)=228 exp=228 OK
+C=58 G(d)=58 exp=58 OK
+C=59 G(d)=236 exp=236 OK
+C=60 G(d)=60 exp=60 OK
+C=61 G(d)=244 exp=244 OK
+C=62 G(d)=62 exp=62 OK
+C=63 G(d)=252 exp=252 OK
+C=64 G(d)=64 exp=64 OK
+C=65 G(d)=260 exp=260 OK
+C=66 G(d)=66 exp=66 OK
+C=67 G(d)=268 exp=268 OK
+C=68 G(d)=68 exp=68 OK
+C=69 G(d)=276 exp=276 OK
+C=70 G(d)=70 exp=70 OK
+C=71 G(d)=284 exp=284 OK
+C=72 G(d)=72 exp=72 OK
+C=73 G(d)=292 exp=292 OK
+C=74 G(d)=74 exp=74 OK
+C=75 G(d)=300 exp=300 OK
+C=76 G(d)=76 exp=76 OK
+C=77 G(d)=308 exp=308 OK
+C=78 G(d)=78 exp=78 OK
+C=79 G(d)=316 exp=316 OK
+C=80 G(d)=80 exp=80 OK
+C=81 G(d)=324 exp=324 OK
+C=82 G(d)=82 exp=82 OK
+C=83 G(d)=332 exp=332 OK
+C=84 G(d)=84 exp=84 OK
+C=85 G(d)=340 exp=340 OK
+C=86 G(d)=86 exp=86 OK
+C=87 G(d)=348 exp=348 OK
+C=88 G(d)=88 exp=88 OK
+C=89 G(d)=356 exp=356 OK
+C=90 G(d)=90 exp=90 OK
+C=91 G(d)=364 exp=364 OK
+C=92 G(d)=92 exp=92 OK
+C=93 G(d)=372 exp=372 OK
+C=94 G(d)=94 exp=94 OK
+C=95 G(d)=380 exp=380 OK
+C=96 G(d)=96 exp=96 OK
+C=97 G(d)=388 exp=388 OK
+C=98 G(d)=98 exp=98 OK
+C=99 G(d)=396 exp=396 OK
+C=100 G(d)=100 exp=100 OK
+C=101 G(d)=404 exp=404 OK
+C=102 G(d)=102 exp=102 OK
+C=103 G(d)=412 exp=412 OK
+C=104 G(d)=104 exp=104 OK
+C=105 G(d)=420 exp=420 OK
+C=106 G(d)=106 exp=106 OK
+C=107 G(d)=428 exp=428 OK
+C=108 G(d)=108 exp=108 OK
+C=109 G(d)=436 exp=436 OK
+C=110 G(d)=110 exp=110 OK
+C=111 G(d)=444 exp=444 OK
+C=112 G(d)=112 exp=112 OK
+C=113 G(d)=452 exp=452 OK
+C=114 G(d)=114 exp=114 OK
+C=115 G(d)=460 exp=460 OK
+C=116 G(d)=116 exp=116 OK
+C=117 G(d)=468 exp=468 OK
+C=118 G(d)=118 exp=118 OK
+C=119 G(d)=476 exp=476 OK
+C=120 G(d)=120 exp=120 OK
+C=121 G(d)=484 exp=484 OK
+C=122 G(d)=122 exp=122 OK
+C=123 G(d)=492 exp=492 OK
+C=124 G(d)=124 exp=124 OK
+C=125 G(d)=500 exp=500 OK
+C=126 G(d)=126 exp=126 OK
+C=127 G(d)=508 exp=508 OK
+C=128 G(d)=128 exp=128 OK
+C=129 G(d)=516 exp=516 OK
+C=130 G(d)=130 exp=130 OK
+FAILS 0

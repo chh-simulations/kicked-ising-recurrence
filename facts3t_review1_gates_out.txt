@@ -1,0 +1,45 @@
+facts3t_review1_gates.py   python 3.13.18
+
+T1  the places named by the review, in the source of draft 5 (number of occurrences)
+[PASS] T1a Sec. 2.2 ("x is missing", "the form (,)"): the source has x, z and the angle brackets: got (1, 1), expected (1, 1) (tol 0)
+[PASS] T1b Theorem 2 ("y for gamma"): the source has gamma; no "=y R": got (1, 0), expected (1, 0) (tol 0)
+[PASS] T1c Theorem 3 ("the bar is missing"): the source has "3 \mid c" in the formula, in the introduction and in the theorem: got 2, expected 2 (tol 0)
+[PASS] T1d Lemma 3(b) ("V_q, then Psi_q"): the source has Psi_q only: got (1, 0, 4), expected (1, 0, 4) (tol 0)
+[PASS] T1e Lemma 10 ("incomplete parenthetical"): the source has the form in angle brackets: got 1, expected 1 (tol 0)
+[PASS] T1f Lemma 13 ("delta is missing", twice): the source has delta: got (1, 1), expected (1, 1) (tol 0)
+[PASS] T1g Lemma 14 ("an overline"): the source has T^(2^t) M_C^(2^t), no overline in the paper: got (1, 0), expected (1, 0) (tol 0)
+[PASS] T1h Theorem 7(c) ("three rows"): the matrix M_1 has two rows: got 1, expected 1 (tol 0)
+[PASS] T1i Theorem 7(d) ("M_g1", "fixesy"): the subscript is "gl" (ten places), and "fixes" is followed by a space: got (10, 0, 2), expected (10, 0, 2) (tol 0)
+[PASS] T1j Table 1 at N = 35, and the head of Table 2 (the pair of column heads C and L(C), four times in one row): got (1, 4), expected (1, 4) (tol 0)
+
+T2  the same places in the text layer of the PDF of draft 5, as pdftotext gives it
+[PASS] T2a "x, z" with the membership sign; delta in Lemma 13; the value 672 with a dagger; no "6721": got (1, 1, 1, 0), expected (1, 1, 1, 0) (tol 0)
+[PASS] T2b the fourteen daggers of Table 1 are in the text layer as daggers: got 14, expected 14 (tol 0)
+
+T3  the chain at N = 35 (N + 1 = 36 = 2^2 . 9)
+[PASS] T3a [Q2] stored (P, T) at N = 35; the formula of Theorem 1 with v = 2, q = 9, e = v + 2 = 4, o(9) = 7; iteration of the recurrence (weak period, period): got ((336, 672), (2, 9, 4, 336), (336, 336)), expected ((336, 672), (2, 9, 4, 336), (336, 336)) (tol 0)
+[PASS] T3b the value 336 proposed by the review is P(35); with e = v + 1 the formula would give 168, the value the review computed for P(35): got (True, 168), expected (True, 168) (tol 0)
+
+T4  the odd part of the circumference
+[PASS] T4a [Q3] L(2^w c) = 2^w L(c) for odd c >= 3, all C from 3 to 130 with such an odd part (exceptions; number tested): got ([], 122), expected ([], 122) (tol 0)
+[PASS] T4b [Q3] L(2^w) = 3 . 2^(w-1) for w = 1..7: got [3, 6, 12, 24, 48, 96, 192], expected [3, 6, 12, 24, 48, 96, 192] (tol 0)
+[PASS] T4c the ratio L(c)/c for the odd parts 3, 5, 7, 9, 15, and 3/2 for the powers of two: got (['2', '3', '9/7', '14/3', '34'], '3/2'), expected (['2', '3', '9/7', '14/3', '34'], '3/2') (tol 0)
+      largest ratio L(c)/c for odd c up to 129: c = 121, about 8.93e+14
+
+T5  the fixed space of M_C: vectors (x | x) with (1 + u + 1/u) x = 0
+[PASS] T5a [Q4] its dimension is 2 if 3 | C and 0 otherwise, C = 3..130 (number of C): got 128, expected 128 (tol 0)
+
+T6  M. Hunziker, A. Machiavelo, J. Park, Theor. Comput. Sci. 320 (2004) 465-483
+[PASS] T6a journal line and two of the authors at the head: got [True, True, True], expected [True, True, True] (tol 0)
+[PASS] T6b the subject: reversibility of two-dimensional additive automata on square grids: got 1, expected 1 (tol 0)
+[PASS] T6c the equation of its criterion, as the text layer has it: got 1, expected 1 (tol 0)
+[PASS] T6d [Q5] words that do not occur: period, clifford, pauli, quantum: got [0, 0, 0, 0], expected [0, 0, 0, 0] (tol 0)
+
+T7  fixed strings and translation on the ring, from the explicit 2C x 2C matrix; the ratio at C = 121
+[PASS] T7a [Q6] vectors (0 or Omega | 0 or Omega) other than zero that M_C fixes, C = 3..130 (number): got 0, expected 0 (tol 0)
+[PASS] T7b [Q6] dimension of the fixed space from the explicit matrix: 2 if 3 | C, 0 otherwise (number of C in agreement): got 128, expected 128 (tol 0)
+[PASS] T7c [Q6] for 3 | C the fixed vectors other than zero are the three (x | x), x the indicator of the sites not congruent to a modulo 3 (in agreement; number of such C): got (43, 43), expected (43, 43) (tol 0)
+[PASS] T7d [Q6] for 3 | C the translation by one site permutes the three, and none is invariant (number of C): got 43, expected 43 (tol 0)
+[PASS] T7e [Q7] L(121) = 3 (2^55 - 1) = 108086391056891901; the integer part of L(121)/121 divided by 10^13: got (True, True, 89), expected (True, True, 89) (tol 0)
+
+SUMMARY: 27 PASS, 0 WARN, 0 FAIL   [0 s]

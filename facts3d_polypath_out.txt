@@ -1,0 +1,14 @@
+facts3d_polypath.py   python 3.13.18   NMAX = 128
+
+S1  order of l modulo the minimal polynomial of M
+[PASS] S1a l^P = 1 modulo chi_N, N = 2..128; sizes where not: got 0, expected 0 (tol 0)
+[PASS] S1b l^(P/p) != 1 modulo chi_N for every prime p of P; sizes where not: got 0, expected 0 (tol 0)
+[PASS] S1c order by repeated multiplication = P for the 65 sizes with P <= 20000; mismatches: got 0, expected 0 (tol 0)
+
+S2  the closed form by a second implementation
+[PASS] S2a o(d) from polynomials = o(d) from the field arithmetic of facts1, odd d = 5..129 (63 values); mismatches: got 0, expected 0 (tol 0)
+[PASS] S2b closed form assembled here = exact P, N = 2..128; mismatches: got 0, expected 0 (tol 0)
+[PASS] S2c closed form assembled here = candidate_P of facts1 as recorded in facts3_table.json; mismatches: got 0, expected 0 (tol 0)
+      recorded: o(d), d = 5..41: [(5, 5), (7, 9), (9, 7), (11, 31), (13, 63), (15, 17), (17, 255), (19, 513), (21, 65), (23, 2047), (25, 1025), (27, 511), (29, 3277), (31, 341), (33, 33), (35, 455), (37, 3591), (39, 585), (41, 1048575)]
+
+SUMMARY: 6 PASS, 0 WARN, 0 FAIL   [132 s]

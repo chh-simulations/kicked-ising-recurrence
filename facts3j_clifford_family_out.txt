@@ -1,0 +1,52 @@
+facts3j_clifford_family.py   NMAX = 128
+
+S0. Gates
+[PASS] S0a dense U p U^-1 against the tableau image with its sign, five models, sizes 3, 4, 5 (120 generators), max deviation: got 4.996756472263166e-16, expected 0.0 (tol 1e-12)
+[PASS] S0b the model gm = 1, b = pi/4 of this file is the step of facts1 (tableau maps equal), N = 2 to 12: got True, expected True (tol 0)
+[PASS] S0c general rule for the matrix: total longitudinal angle m_j pi/4 on site j gives [[A + D, 1], [1, 0]], D_jj = 1 for two neighbours and odd m_j or one neighbour and even m_j; random m, N = 2 to 12 (number of trials): got 88, expected 88 (tol 0)
+
+S1. Reading of the three papers
+[PASS] S1a Sommers et al., Eq. (59): M_SDKI = s M_C s^-1 with the on-site matrix s = [[1, 0], [1, 1]] (s is its own inverse), circumferences 2 to 130: got 129, expected 129 (tol 0)
+[PASS] S1b Vadali and Turner, Eq. (3): their p_n equals the polynomial pi_(n+1) of this board, n = 0 to 130: got 131, expected 131 (tol 0)
+[PASS] S1c their Theorem 3.2: p_2i = (p_i + p_(i-1))^2 and p_(2i+1) = lambda p_i^2, i = 1 to 64: got 64, expected 64 (tol 0)
+[PASS] S1d their Theorem 3.4 as multiplicities: p_n = lambda^(2^a - 1) g^(2^(a+1)), g squarefree of degree (b - 1)/2, n + 1 = 2^a b, n = 1 to 130: got 130, expected 130 (tol 0)
+[PASS] S1e Romero, Chen, Ban: their second charger equals W U W^-1, U the model g = 0 without boundary fields, W = exp(-i pi/4 Z) on every site; chains and rings of 3 to 6 sites, max deviation: got 1.8134525544816888e-16, expected 0.0 (tol 1e-12)
+      recorded: their second charger, (geometry, sites, least n with U^n = 1 exactly, least n with U^n a multiple of 1): [('chain', 2, 8, 8), ('chain', 3, 24, 12), ('chain', 4, 16, 16), ('chain', 5, 40, 20), ('chain', 6, 24, 24), ('chain', 7, 56, 28), ('ring', 3, 12, 12), ('ring', 4, 4, 4), ('ring', 5, 20, 20), ('ring', 6, 12, 6), ('ring', 7, 28, 28), ('ring', 8, 8, 8)]
+
+S2. Pred-13(a): source chain at g = 0 and g = pi/2
+[PASS] S2a the matrix of one step is [[A, 1], [1, 0]], both values of g, N = 2 to 128: got 254, expected 254 (tol 0)
+[PASS] S2b its order is exactly 2(N + 1) (number of sizes): got 127, expected 127 (tol 0)
+[PASS] S2c S = 0: rank of the sum over one period (number of sizes with rank 0): got 127, expected 127 (tol 0)
+[PASS] S2d reference, dense unitary, N = 2 to 9: T_rec at g = 0 and at g = pi/2: got ([6, 8, 10, 12, 14, 16, 18, 20], [6, 8, 10, 12, 14, 16, 18, 20]), expected ([6, 8, 10, 12, 14, 16, 18, 20], [6, 8, 10, 12, 14, 16, 18, 20]) (tol 0)
+[PASS] S2e exact, tableau with phases: U^(2(N+1)) is a multiple of the identity, so T_rec = 2(N + 1); number of cases (two values of g, N = 2 to 128): got 254, expected 254 (tol 0)
+[PASS] S2f the step of the argument: the matrix has a cyclic vector and is annihilated by ((l^(N+1) + 1)/(l + 1))^2, which is therefore its minimal polynomial (number of sizes): got 127, expected 127 (tol 0)
+
+S3. Pred-13(b): source chain at g = 3 pi/4
+[PASS] S3a the matrix of one step equals that of g = pi/4, N = 2 to 128: got 127, expected 127 (tol 0)
+[PASS] S3b reference, dense unitary, N = 2 to 10: T_rec at g = 3 pi/4 equals the nine published values of g = pi/4: got [8, 12, 10, 48, 18, 24, 56, 60, 62], expected [8, 12, 10, 48, 18, 24, 56, 60, 62] (tol 0)
+[PASS] S3c exact, tableau with phases: U^P at g = 3 pi/4 is the identity or Q exactly as at g = pi/4 (table of facts3_t3_pred), so T_rec is the same; number of sizes: got 127, expected 127 (tol 0)
+      recorded: sizes with residue Q at g = 3 pi/4: 43; with the identity: 84
+
+S4. Pred-13(c): open chain without any field
+[PASS] S4a the matrix of one step is [[A + E_11 + E_NN, 1], [1, 0]], N = 2 to 128: got 127, expected 127 (tol 0)
+[PASS] S4b its order is exactly 2N (number of sizes): got 127, expected 127 (tol 0)
+[PASS] S4c the sum over one period has rank 1 (number of sizes): got 127, expected 127 (tol 0)
+[PASS] S4d it is the all-ones matrix: S p = <p, 1> 1, the vector 1 being that of the parity string (number of sizes): got 127, expected 127 (tol 0)
+[PASS] S4e reference, dense unitary, N = 2 to 9: T_rec: got [8, 12, 16, 20, 24, 28, 32, 36], expected [8, 12, 16, 20, 24, 28, 32, 36] (tol 0)
+[PASS] S4f exact, tableau with phases: U^(2N) is the conjugation by the parity string Y_1 ... Y_N, so T_rec = 4N; number of sizes: got 127, expected 127 (tol 0)
+[PASS] S4g after the run: the matrix has a cyclic vector and is annihilated by (l^N + 1)^2, its minimal polynomial; the factor l + 1 then has multiplicity 2^(a+1) for N = 2^a b, the power of two in the order 2N (number of sizes): got 127, expected 127 (tol 0)
+
+S5. Pred-13(d): ring at g = 0
+[PASS] S5a the matrix of one step is that of the glider automaton, C = 3 to 130: got 128, expected 128 (tol 0)
+[PASS] S5b its order is exactly C for even C and 2C for odd C (number of circumferences): got 128, expected 128 (tol 0)
+[PASS] S5c rank of the sum over one period: 1 for odd C, 2 for even C (number of agreements): got 128, expected 128 (tol 0)
+      outcome of Pred-13(d), odd C (predicted T_rec = 4C): MET, 64 of 64 circumferences
+      outcome of Pred-13(d), C = 2 modulo 4 (predicted T_rec = C): MET, 32 of 32 circumferences
+      outcome of Pred-13(d), C divisible by 4 (predicted T_rec = 2C): NOT MET, 0 of 32 circumferences
+[PASS] S5d reference, dense unitary, C = 3 to 10: T_rec is 4C for odd C and C for even C: got [12, 4, 20, 6, 28, 8, 36, 10], expected [12, 4, 20, 6, 28, 8, 36, 10] (tol 0)
+[PASS] S5e exact, tableau with phases: odd C, U^(2C) is the conjugation by the parity string, T_rec = 4C; number of odd circumferences: got 64, expected 64 (tol 0)
+[PASS] S5f exact: even C, U^C is a multiple of the identity, T_rec = C; number of even circumferences (this contradicts the prediction 2C for C divisible by 4): got 64, expected 64 (tol 0)
+[PASS] S5g after the run: S X_j is the string of Y on the sites of the parity of j for C = 2 modulo 4, and of the other parity for C divisible by 4 (the prediction took the parity of j in both cases); number of even circumferences: got 64, expected 64 (tol 0)
+[PASS] S5h after the run: U sends the string of Y on the even sites to (-1)^(C/2) times itself; number of even circumferences: got 64, expected 64 (tol 0)
+
+SUMMARY: 32 PASS, 0 WARN, 0 FAIL   (247 s)

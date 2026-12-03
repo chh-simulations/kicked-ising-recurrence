@@ -1,0 +1,47 @@
+changes_d2_to_d3.txt   written by patch_T3_paper_d3.py
+
+From draft 2 (md5 729a95f548f9ecbae6e1a6234cc43b8e) to draft 3 (md5 ed2473feaf1b63ef6e92d43be417699d) of the paper, article class.
+The same changes are made in the version for the class of the journal (md5 9f0d428a5e6790260186ebef6937c3b4 to d75ff75be4ba75be525ab2af053b473f).
+E, U, I, G, L: findings of the third audit (AUDIT3_T3_paper_report.md). O: changes of the session.
+10 changes of the text, 3 of the two headers and the date.
+
+1. E1 (the abstract on the checks of the general statements)
+   old: ; the statements for general Clifford unitaries, and for a field reversed at an arbitrary site of the chain, were checked on smaller ranges.
+   new: ; the statements for general Clifford unitaries were checked on samples, and those for a field reversed at an arbitrary site on chains of up to $40$ qubits.
+
+2. I2 (letters of the sentence on Ref. [9] that are in use elsewhere)
+   old: Its Theorem~2.2 states that a $d\times d$ unitary with entries in a number field $K$ can be periodic with period $n$ only if $\varphi(n)$ divides $d!\,[K:\mathbb{Q}]$, with $\varphi$ the totient function.
+   new: Its Theorem~2.2 states that a unitary of dimension $D$ whose entries lie in a number field of degree $m$ over the rationals can be periodic with period $n$ only if the totient of $n$ divides $D!\,m$.
+
+3. L1 (clauses that begin with a symbol: the formula in the introduction)
+   old: with $e=v+2$ if $3\mid q$, $e=v+1$ if $q>1$ and $3\nmid q$, and $e=v$ if $q=1$.
+   new: where the exponent is $e=v+2$ if $3\mid q$, is $e=v+1$ if $q>1$ and $3\nmid q$, and is $e=v$ if $q=1$.
+
+4. O (an open point: the papers on which the appendix of Ref. [8] rests)
+   old: and the largest period in that range is $108086391056891901$, at $C=121$.
+   new: and the largest period in that range is $108086391056891901$, at $C=121$. \n \tocheck{Appendix~F of Ref.~\cite{VK} takes its formalism and the periodicity at sizes $2^n$ from G\"utschow and from G\"utschow, Uphoff, Werner and Zimbor\'as (its Refs.~[60] and [61]), and Ref.~\cite{VK} also cites Schlingemann, Vogts and Werner (its Ref.~[59]). These three papers are to be read and cited, and it is to be checked that they give no period at general sizes.}
+
+5. I1 (the two columns of the matrix named in their order)
+   old: The vectors of these images, $(1\,|\,1)$ and $(u+u^{-1}\,|\,1+u+u^{-1})$, are the columns of $M_{\mathrm{SDKI}}$, and $U_f$ commutes with the translation.
+   new: The vectors of these images, $(1\,|\,1)$ for $Z_s$ and $(u+u^{-1}\,|\,1+u+u^{-1})$ for $X_s$, are the second and the first column of $M_{\mathrm{SDKI}}$, and $U_f$ commutes with the translation.
+
+6. G1 (the reason why the string R commutes with the translation, written out)
+   old: The operator $U_C$ commutes with the translation by one site, hence so does $R$, and the vector $(x|z)$ of $R$ is invariant under translation, so that
+   new: The operator $U_C$ commutes with the translation $\mathcal{T}$ by one site, and $\gamma$ is a number; hence $\mathcal{T}R\mathcal{T}^{-1}=\gamma^{-1}\mathcal{T}U_C^{L}\mathcal{T}^{-1}=R$. The vector $(x|z)$ of $R$ is therefore invariant under translation, so that
+
+7. I2 (the letter b in the proof of Theorem 7(c))
+   old: With $N=2^{\alpha}b$, $b$ odd, the factor $l+1$ has multiplicity $2^{\alpha+1}$, the power of two in $2N$.
+   new: With $2^{\alpha}$ the largest power of two that divides $N$, the factor $l+1$ has multiplicity $2^{\alpha+1}$, the power of two in $2N$.
+
+8. U1 (what the second implementation recomputes, with its ranges)
+   old: written from the stored results, with the orders $P(N)$ and $L(C)$ recomputed by a second implementation (\texttt{facts3o}).
+   new: written from the stored results, with the orders $P(N)$ for $N\le41$ and $L(C)$ for $C\le130$ recomputed by a second implementation (\texttt{facts3o}).
+
+9. O (the list of checks: three audits)
+   old: \item The findings of the two audits were recomputed before the text was changed; the scripts are \texttt{facts3n} and \texttt{facts3p}.
+   new: \item The findings of the three audits were recomputed before the text was changed; the scripts are \texttt{facts3n}, \texttt{facts3p} and \texttt{facts3o}.
+
+10. O (the statement on AI use: three audits)
+   old: Two such audits were made, of the first version of the proofs and of the first draft of this paper; the findings and the outcome of each are in the archive. \tocheck{The corrections made after the second audit have not been audited.}
+   new: Three such audits were made: of the first version of the proofs, of the first draft of this paper, and of the corrections that followed. The findings and the outcome of each are in the archive. \tocheck{The corrections made after the third audit have not been audited.}
+

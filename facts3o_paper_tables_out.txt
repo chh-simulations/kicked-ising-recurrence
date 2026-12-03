@@ -1,0 +1,30 @@
+facts3o_paper_tables.py   python 3.13.18
+input: facts3_table.json   facts3b_ring_out.txt
+
+S1  the chain: stored results of facts3_t3_pred.py
+[PASS] S1a stored sizes N: got (2, 128, 127), expected (2, 128, 127) (tol 0)
+[PASS] S1b order of M by the orbit of a cyclic vector equals the stored P, N = 2 to 41: got 40, expected 40 (tol 0)
+[PASS] S1c stored period T equals 2P when 3 divides N+1 and P otherwise, N = 2 to 128: got 127, expected 127 (tol 0)
+[PASS] S1d the nine values of Anand, Valluri and Ghose, N = 2 to 10: got [8, 12, 10, 48, 18, 24, 56, 60, 62], expected [8, 12, 10, 48, 18, 24, 56, 60, 62] (tol 0)
+[PASS] S1e the four families of the corollary on the stored periods (sizes, all true): got [('2^v, v>=2: 3(N+1)', 6, True), ('3*2^v, v>=1: 8(N+1)', 5, True), ('5*2^v, v>=1: 6(N+1)', 4, True), ('7*2^v, v>=1: 18(N+1)/7', 4, True)], expected [('2^v, v>=2: 3(N+1)', 6, True), ('3*2^v, v>=1: 8(N+1)', 5, True), ('5*2^v, v>=1: 6(N+1)', 4, True), ('7*2^v, v>=1: 18(N+1)/7', 4, True)] (tol 0)
+[PASS] S1f the two neighbouring periods quoted in the text, N = 39 and N = 40: got (240, 2097150), expected (240, 2097150) (tol 0)
+      largest period in the printed range N = 2 to 41: 2097150 at N = 40
+
+S2  the ring: stored results of facts3b_ring.py
+[PASS] S2a stored circumferences C, and exact order equal to the formula at each: got (2, 130, 129, 129), expected (2, 130, 129, 129) (tol 0)
+[PASS] S2b the 24 values of Table 1 of Stephen et al. sit at the even C from 2 to 48: got (True, True, True), expected (True, True, True) (tol 0)
+[PASS] S2c M^L = 1 and M^(L/p) not 1 for every prime p of L, with L the stored order, C = 2 to 130: got 129, expected 129 (tol 0)
+[PASS] S2d L(C) at C = 4, 8, 16, 32, 64, 128 (3C/2): got [6, 12, 24, 48, 96, 192], expected [6, 12, 24, 48, 96, 192] (tol 0)
+[PASS] S2e sizes 3 to 130 with L(C) above 12 C: number, first, L at the first: got (94, 15, 510), expected (94, 15, 510) (tol 0)
+[PASS] S2f L(2(N+1)) = lcm(3, P(N)) on the stored values, N = 2 to 64: got 63, expected 63 (tol 0)
+[PASS] S2g the two neighbouring orders quoted in the text, C = 47 and C = 48: got (25165821, 96), expected (25165821, 96) (tol 0)
+[PASS] S2i b M_C b^-1 has the first column (u + 1/u | 1 + u + 1/u) and the second column (1 | 1), C = 3 to 12: got 10, expected 10 (tol 0)
+[PASS] S2h the largest order for C = 3 to 130 (the size and the order), quoted in the section on earlier work: got (121, 108086391056891901), expected (121, 108086391056891901) (tol 0)
+      largest order in the printed range C = 2 to 49: 25165821 at C = 47
+
+S3  the tables
+[PASS] S3a cells of the two tables (chain, ring), four blocks each: got (40, 48, 0, 0), expected (40, 48, 0, 0) (tol 0)
+[PASS] S3b daggers in the chain table equal the sizes with 3 dividing N+1: got 14, expected 14 (tol 0)
+      written: paper/tables_generated.tex   md5 9a8712bf040918562940345018e1a3b3   2340 bytes
+
+SUMMARY: 17 PASS, 0 WARN, 0 FAIL   (2 s)

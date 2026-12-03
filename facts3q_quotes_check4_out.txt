@@ -1,0 +1,29 @@
+facts3q_quotes_check4.py   python 3.13.18
+
+S1  Anand, Valluri, Davis, Ghose, arXiv:2508.09933v3
+[PASS] S1a title and the four authors at the head of the paper: got [True, True, True, True, True], expected [True, True, True, True, True] (tol 0)
+[PASS] S1b the stamps: arXiv number with version, and accepted in Quantum on 8 April 2026 (one per page): got (True, 18), expected (True, 18) (tol 0)
+[PASS] S1c the subject: exact, state-independent recurrences of Floquet systems: got 1, expected 1 (tol 0)
+[PASS] S1d the method: all possible recurrence times from the cyclotomic structure of the spectrum: got 1, expected 1 (tol 0)
+[PASS] S1e Theorem 2.2: a unitary over a number field K with period n; a totient divides d![K : Q]: got (1, 1), expected (1, 1) (tol 0)
+[PASS] S1f the example is the kicked top: got 1, expected 1 (tol 0)
+[PASS] S1g many-body systems: Ising models are named as within reach of the method: got (1, 1, 1), expected (1, 1, 1) (tol 0)
+[PASS] S1h the words Clifford, kicked Ising and stabilizer do not occur: got (0, 0, 0), expected (0, 0, 0) (tol 0)
+
+S2  von Keyserlingk, Rakovszky, Pollmann, Sondhi, Phys. Rev. X 8, 021013 (journal version)
+[PASS] S2a the running head of the journal: got True, expected True (tol 0)
+[PASS] S2b Section V: exact recurrences on time scales linear in the system size, with a pointer to Appendix F: got (1, 1), expected (1, 1) (tol 0)
+[PASS] S2c Appendix F, its aim: for a certain family of system sizes: got 1, expected 1 (tol 0)
+[PASS] S2d Appendix F, Theorem 1: at most 12L, at least for system sizes L = 2^n: got 1, expected 1 (tol 0)
+[PASS] S2e the circuit is Eq. (33): the two exponents and the number: got (1, 1, 1), expected (1, 1, 1) (tol 0)
+[PASS] S2f the action on operators is Eq. (34): got 1, expected 1 (tol 0)
+[PASS] S2g the words self-dual do not occur: got 0, expected 0 (tol 0)
+[PASS] S2h the references [59], [60], [61] of the journal version: got (1, 1, 1), expected (1, 1, 1) (tol 0)
+[PASS] S2i Appendix F rests on them: the formalism, two facts, and the step to sizes 2^n: got (1, 1, 1, 1), expected (1, 1, 1, 1) (tol 0)
+
+S3  the same statements in the arXiv version 1
+[PASS] S3a five needles, each once in the journal version (hyphens and spaces ignored): got [1, 1, 1, 1, 1], expected [1, 1, 1, 1, 1] (tol 0)
+[PASS] S3b the same five needles, each once in the arXiv version 1 (hyphens and spaces ignored): got [1, 1, 1, 1, 1], expected [1, 1, 1, 1, 1] (tol 0)
+[PASS] S3c the three spellings of the arXiv version 1 that differ from the journal: got (1, 1, 1), expected (1, 1, 1) (tol 0)
+
+SUMMARY: 20 PASS, 0 WARN, 0 FAIL   (0 s)

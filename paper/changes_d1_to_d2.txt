@@ -1,0 +1,35 @@
+changes_d1_to_d2.txt   written by patch_T3_paper_d2.py
+
+From draft 1 (md5 fab4a12d4e54bb93b29cd0f158eebef3) to draft 2 (md5 729a95f548f9ecbae6e1a6234cc43b8e) of the paper, article class.
+The same changes are made in the version for the class of the journal (md5 0b0f02c0ea3a4fdeb06d0ebdded9bdb0 to 9f0d428a5e6790260186ebef6937c3b4).
+All changes are marked O: they follow from two sources read on 1 December 2026 (facts3q).
+7 changes of the text, 3 of the two headers and the date.
+
+1. O (the earlier paper of the group of the source paper: read from its PDF and cited)
+   old: \tocheck{The earlier paper of the same group on exact recurrences, Quantum 10, 2074 (2026), arXiv:2508.09933, is to be read and cited here.}
+   new: In an earlier paper~\cite{AVDG} the same group, with J.~Davis, set up an arithmetic framework for exact, state-independent recurrences of Floquet unitaries. \n Its Theorem~2.2 states that a $d\times d$ unitary with entries in a number field $K$ can be periodic with period $n$ only if $\varphi(n)$ divides $d!\,[K:\mathbb{Q}]$, with $\varphi$ the totient function. \n The example treated there is the kicked top, and Ising models are named as within reach of the method.
+
+2. O (Ref. [8] from the journal version: the statement of the main text and the theorem of the appendix)
+   old: Reference~\cite{VK} states that translation-invariant Clifford circuits have exact recurrences of the unitary on time scales linear in the system size, and proves for centred translation-invariant automata that the recurrence time of the unitary is at most $12C$ at $C=2^n$.
+   new: The main text of Ref.~\cite{VK} states that translation-invariant Clifford circuits have exact recurrences of the unitary on time scales linear in the system size, and refers to its Appendix~F. The theorem proved there, for centred translation-invariant automata, bounds the recurrence time of the unitary by $12C$ ``at least for system sizes'' $C=2^n$.
+
+3. O (the open point on Ref. [8] goes; the largest period of the range is named)
+   old: the first being $C=15$ with the period $510$. \n \tocheck{All statements about Ref.~\cite{VK}, here, in the abstract, in the introduction and after Corollary~\ref{cor:general}, rest on version 1 of the arXiv paper. The journal version is to be read before submission.}
+   new: the first being $C=15$ with the period $510$, and the largest period in that range is $108086391056891901$, at $C=121$.
+
+4. O (the list of checks: the new source)
+   old: The statements quoted from Refs.~\cite{AVG,SNBER,SHG,VT,RCB,VK} were checked
+   new: The statements quoted from Refs.~\cite{AVG,SNBER,SHG,VT,RCB,VK,AVDG} were checked
+
+5. O (the list of checks: the new script)
+   old: (\texttt{facts3f}, \texttt{facts3i}, \texttt{facts3l}, \texttt{facts3p}); for Ref.~\cite{VK}
+   new: (\texttt{facts3f}, \texttt{facts3i}, \texttt{facts3l}, \texttt{facts3p}, \texttt{facts3q}); for Ref.~\cite{VK}
+
+6. O (the list of checks: both versions of Ref. [8] were read)
+   old: for Ref.~\cite{VK} the arXiv version~1 was read.
+   new: for Ref.~\cite{VK} the arXiv version~1 and the journal version were read.
+
+7. O (the bibliography: the new reference)
+   old: \end{thebibliography}
+   new: \bibitem{AVDG} A.~Anand, D.~Valluri, J.~Davis, and S.~Ghose, Quantum recurrences and the arithmetic of Floquet dynamics, Quantum \textbf{10}, 2074 (2026); arXiv:2508.09933v3. \n \end{thebibliography}
+

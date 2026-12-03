@@ -1,0 +1,36 @@
+facts3c_structure.py   python 3.13.18   numpy 2.5.3   NMAX = 128
+P(N) read from facts3_table.json for 127 sizes
+
+S0  gates
+[PASS] S0a step with all signs + = the step of facts1, every generator image with phase, N = 2..40; mismatches: got 0, expected 0 (tol 0)
+[PASS] S0b step with reversed fields: tableau = dense conjugation on every generator, N = 2..6; 40 choices of signs; mismatches: got 0, expected 0 (tol 0)
+[PASS] S0c dense U_F with all signs + = dense U_F of facts1, N = 2..8: got True, expected True (tol 0)
+[PASS] S0d sum 1 + M + ... + M^(n-1) by doubling = plain sum, N = 2..12, six values of n each; mismatches: got 0, expected 0 (tol 0)
+[PASS] S0e the step with b_1 reversed = the unchanged step followed by conjugation with X_1 (the Pauli p of the argument), N = 2..40; mismatches: got 0, expected 0 (tol 0)
+
+S1  Pred-8(a): b_1 = -pi/4
+[PASS] S1a dense reference, T_rec for N = 2..10: got [4, 12, 10, 24, 18, 24, 28, 60, 62], expected [4, 12, 10, 24, 18, 24, 28, 60, 62] (tol 0)
+[PASS] S1b these are P(N) of the unchanged model: got [4, 12, 10, 24, 18, 24, 28, 60, 62], expected [4, 12, 10, 24, 18, 24, 28, 60, 62] (tol 0)
+[PASS] S1c the F_2 matrix is unchanged by the reversal, N = 2..128; sizes: got 127, expected 127 (tol 0)
+[PASS] S1d tableau: U'^P is the identity with phases, so T_rec = P, for every N = 2..128; sizes where not: got 0, expected 0 (tol 0)
+
+S2  Pred-8(b): g reversed on one site s
+[PASS] S2a dense reference, N = 4..8, every site s: T_rec = 2P if 3 | N + 1 and 3 | s, else P; 30 cases; mismatches: got 0, expected 0 (tol 0)
+[PASS] S2b tableau, N = 2..128, s = 1, 2, 3: T_rec/P = 2 if 3 | N + 1 and s = 3, else 1; 380 cases; mismatches: got 0, expected 0 (tol 0)
+
+S3  Pred-10(a), (b), (c)
+[PASS] S3a nullity of (M + 1)^j = min(j, 2^(v+2)), j = 1..2^(v+2)+1, for the 43 sizes with 3 | N + 1; M + 1 invertible for the others; sizes where not: got 0, expected 0 (tol 0)
+[PASS] S3b for 3 | N + 1 the vector of Q (x = z = u) is fixed by M; sizes where not: got 0, expected 0 (tol 0)
+[PASS] S3c the sum 1 + M + ... + M^(P-1) is p -> <p, u> u for 3 | N + 1 and zero otherwise; sizes where not: got 0, expected 0 (tol 0)
+[PASS] S3d M is cyclic: the vectors M^t e, t = 0..2N-1, e the vector of X_1, have rank 2N; sizes where not: got 0, expected 0 (tol 0)
+
+S4  Pred-10(d): Fibonacci polynomials
+[PASS] S4a pi_(N+1) = x^(2^v - 1) g^(2^(v+1)), g squarefree of degree (q-1)/2 with g(0) = 1, N = 2..128; sizes where not: got 0, expected 0 (tol 0)
+[PASS] S4b pi_(N+1) has degree N and vanishes at A, and A is cyclic (so it is the minimal and the characteristic polynomial of A); sizes where not: got 0, expected 0 (tol 0)
+
+S5  steps of the argument for the closed form
+[PASS] S5a lambda^N pi_(N+1)(lambda + 1/lambda + 1) has degree 2N and vanishes at M (with S3d: it is the minimal polynomial of M), N = 2..128; sizes where not: got 0, expected 0 (tol 0)
+[PASS] S5b its factorisation: (l^2 + l + 1)^(2^v - 1) * (l + 1)^(2^(v+2)) [only if 3 | q] * h^(2^(v+1)), h squarefree; sizes where not: got 0, expected 0 (tol 0)
+[PASS] S5c for 3 | N + 1: (4N + 4)/3 terms of the Ising exponent anticommute with Q, a multiple of 4, and their Z factors multiply to the identity; sizes where not: got 0, expected 0 (tol 0)
+
+SUMMARY: 20 PASS, 0 WARN, 0 FAIL   [245 s]

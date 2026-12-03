@@ -1,0 +1,56 @@
+facts3g_model_gate.py
+
+S0. Gates of the exact arithmetic
+[PASS] S0a z^8 = 1 and z^4 = -1 in the 4-tuple arithmetic: got ((1, 0, 0, 0), (-1, 0, 0, 0)), expected ((1, 0, 0, 0), (-1, 0, 0, 0)) (tol 0)
+[PASS] S0b (z - z^3)^2 = 2, so that r = (z - z^3)/2 is 1/sqrt(2): got (2, 0, 0, 0), expected (2, 0, 0, 0) (tol 0)
+[PASS] S0c |z - z^3 - sqrt(2)| as a complex number: got 3.1401849173675503e-16, expected 0.0 (tol 1e-14)
+[PASS] S0d exact matrix product against the complex product on a random pair, max deviation: got 2.1610313646285627e-14, expected 0.0 (tol 1e-10)
+[PASS] S0e exact characteristic polynomial against numpy on a random 5 x 5 matrix, max deviation of the coefficients: got 1.0219175716994974e-11, expected 0.0 (tol 1e-08)
+
+S1. Example 9 of arXiv:2610.17137v1 (QUOTED: Eqs. (24), (26), (27) and U_F^10 = i I at N = 4)
+[PASS] S1a N = 4: exact matrix V/4 against dense_UF of the file of 24 November, max deviation: got 1.4152622167509192e-16, expected 0.0 (tol 1e-13)
+[PASS] S1b N = 4: the coefficient of x^d in det(x - V) is divisible by 4^(16 - d) for every d: got True, expected True (tol 0)
+      recorded: exact characteristic polynomial of U_F, N = 4: (1) x^16 + (1*z) x^15 + (1*z) x^11 + (1*z^2) x^10 + (-1*z^2) x^6 + (-1*z^3) x^5 + (-1*z^3) x^1 + (1) x^0
+[PASS] S1c N = 4: the exact characteristic polynomial of U_F equals Eq. (24): x^16 + z x^15 + z x^11 + z^2 x^10 - z^2 x^6 - z^3 x^5 - z^3 x + 1: got True, expected True (tol 0)
+[PASS] S1d N = 4: numpy characteristic polynomial of the dense reference against Eq. (24), max deviation of the coefficients: got 6.724444493402033e-14, expected 0.0 (tol 1e-09)
+[PASS] S1e (x^10 - z^2) * (x^6 + z x^5 + z x + z^2) equals the polynomial of Eq. (24), exact: got True, expected True (tol 0)
+[PASS] S1f x^6 + z x^5 + z x + z^2 divides x^10 - z^2 exactly (so x^10 - z^2 is the squarefree part and the sextic is gcd(f, f'), Eqs. (26), (27)): got True, expected True (tol 0)
+[PASS] S1g N = 4: number of distinct eigenvalues of the dense reference (d_sf of the source): got 10, expected 10 (tol 0)
+[PASS] S1h N = 4: every eigenvalue is a tenth root of i, max deviation of lambda^10 from i: got 1.1887165753354066e-14, expected 0.0 (tol 1e-10)
+[PASS] S1i N = 4, exact: least n with U_F^n a multiple of the identity, and the exponent k of the phase z^k (source: n_rec = 10, U_F^10 = zeta_4 I = i I, that is k = 2): got (10, 2), expected (10, 2) (tol 0)
+      recorded: N = 2  exact T_rec = 8  U_F^T_rec = z^0 * identity, z = exp(2 pi i/8)   (0.0 s)
+      recorded: N = 3  exact T_rec = 12  U_F^T_rec = z^0 * identity, z = exp(2 pi i/8)   (0.0 s)
+      recorded: N = 4  exact T_rec = 10  U_F^T_rec = z^2 * identity, z = exp(2 pi i/8)   (0.0 s)
+      recorded: N = 5  exact T_rec = 48  U_F^T_rec = z^0 * identity, z = exp(2 pi i/8)   (0.3 s)
+      recorded: N = 6  exact T_rec = 18  U_F^T_rec = z^2 * identity, z = exp(2 pi i/8)   (0.9 s)
+[PASS] S1j N = 2 to 6, exact with the global phase kept: the periods equal the published 8, 12, 10, 48, 18: got [8, 12, 10, 48, 18], expected [8, 12, 10, 48, 18] (tol 0)
+[PASS] S1k N = 2 to 6: the phase at recurrence is an eighth root of unity in every case: got True, expected True (tol 0)
+
+S2. The automaton T_f of arXiv:1806.08780v3 on a ring (QUOTED: Eqs. (5), (6), (8), (20), Section 5.1, Appendix D)
+[PASS] S2a matrix built from the two images of Eq. (20) equals ring_matrix(C) of facts3b_ring.py, circumferences 2 to 130: got 129, expected 129 (tol 0)
+[PASS] S2b t^2 = Tr(t) t + 1 (their Eq. (8)) holds for the matrix of T_f, circumferences 2 to 130: got 129, expected 129 (tol 0)
+[PASS] S2c Tr(t) = 1 + u + 1/u for T_f, so the constant term is 1 and the trace is neither 0, 1 nor u^c + u^-c: fractal class; circumferences 3 to 130: got 128, expected 128 (tol 0)
+[PASS] S2d order of T_f at the circumferences 2, 4, ..., 128 (Appendix D with constant term 1: 3N/2; Table 1 has the first five): got [3, 6, 12, 24, 48, 96, 192], expected [3, 6, 12, 24, 48, 96, 192] (tol 0)
+[PASS] S2e control of the convention, glider automaton of Eq. (6): order N for even N and 2N for odd N (their Section 5.1), circumferences 2 to 64: got [2, 6, 4, 10, 6, 14, 8, 18, 10, 22, 12, 26, 14, 30, 16, 34, 18, 38, 20, 42, 22, 46, 24, 50, 26, 54, 28, 58, 30, 62, 32, 66, 34, 70, 36, 74, 38, 78, 40, 82, 42, 86, 44, 90, 46, 94, 48, 98, 50, 102, 52, 106, 54, 110, 56, 114, 58, 118, 60, 122, 62, 126, 64], expected [2, 6, 4, 10, 6, 14, 8, 18, 10, 22, 12, 26, 14, 30, 16, 34, 18, 38, 20, 42, 22, 46, 24, 50, 26, 54, 28, 58, 30, 62, 32, 66, 34, 70, 36, 74, 38, 78, 40, 82, 42, 86, 44, 90, 46, 94, 48, 98, 50, 102, 52, 106, 54, 110, 56, 114, 58, 118, 60, 122, 62, 126, 64] (tol 0)
+[PASS] S2f control: the trace of the glider matrix is u + 1/u (their Eq. (7)), circumference 7: got True, expected True (tol 0)
+[PASS] S2g control, periodic class: trace a = 0 or 1 gives the period a + 2 at every circumference 2 to 20 (their Section 5.1): got [(2, 3)], expected [(2, 3)] (tol 0)
+
+S3. The open chain as T_f with open ends
+[PASS] S3a matrix over F_2 of one Floquet step (A -> U_F A U_F^-1) equals Eq. (20) with the outside neighbours dropped, N = 2 to 128: got 127, expected 127 (tol 0)
+[PASS] S3b dense reference, N = 4 and 5: U_F p U_F^-1 equals the tableau image with its sign for all generators, max deviation: got 2.6020852139652106e-16, expected 0.0 (tol 1e-12)
+      recorded: N = 6   X1 -> - Y1 X2      Z1 -> + X1
+      recorded: N = 6   X2 -> - X1 Y2 X3      Z2 -> + X2
+      recorded: N = 6   X3 -> - X2 Y3 X4      Z3 -> + X3
+      recorded: N = 6   X6 -> - X5 Y6      Z6 -> + X6
+      recorded: signs (image of X_j, image of Z_j) for N = 4 to 40: bulk [('-', '+')], first site [('-', '+')], last site [('-', '+')]
+[PASS] S3c the pair of signs is the same at every bulk site, N = 4 to 40 (number of distinct pairs): got 1, expected 1 (tol 0)
+[PASS] S3d the pair of signs at the first site and at the last site (number of distinct pairs at each end): got (1, 1), expected (1, 1) (tol 0)
+
+S4. Pred-11: recurrence on the ring modulo shifts
+      recorded: 52 circumferences in 2 to 130 have order at most 4000; the largest of them is 128
+[PASS] S4a reference, all powers n = 1 to L(C) tested against all shifts u^d: the first power that is a shift is n = L(C) with d = 0 (circumferences with L at most 4000): got 52, expected 52 (tol 0)
+[PASS] S4b Pred-11(a): even circumferences 2 to 130 with even order (the only candidates, n = L/2 and d = C/2) at which M^(L/2) = u^(C/2); number of candidates 64: got [], expected [] (tol 0)
+[PASS] S4c the even circumferences with odd order: got [2], expected [2] (tol 0)
+[PASS] S4d Pred-11(b): M^(L/2) = (1 + u^(C/4) + u^(-C/4)) * identity at C = 4, 8, 16, 32, 64, 128: got [True, True, True, True, True, True], expected [True, True, True, True, True, True] (tol 0)
+
+SUMMARY: 31 PASS, 0 WARN, 0 FAIL   (43 s)

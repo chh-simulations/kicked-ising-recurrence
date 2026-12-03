@@ -1,0 +1,36 @@
+facts3h_ring_signs.py   CMAX = 130
+
+S0. Gates
+[PASS] S0a dense U p U^-1 against the tableau image with its sign, C = 3, 4, 5, no reversed field and a reversed field at the first or the last site (72 generators), max deviation: got 2.302518158736347e-16, expected 0.0 (tol 1e-12)
+[PASS] S0b the dense ring unitary is unitary, C = 5, max deviation: got 1.1102230246251565e-16, expected 0.0 (tol 1e-12)
+[PASS] S0c the dense ring unitary commutes with the translation by one site, C = 5, max deviation: got 2.7755575615628914e-17, expected 0.0 (tol 1e-12)
+[PASS] S0d the tableau of one step is symplectic with Hermitian images, C = 3 to 12: got True, expected True (tol 0)
+
+S1. Pred-12(a): the matrix of the ring step
+[PASS] S1a matrix over F_2 of A -> U_C A U_C^-1 equals the matrix of T_f built from Eq. (20) of arXiv:1806.08780, C = 3 to 130: got 128, expected 128 (tol 0)
+[PASS] S1b the same matrix with the field reversed on the first site (a reversed field changes signs only), C = 3 to 130: got 128, expected 128 (tol 0)
+
+S2. Pred-12(b): the period of the ring with the signs
+[PASS] S2a the order of the ring matrix equals the formula of statement C, C = 3 to 130 (number of agreements): got 128, expected 128 (tol 0)
+      recorded: C = [3, 4, 5, 6, 7, 8, 9, 10]: dense recurrence periods [6, 6, 15, 12, 9, 12, 42, 30], L(C) = [6, 6, 15, 12, 9, 12, 42, 30]
+[PASS] S2b reference: least n with U_C^n a multiple of the identity by the dense unitary (tol 1e-8 on the trace), C = 3 to 10, equals L(C): got [6, 6, 15, 12, 9, 12, 42, 30], expected [6, 6, 15, 12, 9, 12, 42, 30] (tol 0)
+      recorded: slowest size C = 121 (L = 108086391056891901), 3.2 s; total so far 215 s
+[PASS] S2c exact, tableau with phases: number of circumferences 3 to 130 at which U_C^L is a multiple of the identity (the period is L): got 128, expected 128 (tol 0)
+[PASS] S2d the circumferences divisible by 3 among them (the fixed space of the matrix has dimension 2 there; the period is still L): got 43, expected 43 (tol 0)
+      recorded: largest period in the range: L(121) = 108086391056891901
+
+S3. Pred-12(c): one reversed field
+[PASS] S3a reference: dense unitary with the field reversed on site s, C = 3 to 8 and every s (33 cases): 2L when 3 divides C, L otherwise: got ['2L', '2L', '2L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', '2L', '2L', '2L', '2L', '2L', '2L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L'], expected ['2L', '2L', '2L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', '2L', '2L', '2L', '2L', '2L', '2L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L'] (tol 0)
+[PASS] S3b exact, tableau with phases, field reversed on the first site: circumferences 3 to 130 with period 2L: got [3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84, 87, 90, 93, 96, 99, 102, 105, 108, 111, 114, 117, 120, 123, 126, 129], expected [3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60, 63, 66, 69, 72, 75, 78, 81, 84, 87, 90, 93, 96, 99, 102, 105, 108, 111, 114, 117, 120, 123, 126, 129] (tol 0)
+[PASS] S3c exact, same runs: circumferences with period L: got [4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29, 31, 32, 34, 35, 37, 38, 40, 41, 43, 44, 46, 47, 49, 50, 52, 53, 55, 56, 58, 59, 61, 62, 64, 65, 67, 68, 70, 71, 73, 74, 76, 77, 79, 80, 82, 83, 85, 86, 88, 89, 91, 92, 94, 95, 97, 98, 100, 101, 103, 104, 106, 107, 109, 110, 112, 113, 115, 116, 118, 119, 121, 122, 124, 125, 127, 128, 130], expected [4, 5, 7, 8, 10, 11, 13, 14, 16, 17, 19, 20, 22, 23, 25, 26, 28, 29, 31, 32, 34, 35, 37, 38, 40, 41, 43, 44, 46, 47, 49, 50, 52, 53, 55, 56, 58, 59, 61, 62, 64, 65, 67, 68, 70, 71, 73, 74, 76, 77, 79, 80, 82, 83, 85, 86, 88, 89, 91, 92, 94, 95, 97, 98, 100, 101, 103, 104, 106, 107, 109, 110, 112, 113, 115, 116, 118, 119, 121, 122, 124, 125, 127, 128, 130] (tol 0)
+[PASS] S3d exact, field reversed on site s, C = 3 to 12 and every s (75 cases): 2L when 3 divides C, L otherwise: got ['2L', '2L', '2L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', '2L', '2L', '2L', '2L', '2L', '2L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', '2L', '2L', '2L', '2L', '2L', '2L', '2L', '2L', '2L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', '2L', '2L', '2L', '2L', '2L', '2L', '2L', '2L', '2L', '2L', '2L', '2L'], expected ['2L', '2L', '2L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', '2L', '2L', '2L', '2L', '2L', '2L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', '2L', '2L', '2L', '2L', '2L', '2L', '2L', '2L', '2L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', 'L', '2L', '2L', '2L', '2L', '2L', '2L', '2L', '2L', '2L', '2L', '2L', '2L'] (tol 0)
+
+S4. The sum over one period (step 3 of the argument of Pred-12)
+[PASS] S4a rank of S: 2 at the circumferences divisible by 3 and 0 at the others, C = 3 to 130 (number of agreements): got 128, expected 128 (tol 0)
+[PASS] S4b dimension of the fixed space of M: 2 at the circumferences divisible by 3 and 0 at the others (number of agreements): got 128, expected 128 (tol 0)
+[PASS] S4c M S = S, so the image of S lies in the fixed space (number of circumferences): got 128, expected 128 (tol 0)
+[PASS] S4d S is self-adjoint for the symplectic form, J S^T J = S (number of circumferences): got 128, expected 128 (tol 0)
+[PASS] S4e the three strings of Y on the sites not congruent to a modulo 3 are fixed by M (circumferences divisible by 3): got 43, expected 43 (tol 0)
+[PASS] S4f S X_s is not zero for every site s (circumferences divisible by 3): got 43, expected 43 (tol 0)
+
+SUMMARY: 20 PASS, 0 WARN, 0 FAIL   (246 s)

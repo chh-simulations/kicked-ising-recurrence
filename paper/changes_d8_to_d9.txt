@@ -1,0 +1,92 @@
+changes_d8_to_d9.txt   written by patch_T3_paper_d9.py
+
+Paper: from draft 8 (md5 b7c56502670e27029c658cb50428945a) to draft 9 (md5 e512a4e63122dac7fb37937a27dbc98b).
+Supplement: from draft 8 (md5 9e80aa3b4cbe37ec0a465f5f688a1e68) to draft 9 (md5 adc1cb9b389f483bd7cf6a1c4726a168); its reference list is that of the paper.
+S: the two sources supplied as files (Martin, Odlyzko and Wolfram 1984; Raussendorf 2005). R: the second review. M: header and version.
+16 replacements in the paper, 4 in the supplement. Open marks left in the paper: 0.
+The reference list is in the order of first citation: unchanged.
+
+PAPER
+
+1. M (header of the file)
+   old: % T3_paper.tex   draft 8, 2 December 2026, prepared for J. Phys. A: Math. Theor. \n % Made by patch_T3_paper_d8.py from draft 7; the chain is build_T3_paper.py (draft 0), then the patches d1 to d8.
+   new: % T3_paper.tex   draft 9, 2 December 2026, prepared for J. Phys. A: Math. Theor. \n % Made by patch_T3_paper_d9.py from draft 8; the chain is build_T3_paper.py (draft 0), then the patches d1 to d9.
+
+2. M (the number of the version in the properties of the PDF)
+   old: \hypersetup{pdfsubject={Version 8 of 2 December 2026}}
+   new: \hypersetup{pdfsubject={Version 9 of 2 December 2026}}
+
+3. R (introduction: the rule for the phases i and -i, which the abstract announces, stated where the reader first meets it)
+   old: $U_F^{\Trec(N)}$ is the identity if $N$ is odd or $3$ divides $N+1$, and it is $i$ or $-i$ otherwise (Theorem~\ref{thm:phase});
+   new: $U_F^{\Trec(N)}$ is the identity if $N$ is odd or $3$ divides $N+1$, and otherwise it is $\bigl(\tfrac{3}{N+1}\bigr)(-i)^{\Trec(N)/2}$, which is $i$ or $-i$, with the Jacobi symbol $\bigl(\tfrac{3}{N+1}\bigr)$ equal to $1$ if $N+1\equiv\pm1$ and to $-1$ if $N+1\equiv\pm5$ modulo $12$ (Theorem~\ref{thm:phase});
+
+4. R (after Theorem 2: where the statement on the fixed vectors is proved)
+   old: Hence $\Trec(N)=2P(N)$ if $3$ divides $N+1$ and $\Trec(N)=P(N)$ otherwise. \n \end{thm}
+   new: Hence $\Trec(N)=2P(N)$ if $3$ divides $N+1$ and $\Trec(N)=P(N)$ otherwise. \n \end{thm} \n Parts (i) and (ii) rest on the fixed vectors of $M$: there is none other than zero unless $3$ divides $N+1$, and then the only one is the vector of $Q$ (Lemma~\ref{lem:fix}).
+
+5. R (after Theorem 7: why the field 3 pi/4 gives the period of pi/4)
+   old: since $g$ and $g+\pi$ give the same operator up to a phase, \n Theorems~\ref{thm:B} and \ref{thm:G}(a,b) cover them.
+   new: since $g$ and $g+\pi$ give the same operator up to a phase, \n Theorems~\ref{thm:B} and \ref{thm:G}(a,b) cover them. \n The operator for $g=3\pi/4$ is, up to a phase, that for $g=\pi/4$ times the Pauli string $\prod_jX_j$; this string commutes with $Q$ when $3$ divides $N+1$, which is why part (b) repeats Theorem~\ref{thm:B}.
+
+6. S (results: the credit to Raussendorf, after his paper was read in full)
+   old: For $g=0$ the recurrence after $2(N+1)$ steps that Theorem~\ref{thm:G}(a) states follows from a result of Raussendorf~\cite{Raussendorf} (Sec.~\ref{sec:related}).
+   new: For $g=0$ the period of Theorem~\ref{thm:G}(a) is in substance in a paper of Raussendorf~\cite{Raussendorf} (Sec.~\ref{sec:related}).
+
+7. S (relation to earlier work, the rule sigma: the periods on the cycle are in the paper of 1984)
+   old: These are the orders of the matrices in Theorem~\ref{thm:G}(a) and (d).
+   new: These are the orders of the matrices in Theorem~\ref{thm:G}(a) and (d). \n The periods on the cycle are already in Sec.~4E of Ref.~\cite{MOW}, which gives the maximal cycle length of the second-order rule with $x+x^{-1}$ and two values per site as $N$ for even $N$ and $2N$ for odd $N$; the proof is said there to be simple and is not given.
+
+8. S (relation to earlier work, the chain with g = 0: the matrix of the transition function)
+   old: for computation by translation-invariant operations on a chain (his Eq.~(1)).
+   new: for computation by translation-invariant operations on a chain (his Eq.~(1)); its action on Pauli strings is the matrix of his Eq.~(9).
+
+9. S (the same paragraph: the cycle of 2(N+1) steps, the remark on the total spin and what follows from it; the sentence of draft 8 gave his paper too little)
+   old: His Eq.~(3) states that $T^{N+1}$ is the reflection that sends the state of the chain into its mirror image. For $g=0$ it gives $U_F^{2(N+1)}=(-i)^{(N+1)^2}$, which is the recurrence of Theorem~\ref{thm:G}(a) with its phase; that no smaller power of $U_F$ is a multiple of the identity follows from the order $2(N+1)$ of the matrix, found in the proof of that theorem. \n The case $g=\pi/2$ is not covered by it: there the power $N+1$ carries signs for odd $N\ge3$.
+   new: His Eq.~(3), proved in his appendix, states that $T^{N+1}$ is the reflection that sends the state of the chain into its mirror image, and he notes that a full cycle, after which $T$ returns to the identity, takes $2(N+1)$ steps. \n He also remarks, without proof, that for the chain started with all qubits in the state $|0\rangle$ the expectation of $\sum_jZ_j$ after $t$ steps is $N$ if $N+1$ divides $t$ and zero otherwise; it follows that no power of $T$ below the $2(N+1)$-th is a multiple of the identity. \n For $g=0$ the period of Theorem~\ref{thm:G}(a) is therefore in that paper in substance, and \eqref{eq:g0} adds the phase: $U_F^{2(N+1)}=(-i)^{(N+1)^2}$. \n The case $g=\pi/2$ is not covered by it: there the power $N+1$ carries signs for odd $N\ge3$. The proof in Sec.~\ref{sec:other} obtains the period for both values from the order of the matrix.
+
+10. S (after Corollary 3: the embedding of the chain in the ring, with the two papers that have it)
+   old: \begin{proof} Compare \eqref{eq:C} for $w=v+1$, $c=q$ with \eqref{eq:A} in the three cases of $e$. \end{proof}
+   new: \begin{proof} Compare \eqref{eq:C} for $w=v+1$, $c=q$ with \eqref{eq:A} in the three cases of $e$. \end{proof} \n That $P(N)$ divides $L(2(N+1))$ can be seen without the formulas. Number the sites of the ring of $2(N+1)$ sites from $0$. The vectors that are invariant under the reflection $j\mapsto -j$ and vanish at the sites $0$ and $N+1$ are sent to vectors of the same kind by the multiplication by $1+u+u^{-1}$, which acts on their entries at the sites $1,\dots,N$ as $1+A$. So $M$ is the restriction of $M_{2(N+1)}$ to the pairs of such vectors. \n For rules of first order this embedding of a chain with fixed ends is in Sec.~4F of Ref.~\cite{MOW}; the appendix of Ref.~\cite{Raussendorf} solves the recurrence with $x+x^{-1}$ on the chain by the same folding.
+
+11. S (proof of Theorem 7(a): the matrix is that of Raussendorf)
+   old: (a) Let $M_0=\begin{pmatrix}A&1\\1&0\end{pmatrix}$. As in Lemma~\ref{lem:cyclic}, with $B=A$,
+   new: (a) Let $M_0=\begin{pmatrix}A&1\\1&0\end{pmatrix}$; with the two halves of the coordinates exchanged it is the matrix of Eq.~(9) of Ref.~\cite{Raussendorf}. As in Lemma~\ref{lem:cyclic}, with $B=A$,
+
+12. S (proof of Theorem 7(d): the order of the matrix was stated in 1984)
+   old: as stated in Ref.~\cite{SNBER}. Let $S$ be the sum over a period.
+   new: as stated in Refs.~\cite{SNBER,MOW}. Let $S$ be the sum over a period.
+
+13. R (section on the checks: two reviews)
+   old: The findings of the four audits, of one review and of the report of the second AI agent were recomputed before the text was changed.
+   new: The findings of the four audits, of two reviews and of the report of the second AI agent were recomputed before the text was changed.
+
+14. S (section on the checks: how the two files were read)
+   old: The same was done for Figure~1 of Ref.~\cite{Zaidenberg} and for Corollary~4.7 of Ref.~\cite{BR}, whose PDF is a scan.
+   new: The same was done for Figure~1 of Ref.~\cite{Zaidenberg} and for Corollary~4.7 of Ref.~\cite{BR}, whose PDF is a scan. The file of Ref.~\cite{MOW} is a scan as well, and the formula quoted from its Sec.~4E was read on the page image; for Ref.~\cite{Raussendorf} the arXiv version~2 was read.
+
+15. S, R (AI disclosure statement: what has not been audited)
+   old: The corrections that answer the fourth audit were checked by scripts and have not been audited again.
+   new: The corrections that answer the fourth audit, and the changes of the ninth draft, which followed a second review and the reading of two sources, were checked by scripts and have not been audited again.
+
+16. S (AI disclosure statement: the two references are now files supplied by the author)
+   old: References~\cite{MOW} and \cite{Raussendorf}, to which the second agent pointed, were read on the web, the first in a reprint and the second in its arXiv version.
+   new: References~\cite{MOW} and \cite{Raussendorf} were pointed out by the second agent; the author then supplied their files, and what is said of them here was compared with these files as for the other references.
+
+SUPPLEMENT
+
+S1. M (header of the file)
+   old: % T3_supplement.tex   supplementary material to T3_paper.tex, draft 8, 2 December 2026
+   new: % T3_supplement.tex   supplementary material to T3_paper.tex, draft 9, 2 December 2026
+
+S2. R (which results come from more than one program)
+   old: \ref{P-lem:local} and \ref{P-lem:vanish} have no check of their own. \n \begin{itemize}
+   new: \ref{P-lem:local} and \ref{P-lem:vanish} have no check of their own. \n Several results were obtained by more than one program. The orders $P(N)$ and $L(C)$ were recomputed by a second implementation (\texttt{facts3o}). The four auditors and the second AI agent named in the paper wrote programs of their own, which are in the archive (the folders \texttt{audit/auditor\_files} to \texttt{audit/auditor4\_files} and \texttt{audit/suggest\_agent\_files}). Where an item below names tableaux, dense matrices or exact integer matrices side by side, these are separate computations of the same statement. \n \begin{itemize}
+
+S3. S (the statements quoted from the references: the two new files)
+   old: \texttt{facts3s}, \texttt{facts3t} T6).
+   new: \texttt{facts3s}, \texttt{facts3t} T6, \texttt{facts3z} Z1, Z2).
+
+S4. S, R (new items: the checks made with the gate of the two sources and of the second review)
+   old: (\texttt{facts3y} Y1, Y2, Y5). \n \end{itemize}
+   new: (\texttt{facts3y} Y1, Y2, Y5). \n \item The statements of Sec.~\ref{P-sec:related} on Ref.~\cite{Raussendorf}: the signal of the total spin of its remark~2, for $N=2$ to $64$ and every number of steps up to $2(N+1)$, with the consequence that no smaller power of the transition function is a multiple of the identity; the matrix of its Eq.~(9) for $N=2$ to $64$ (\texttt{facts3z} Z3, Z4). \n \item The order for the rule with $x+x^{-1}$ on rings of $3$ to $130$ sites, as Ref.~\cite{MOW} states it for two values per site; the embedding of the chain in the ring of $2(N+1)$ sites described after Corollary~\ref{P-cor:chainring}, for $N=2$ to $40$ (\texttt{facts3z} Z5, Z6). \n \item The points of a second review, of draft~8, were recomputed; none led to the correction of a statement (\texttt{facts3z} Z7). \n \end{itemize}
+

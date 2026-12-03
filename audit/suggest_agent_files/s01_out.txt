@@ -1,0 +1,112 @@
+== (1) dense, chain of the manuscript
+N=2 dense T_rec=8 table=8 phase=(1+0j) OK
+N=3 dense T_rec=12 table=12 phase=(1+0j) OK
+N=4 dense T_rec=10 table=10 phase=(-0+1j) OK
+N=5 dense T_rec=48 table=48 phase=(1+0j) OK
+N=6 dense T_rec=18 table=18 phase=(-0+1j) OK
+N=7 dense T_rec=24 table=24 phase=(1-0j) OK
+N=8 dense T_rec=56 table=56 phase=(1-0j) OK
+N=9 dense T_rec=60 table=60 phase=(1-0j) OK
+== (1b) dense, ring of the manuscript
+C=3 dense period=6 table L(C)=6 phase=-1j OK
+C=4 dense period=6 table L(C)=6 phase=(1+0j) OK
+C=5 dense period=15 table L(C)=15 phase=(0.707107+0.707107j) OK
+C=6 dense period=12 table L(C)=12 phase=(1+0j) OK
+C=7 dense period=9 table L(C)=9 phase=(-0.707107-0.707107j) OK
+C=8 dense period=12 table L(C)=12 phase=(1-0j) OK
+C=9 dense period=42 table L(C)=42 phase=(-0-1j) OK
+== (2) tableau with signs, chain
+N=2 P=4 T_rec=8 table=8 doubled=True 3|N+1=True residue x=11 z=11 OK
+N=3 P=12 T_rec=12 table=12 doubled=False 3|N+1=False residue x=000 z=000 OK
+N=4 P=10 T_rec=10 table=10 doubled=False 3|N+1=False residue x=0000 z=0000 OK
+N=5 P=24 T_rec=48 table=48 doubled=True 3|N+1=True residue x=11011 z=11011 OK
+N=6 P=18 T_rec=18 table=18 doubled=False 3|N+1=False residue x=000000 z=000000 OK
+N=7 P=24 T_rec=24 table=24 doubled=False 3|N+1=False residue x=0000000 z=0000000 OK
+N=8 P=28 T_rec=56 table=56 doubled=True 3|N+1=True residue x=11011011 z=11011011 OK
+N=9 P=60 T_rec=60 table=60 doubled=False 3|N+1=False residue x=000000000 z=000000000 OK
+N=10 P=62 T_rec=62 table=62 doubled=False 3|N+1=False residue x=0000000000 z=0000000000 OK
+N=11 P=48 T_rec=96 table=96 doubled=True 3|N+1=True residue x=11011011011 z=11011011011 OK
+N=12 P=126 T_rec=126 table=126 doubled=False 3|N+1=False residue x=000000000000 z=000000000000 OK
+N=13 P=36 T_rec=36 table=36 doubled=False 3|N+1=False residue x=0000000000000 z=0000000000000 OK
+N=14 P=340 T_rec=680 table=680 doubled=True 3|N+1=True residue x=11011011011011 z=11011011011011 OK
+N=15 P=48 T_rec=48 table=48 doubled=False 3|N+1=False residue x=000000000000000 z=000000000000000 OK
+N=16 P=510 T_rec=510 table=510 doubled=False 3|N+1=False residue x=0000000000000000 z=0000000000000000 OK
+N=17 P=168 T_rec=336 table=336 doubled=True 3|N+1=True residue x=11011011011011011 z=11011011011011011 OK
+N=18 P=1026 T_rec=1026 table=1026 doubled=False 3|N+1=False residue x=000000000000000000 z=000000000000000000 OK
+N=19 P=120 T_rec=120 table=120 doubled=False 3|N+1=False residue x=0000000000000000000 z=0000000000000000000 OK
+N=20 P=2340 T_rec=4680 table=4680 doubled=True 3|N+1=True residue x=11011011011011011011 z=11011011011011011011 OK
+N=21 P=372 T_rec=372 table=372 doubled=False 3|N+1=False residue x=000000000000000000000 z=000000000000000000000 OK
+N=22 P=4094 T_rec=4094 table=4094 doubled=False 3|N+1=False residue x=0000000000000000000000 z=0000000000000000000000 OK
+N=23 P=96 T_rec=192 table=192 doubled=True 3|N+1=True residue x=11011011011011011011011 z=11011011011011011011011 OK
+N=24 P=2050 T_rec=2050 table=2050 doubled=False 3|N+1=False residue x=000000000000000000000000 z=000000000000000000000000 OK
+N=25 P=252 T_rec=252 table=252 doubled=False 3|N+1=False residue x=0000000000000000000000000 z=0000000000000000000000000 OK
+N=26 P=2044 T_rec=4088 table=4088 doubled=True 3|N+1=True residue x=11011011011011011011011011 z=11011011011011011011011011 OK
+N=27 P=72 T_rec=72 table=72 doubled=False 3|N+1=False residue x=000000000000000000000000000 z=000000000000000000000000000 OK
+N=28 P=6554 T_rec=6554 table=6554 doubled=False 3|N+1=False residue x=0000000000000000000000000000 z=0000000000000000000000000000 OK
+N=29 P=2040 T_rec=4080 table=4080 doubled=True 3|N+1=True residue x=11011011011011011011011011011 z=11011011011011011011011011011 OK
+N=30 P=682 T_rec=682 table=682 doubled=False 3|N+1=False residue x=000000000000000000000000000000 z=000000000000000000000000000000 OK
+N=31 P=96 T_rec=96 table=96 doubled=False 3|N+1=False residue x=0000000000000000000000000000000 z=0000000000000000000000000000000 OK
+N=32 P=4092 T_rec=8184 table=8184 doubled=True 3|N+1=True residue x=11011011011011011011011011011011 z=11011011011011011011011011011011 OK
+N=33 P=1020 T_rec=1020 table=1020 doubled=False 3|N+1=False residue x=000000000000000000000000000000000 z=000000000000000000000000000000000 OK
+N=34 P=8190 T_rec=8190 table=8190 doubled=False 3|N+1=False residue x=0000000000000000000000000000000000 z=0000000000000000000000000000000000 OK
+N=35 P=336 T_rec=672 table=672 doubled=True 3|N+1=True residue x=11011011011011011011011011011011011 z=11011011011011011011011011011011011 OK
+N=36 P=7182 T_rec=7182 table=7182 doubled=False 3|N+1=False residue x=000000000000000000000000000000000000 z=000000000000000000000000000000000000 OK
+N=37 P=2052 T_rec=2052 table=2052 doubled=False 3|N+1=False residue x=0000000000000000000000000000000000000 z=0000000000000000000000000000000000000 OK
+N=38 P=16380 T_rec=32760 table=32760 doubled=True 3|N+1=True residue x=11011011011011011011011011011011011011 z=11011011011011011011011011011011011011 OK
+N=39 P=240 T_rec=240 table=240 doubled=False 3|N+1=False residue x=000000000000000000000000000000000000000 z=000000000000000000000000000000000000000 OK
+N=40 P=2097150 T_rec=2097150 table=2097150 doubled=False 3|N+1=False residue x=0000000000000000000000000000000000000000 z=0000000000000000000000000000000000000000 OK
+N=41 P=4680 T_rec=9360 table=9360 doubled=True 3|N+1=True residue x=11011011011011011011011011011011011011011 z=11011011011011011011011011011011011011011 OK
+chain mismatches: 0
+== (3) tableau with signs, ring
+C=3 L=6 period=6 table=6 OK
+C=4 L=6 period=6 table=6 OK
+C=5 L=15 period=15 table=15 OK
+C=6 L=12 period=12 table=12 OK
+C=7 L=9 period=9 table=9 OK
+C=8 L=12 period=12 table=12 OK
+C=9 L=42 period=42 table=42 OK
+C=10 L=30 period=30 table=30 OK
+C=11 L=93 period=93 table=93 OK
+C=12 L=24 period=24 table=24 OK
+C=13 L=63 period=63 table=63 OK
+C=14 L=18 period=18 table=18 OK
+C=15 L=510 period=510 table=510 OK
+C=16 L=24 period=24 table=24 OK
+C=17 L=255 period=255 table=255 OK
+C=18 L=84 period=84 table=84 OK
+C=19 L=513 period=513 table=513 OK
+C=20 L=60 period=60 table=60 OK
+C=21 L=1170 period=1170 table=1170 OK
+C=22 L=186 period=186 table=186 OK
+C=23 L=6141 period=6141 table=6141 OK
+C=24 L=48 period=48 table=48 OK
+C=25 L=3075 period=3075 table=3075 OK
+C=26 L=126 period=126 table=126 OK
+C=27 L=3066 period=3066 table=3066 OK
+C=28 L=36 period=36 table=36 OK
+C=29 L=9831 period=9831 table=9831 OK
+C=30 L=1020 period=1020 table=1020 OK
+C=31 L=1023 period=1023 table=1023 OK
+C=32 L=48 period=48 table=48 OK
+C=33 L=2046 period=2046 table=2046 OK
+C=34 L=510 period=510 table=510 OK
+C=35 L=4095 period=4095 table=4095 OK
+C=36 L=168 period=168 table=168 OK
+C=37 L=3591 period=3591 table=3591 OK
+C=38 L=1026 period=1026 table=1026 OK
+C=39 L=8190 period=8190 table=8190 OK
+C=40 L=120 period=120 table=120 OK
+C=41 L=1048575 period=1048575 table=1048575 OK
+C=42 L=2340 period=2340 table=2340 OK
+C=43 L=16383 period=16383 table=16383 OK
+C=44 L=372 period=372 table=372 OK
+C=45 L=46410 period=46410 table=46410 OK
+C=46 L=12282 period=12282 table=12282 OK
+C=47 L=25165821 period=25165821 table=25165821 OK
+C=48 L=96 period=96 table=96 OK
+C=49 L=2097153 period=2097153 table=2097153 OK
+ring mismatches: 0
+
+real	0m29.166s
+user	0m28.960s
+sys	0m0.052s

@@ -1,0 +1,35 @@
+scan_T3_paper.py   python 3.13.18
+  paper T3_paper_d10.tex, supplement T3_supplement_d10.tex
+
+S1  register
+[PASS] S1a em-dashes in the two sources and the two text layers (U+2014, and --- in the sources): got [0, 0, 0, 0], expected [0, 0, 0, 0] (tol 0)
+[PASS] S1b banned words in the two sources and the two text layers: got [[], [], [], []], expected [[], [], [], []] (tol 0)
+[PASS] S1c names of persons in headings: got [], expected [] (tol 0)
+[PASS] S1d sentences of the paper that begin with a formula (found by pattern): got [], expected [] (tol 0)
+
+S2  open marks, cross-references, citations
+[PASS] S2a open marks in the paper; in the supplement: got (0, 0), expected (0, 0) (tol 0)
+[PASS] S2b "??" in the two text layers: got (0, 0), expected (0, 0) (tol 0)
+[PASS] S2c lines of the two LaTeX logs with a warning, an overfull or underfull box, or an error: got [0, 0], expected [0, 0] (tol 0)
+[PASS] S2d labels of the paper defined twice: got [], expected [] (tol 0)
+[PASS] S2e references of the paper to labels that do not exist: got [], expected [] (tol 0)
+[PASS] S2f keys cited and not in the list; keys in the list and not cited: got ([], []), expected ([], []) (tol 0)
+      order of first citation: AVG SVW GUWZ G AVDG Sutner SNBER MOW SHG VK VT Zaidenberg Raussendorf BR Sutner2 HMP PNB GuanHe RCB
+      order of the list:       AVG SVW GUWZ G AVDG Sutner SNBER MOW SHG VK VT Zaidenberg Raussendorf BR Sutner2 HMP PNB GuanHe RCB
+[PASS] S2g the list is in the order of first citation: got True, expected True (tol 0)
+
+S3  the paper against its supplement
+[PASS] S3a numbered statements of the paper: theorems, lemmas, corollaries, remarks: got [10, 17, 4, 4], expected [10, 17, 4, 4] (tol 0)
+[PASS] S3b [Q8] numbered statements, other than the five general lemmas, that the list of the supplement does not name: got [], expected [] (tol 0)
+[PASS] S3c the five general lemmas exist in the paper and are named in the supplement outside the list: got ([], []), expected ([], []) (tol 0)
+[PASS] S3d labels that the supplement takes from the paper and the paper does not have: got [], expected [] (tol 0)
+[PASS] S3e the reference list of the supplement is that of the paper: got True, expected True (tol 0)
+      scripts named in the supplement: facts3_t3_pred facts3b facts3c facts3d facts3e facts3f facts3g facts3h facts3i facts3j facts3k facts3l facts3m facts3n facts3o facts3p facts3q facts3r facts3s facts3t facts3u facts3v facts3w facts3x facts3y facts3z
+[PASS] S3f names of scripts in the paper itself: got 0, expected 0 (tol 0)
+
+S4  the PDF files
+[PASS] S4 paper: fonts not embedded, without a Unicode map, of Type 3 (of 21 fonts): got (0, 0, 0), expected (0, 0, 0) (tol 0)
+[PASS] S4 supplement: fonts not embedded, without a Unicode map, of Type 3 (of 14 fonts): got (0, 0, 0), expected (0, 0, 0) (tol 0)
+      words by pdftotext and wc -w in the C locale: paper 18054, supplement 2113; pages: paper 23, supplement 4; words of the abstract in the source, about 290
+
+SUMMARY: 19 PASS, 0 WARN, 0 FAIL

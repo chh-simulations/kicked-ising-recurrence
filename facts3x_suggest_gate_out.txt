@@ -1,0 +1,45 @@
+facts3x_suggest_gate.py   python 3.13.18
+
+X1  Martin, Odlyzko and Wolfram, Commun. Math. Phys. 93, 219 (1984), Sec. 4E; OEIS A085596 (QUOTED, read on the web on 1 December 2026)
+[PASS] X1a the list has 28 terms, for N = 3 to 30: got 28, expected 28 (tol 0)
+[PASS] X1b sizes from 3 to 30 at which the listed cycle length differs from the stored order L(C): got [], expected [] (tol 0)
+[PASS] X1c the listed values at N = 4, 8, 16 are 3 N / 2: got [6, 12, 24], expected [6, 12, 24] (tol 0)
+
+X2  Raussendorf, Phys. Rev. A 72, 052301 (2005), Eqs. (1) and (3): T = (CZ on the bonds)(H on the sites), T^(N+1) = mirror
+[PASS] X2a sizes (N = 2..64) where the matrix of T, after the exchange of x and z, is not the matrix of the chain with g = 0: got [], expected [] (tol 0)
+[PASS] X2b sizes where T^(N+1) is not the mirror with all signs +: got [], expected [] (tol 0)
+[PASS] X2c sizes where a power of T below N + 1 is the mirror or the identity on the bits: got [], expected [] (tol 0)
+[PASS] X2d sizes where the (N+1)-th power of the chain with g = 0 is not the mirror on the bits: got [], expected [] (tol 0)
+      chain with g = 0: sizes where the (N+1)-th power is the mirror on the bits and some sign is -: []
+      chain with g = pi/2: the same: [3, 5, 7, 9, 11, 13, 15, 17, 19, 21, 23, 25, 27, 29, 31, 33, 35, 37, 39, 41, 43, 45, 47, 49, 51, 53, 55, 57, 59, 61, 63]
+
+X3  U_F = omega^(-(2N+1)) (H S on every site)(CZ on every bond), dense, N = 2..7
+[PASS] X3a sizes (N = 2..7) where U_F differs from omega^(-(2N+1)) times the circuit by more than 1e-12: got [], expected [] (tol 0)
+[PASS] X3b sizes (N = 2..7) where the chain with g = 0 differs from omega^(-(N+1)) (H on every site)(CZ on every bond): got [], expected [] (tol 0)
+[PASS] X3c sizes (N = 2..7) where the 2(N+1)-th power of the chain with g = 0 differs from (-i)^((N+1)^2), or its (N+1)-th power is a multiple of the identity: got [], expected [] (tol 0)
+
+X4  periods named in the introduction
+[PASS] X4a T_rec(63), T_rec(127); T_rec(100) and its leading digits: got (192, 384, 2251799813685250, '225', 16), expected (192, 384, 2251799813685250, '225', 16) (tol 0)
+      T_rec(100) = 2251799813685250
+[PASS] X4b sizes (N = 2..128) with T_rec < 2 (N+1); sizes with T_rec = 2 (N+1): got ([], [4]), expected ([], [4]) (tol 0)
+
+X5  the phases computed by the agent with sums of Gauss type (its file s04_out.txt), against the theorem on the phase on the chain
+[PASS] X5a number of sizes in the file; the largest; sizes whose period differs from the stored one; sizes whose phase differs from the formula: got (54, 64, [], []), expected (54, 64, [], []) (tol 0)
+[PASS] X5b of these, the sizes with gamma = i and with gamma = -i: got ([4, 6, 10, 12, 18, 22, 28, 30, 34, 36], [16, 24, 42, 54, 64]), expected ([4, 6, 10, 12, 18, 22, 28, 30, 34, 36], [16, 24, 42, 54, 64]) (tol 0)
+
+X6  Sutner, Theor. Comput. Sci. 230, 49 (2000), Theorem 3.1 (read on the page image; two phrases in the text layer)
+[PASS] X6a "Theorem 3.1." and "is the suborder of 2 in the multiplicative group": got (1, 1), expected (1, 1) (tol 0)
+[PASS] X6b "be an irreducible polynomial of degree k and d its depth": got 1, expected 1 (tol 0)
+
+X7  the chain without boundary fields: J = g = h = pi/4, b_1 = b_N = 0
+[PASS] X7a [PX7a] sizes (N = 2..65) where the order of the matrix differs from L(2N): got [], expected [] (tol 0)
+[PASS] X7b [PX7b] sizes (N = 2..40) where the vectors (1+u) s^k, k < N, are not N independent vectors invariant under the reflection: got [], expected [] (tol 0)
+[PASS] X7c [PX7c] sizes (N = 2..65) where the fixed space is not: zero if 3 does not divide N, spanned by q' if 3 | N: got [], expected [] (tol 0)
+[PASS] X7d [PX7d] sizes (N = 2..64) where it fails that the L(2N)-th power is the identity on the bits, is the identity with the signs exactly when 3 does not divide N, that the 2 L(2N)-th power is the identity, and that no L(2N)/p-th power is the identity on the bits: got [], expected [] (tol 0)
+[PASS] X7e [PX7d] sizes with 3 | N where U Q' U^(-1) is not +Q'; where the L(2N)-th power is not the conjugation by Q': got ([], []), expected ([], []) (tol 0)
+[PASS] X7f [PX7e] sizes (N = 2..30) where the sum over a period is not: zero if 3 does not divide N, a -> <a,q'> q' if 3 | N: got [], expected [] (tol 0)
+[PASS] X7g [PX7f] sizes (N = 2..128) where |tr|^2 of the normalised step is not 2 (3 | N) or 1 (otherwise): got [], expected [] (tol 0)
+[PASS] X7h the same trace at N = 3 on the dense matrix (difference below 1e-12): got True, expected True (tol 0)
+      periods with the signs for N = 2..12: 2:6 3:24 4:12 5:30 6:48 7:18 8:24 9:168 10:60 11:186 12:96
+
+SUMMARY: 24 PASS, 0 WARN, 0 FAIL   [23 s]
