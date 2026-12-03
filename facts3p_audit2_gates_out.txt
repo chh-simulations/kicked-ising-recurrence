@@ -1,0 +1,34 @@
+facts3p_audit2_gates.py   python 3.13.18
+
+S1  finding E1: the credits in the paper of Vadali and Turner (arXiv:2502.10898v2)
+[PASS] S1a the rule for the cycle length is tied to Guan and He: got (1, 1), expected (1, 1) (tol 0)
+[PASS] S1b one theorem and the recursions are said to be proven in the reference [17]: got (1, 1), expected (1, 1) (tol 0)
+[PASS] S1c the references [7] and [17] are Guan and He, and Sutner: got (1, 1), expected (1, 1) (tol 0)
+[PASS] S1d the words proven in or proved in occur with [17] only in those two places: got 2, expected 2 (tol 0)
+[PASS] S1e the theorems 2.3, 3.1, 3.2, 3.3, 3.4 and 3.6 exist in that paper: got [True, True, True, True, True, True], expected [True, True, True, True, True, True] (tol 0)
+      first statement of each theorem, in order of position: ['3.1', '3.2', '3.3', '3.4', '3.5', '3.6']
+[PASS] S1f the credit to [17] stands directly before Theorem 3.1, and the recursions after Theorem 3.2 begins: got (True, True), expected (True, True) (tol 0)
+
+S2  finding U2: the model and the family in the source paper (arXiv:2610.17137v1)
+[PASS] S2a the model is called a well known model with three references: got 1, expected 1 (tol 0)
+[PASS] S2b the family of Eq. (32) has g = (r/s) pi: got (1, 1), expected (1, 1) (tol 0)
+[PASS] S2c the word introduce is not used by that paper for the model: got 0, expected 0 (tol 0)
+
+S3  finding G2: the circuit of von Keyserlingk et al., Eq. (33)
+[PASS] S3a (-X + Y - Z)^2 = 3, so the one-site gate exp(i pi/(3 sqrt 3) (-X+Y-Z)) is (1 + i(-X+Y-Z))/2: got [[(3+0j), 0j], [0j, (3+0j)]], expected [[3, 0], [0, 3]] (tol 0)
+[PASS] S3b twice the gate times its adjoint (exact): got [[(4+0j), 0j], [0j, (4+0j)]], expected [[4, 0], [0, 4]] (tol 0)
+[PASS] S3c the gate sends X to Z and Z to -Y (four times the conjugates, exact): got ([[(4+0j), 0j], [0j, (-4+0j)]], [[0j, 4j], [-4j, 0j]]), expected ([[4, 0], [0, -4]], [[0, 4j], [-4j, 0]]) (tol 0)
+[PASS] S3d dense, C = 3, 4, 5: U_f X_s U_f^-1 = +-Y_(s-1) Z_s Y_(s+1) and U_f Z_s U_f^-1 = -Y_s (deviations): got [(3, 0.0, 0.0), (4, 0.0, 0.0), (5, 0.0, 0.0)], expected [(3, 0.0, 0.0), (4, 0.0, 0.0), (5, 0.0, 0.0)] (tol 0)
+      vectors (x|z): image of X_s is (u + 1/u | u + 1 + 1/u), image of Z_s is (1 | 1);
+      as columns they give the matrix [[u + 1/u, 1], [u + 1 + 1/u, 1]] of Eq. (59) of Sommers et al.
+
+S4  finding G3: the polynomials G_5 and G_7 (polynomials over F_2 as integers, bit i for l^i)
+[PASS] S4a G_5(l) = l^4 + l^3 + l^2 + l + 1: got 31, expected 31 (tol 0)
+[PASS] S4b G_7(l) = l^6 + l^3 + 1: got 73, expected 73 (tol 0)
+[PASS] S4c (l + 1) G_5 = l^5 + 1 and (l^3 + 1) G_7 = l^9 + 1, so the roots have the orders 5 and 9: got (33, 513), expected (33, 513) (tol 0)
+[PASS] S4d gcd(G_5, l + 1) = 1 and gcd(G_7, l^3 + 1) = 1, so no root has a smaller order: got (1, 1), expected (1, 1) (tol 0)
+
+S5  finding G4: Theorem 7(a), the order of Phi^2 with Phi = (l^(N+1) + 1)/(l + 1)
+[PASS] S5a the order of l modulo Phi is N+1 and modulo Phi^2 is 2(N+1), N = 2 to 40: got 39, expected 39 (tol 0)
+
+SUMMARY: 18 PASS, 0 WARN, 0 FAIL   (1 s)

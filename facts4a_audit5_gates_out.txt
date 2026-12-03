@@ -1,0 +1,57 @@
+facts4a_audit5_gates.py: the findings of the fifth audit
+
+A1  E1, I3: the matrix of Eq. (9) of Ref. [13] and the coordinates
+[PASS] A1a U_F with g = 0 (from the definition) acts on (x|z) by M_0 = [[A,1],[1,0]], N = 2..6: got [True, True, True, True, True], expected [True, True, True, True, True] (tol 0)
+[PASS] A1b T = (CZ on bonds)(H on sites) acts on (x|z) by [[0,1],[1,A]], that is on (z|x) by C = [[A,1],[1,0]], N = 2..6: got [True, True, True, True, True], expected [True, True, True, True, True] (tol 0)
+[PASS] A1c the exchanged assignments hold (U_F by [[0,1],[1,A]], T by [[A,1],[1,0]] on (x|z)), N = 2..6: got [[False, False, False, False, False], [False, False, False, False, False]], expected [[False, False, False, False, False], [False, False, False, False, False]] (tol 0)
+[PASS] A1d over F_2, N = 2..64: M_0 with the halves exchanged is the inverse of M_0 [all, number of sizes]: got [True, 63], expected [True, 63] (tol 0)
+[PASS] A1e over F_2, N = 2..64: M_0 with the halves exchanged differs from M_0 [all]: got True, expected True (tol 0)
+
+A2  U1, I1, G2: the chain with g = 0
+[PASS] A2a U_F with g = 0 from the definition equals omega^(-(N+1)) (H on sites)(CZ on bonds), N = 2..7: got [True, True, True, True, True, True], expected [True, True, True, True, True, True] (tol 1e-09)
+[PASS] A2d least n with U_F^n a multiple of the identity (g = 0, from the definition), N = 2..7: got [6, 8, 10, 12, 14, 16], expected [6, 8, 10, 12, 14, 16] (tol 0)
+[PASS] A2d the multiple is (-i)^((N+1)^2), N = 2..7: got [True, True, True, True, True, True], expected [True, True, True, True, True, True] (tol 1e-09)
+[PASS] A2d its values: -i for even N, 1 for odd N: got ['-i', '1', '-i', '1', '-i', '1'], expected ['-i', '1', '-i', '1', '-i', '1'] (tol 0)
+[PASS] A2b exact integers: ((CZ on bonds)(H' on sites))^(N+1) = + 2^(N(N+1)/2) R, N = 2..8 [exact, signs found]: got [[True, [1]], [True, [1]], [True, [1]], [True, [1]], [True, [1]], [True, [1]], [True, [1]]], expected [[True, [1]], [True, [1]], [True, [1]], [True, [1]], [True, [1]], [True, [1]], [True, [1]]] (tol 0)
+[PASS] A2c exact integers: the same power sends |0...0> to + 2^(N(N+1)/2) |0...0>, N = 9..16: got [True, True, True, True, True, True, True, True], expected [True, True, True, True, True, True, True, True] (tol 0)
+[PASS] A2e the reflection is not the identity: it moves the basis state with one qubit raised at site 1, N = 2..16: got [True, True, True, True, True, True, True, True, True, True, True, True, True, True, True], expected [True, True, True, True, True, True, True, True, True, True, True, True, True, True, True] (tol 0)
+
+A3  E2: the operator for g = 3 pi/4
+[PASS] A3a the operator for g = 3 pi/4 equals (-i)^N (prod X) U_F, N = 2..7: got [True, True, True, True, True, True], expected [True, True, True, True, True, True] (tol 1e-09)
+[PASS] A3b it equals (-i)^N U_F (prod Z), N = 2..7: got [True, True, True, True, True, True], expected [True, True, True, True, True, True] (tol 1e-09)
+[PASS] A3c it is a multiple of U_F (prod X), N = 2..7: got [False, False, False, False, False, False], expected [False, False, False, False, False, False] (tol 1e-09)
+[PASS] A3d over F_2, N = 2..64: M fixes the vector of prod X [any]: got False, expected False (tol 0)
+
+A4  G1: the embedding of the chain in the ring of 2(N+1) sites
+[PASS] A4a N = 2..64: the images of the vectors e_j + e_(-j) under 1 + u + 1/u are invariant, vanish at 0 and N+1, and have the entries of (1 + A) e_j at the sites 1..N [failures, vectors]: got [0, 2079], expected [0, 2079] (tol 0)
+
+A5  G2: what the appendix of Ref. [13] proves
+[PASS] A5a the file of Ref. [13] has "What needs to be shown is" [count]: got 1, expected 1 (tol 0)
+
+A6  G3: the greatest cycle length is the order of the matrix
+[PASS] A6a ring rule, C = 3..9: greatest cycle length over all states against the stored order L(C): got [6, 6, 15, 12, 9, 12, 42], expected [6, 6, 15, 12, 9, 12, 42] (tol 0)
+[PASS] A6b rule with u + 1/u, C = 3..9: greatest cycle length against C (even C), 2C (odd C): got [6, 4, 10, 6, 14, 8, 18], expected [6, 4, 10, 6, 14, 8, 18] (tol 0)
+[PASS] A6c chain, N = 2..9: greatest cycle length against the stored order P(N): got [4, 12, 10, 24, 18, 24, 28, 60], expected [4, 12, 10, 24, 18, 24, 28, 60] (tol 0)
+
+A7  U3: the two forms of the rule for the phase
+[PASS] A7a N = 2..128: the form (-1)^[6 | N] omega^((3N+1) T) equals the form with the Jacobi symbol [sizes that agree, sizes with T = 2 mod 4 and a symbol +-1]: got [127, 42], expected [127, 42] (tol 0)
+[PASS] A7b the record, Entry 6, section 12 (21:09): the rule in the form of the session [count]: got True, expected True (tol 0)
+[PASS] A7c the record, Entry 6, section 15 (21:31): the report of the agent with the Jacobi form [count]: got 1, expected 1 (tol 0)
+[PASS] A7d the record, Entry 6, section 18: the form taken into the paper is that of the agent [count]: got 1, expected 1 (tol 0)
+
+A8  U4: the list of the checks made without a dated prediction
+[PASS] A8a the extract of the predictions has a part B with these checks [count of the heading]: got 1, expected 1 (tol 0)
+
+A9  the supplements of drafts 8 and 9 rebuilt from the change lists
+[PASS] A9a supplement of draft 8 from that of draft 7 by the list [entries, each old text found the stated number of times, md5]: got [5, True, '9e80aa3b4cbe37ec0a465f5f688a1e68'], expected [5, True, '9e80aa3b4cbe37ec0a465f5f688a1e68'] (tol 0)
+[PASS] A9b supplement of draft 9 from that of draft 8 by the list [entries, each old text found the stated number of times, md5]: got [4, True, 'adc1cb9b389f483bd7cf6a1c4726a168'], expected [4, True, 'adc1cb9b389f483bd7cf6a1c4726a168'] (tol 0)
+[PASS] A9c the files of drafts 8 and 9 in paper/ have these md5 sums: got ['9e80aa3b4cbe37ec0a465f5f688a1e68', 'adc1cb9b389f483bd7cf6a1c4726a168'], expected ['9e80aa3b4cbe37ec0a465f5f688a1e68', 'adc1cb9b389f483bd7cf6a1c4726a168'] (tol 0)
+
+A10 the text of draft 10
+[PASS] A10a draft 10: the sentences that answer the findings and the address of the repository, each once: got [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], expected [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] (tol 0)
+[PASS] A10b draft 10: phrases of draft 9 that are replaced, the old date and open marks: got [0, 0, 0, 0, 0, 0, 0, 0], expected [0, 0, 0, 0, 0, 0, 0, 0] (tol 0)
+[PASS] A10c supplement of draft 10: new phrases once each, the gate named at least twice, old phrases gone: got [[1, 1, 1, 1, 1], True, [0, 0, 0]], expected [[1, 1, 1, 1, 1], True, [0, 0, 0]] (tol 0)
+[PASS] A10d draft 10: numbers of theorems, lemmas, corollaries, remarks; labels and reference list as in draft 9; entries of the list: got [[10, 17, 4, 4], True, True, 19], expected [[10, 17, 4, 4], True, True, 19] (tol 0)
+[PASS] A10e the change list of draft 10: replacements in the paper and in the supplement, and the md5 sums of the two drafts as the files have them: got [17, 7, True, True], expected [17, 7, True, True] (tol 0)
+
+SUMMARY: 34 PASS, 0 WARN, 0 FAIL   [4 s]

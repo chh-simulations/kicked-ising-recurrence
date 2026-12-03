@@ -1,0 +1,45 @@
+facts3z_sources_review2_gate.py: two sources supplied as files, and the second review
+
+Z1  Martin, Odlyzko and Wolfram, Commun. Math. Phys. 93, 219 (1984), text layer with white space removed   [PZ1]
+[PASS] Z1a the heading of Sec. 4E; "is reversible for all N and k"; "(The proof is straightforward when k=2.)"; "a somewhat involved analysis not performed here"; "between 3 and 30 are:"; the heading of Sec. 4F; "2N + 2 system with periodic boundary conditions"; "so that one must have": each once: got [1, 1, 1, 1, 1, 1, 1, 1], expected [1, 1, 1, 1, 1, 1, 1, 1] (tol 0)
+[PASS] Z1b the numbers between "between 3 and 30 are:" and the heading of Sec. 4F: how many, and whether they are the stored L(3) to L(30): got (28, True), expected (28, True) (tol 0)
+[PASS] Z1c the order of the passages: Sec. 4E, the reversible second-order rules, the proof for k = 2, the list, Sec. 4F, the embedding: got True, expected True (tol 0)
+
+Z2  Raussendorf, arXiv:quant-ph/0505122v2, text layer with white space removed   [PZ2]
+[PASS] Z2a the arXiv stamp; Eq. (3) with the words on the reflection; "A proof of (3) is given in the appendix"; "constitutes half a clock cycle of the automaton"; "takes 2(N + 1) time steps where N is the length of the chain"; "This QCA transition function has previously been discussed in [9]"; "is the adjacency matrix of the interaction graph (the line graph)"; "carries a characteristic signature of N, namely"; "(t mod N + 1)"; "obeys the recursion relation (A1)"; "to the space interval [0, N + 1]"; its reference [9]: each once: got [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], expected [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] (tol 0)
+[PASS] Z2b the title "Quantum computation via translation-invariant operations on a chain of qubits" and the name Raussendorf at the head of the text: got (True, True), expected (True, True) (tol 0)
+[PASS] Z2c the words "Phys. Rev." with the number 052301 in the file itself (it prints no journal reference of its own): got 0, expected 0 (tol 0)
+
+Z3  his remark 2: the chain starts in |0...0>, T is applied t times, S_Z is the sum of the Z_i; N = 2..64, t = 0..2(N+1)   [PZ3]
+[PASS] Z3a sizes where T^(2(N+1)) is not the identity map with every sign +: got [], expected [] (tol 0)
+[PASS] Z3b triples (N, t, value) where the sum of the expectations of Z_i after t steps is not N for t a multiple of N + 1 and 0 otherwise: got [], expected [] (tol 0)
+[PASS] Z3c pairs (N, t) with 0 < t < 2(N+1) and T^t a multiple of the identity: got [], expected [] (tol 0)
+      so: a power T^t that is a multiple of the identity has the signal N, hence N + 1 divides t; T^(N+1) is the reflection; the least t is 2(N+1)
+
+Z4  his Eq. (9): on the vectors (z over x) one step is [[Gamma, I], [I, 0]], Gamma the adjacency matrix of the path; N = 2..64   [PZ4]
+[PASS] Z4a sizes where the tableau of T does not act on the bits by z -> Gamma z + x, x -> z: got [], expected [] (tol 0)
+
+Z5  the rule with x + 1/x on a ring of C sites, two values per site: the order of [[u + 1/u, 1], [1, 0]], C = 3..130   [PZ5]
+[PASS] Z5a sizes where this order is not C for even C and 2C for odd C: got [], expected [] (tol 0)
+[PASS] Z5b the same iteration with the rule x + 1 + 1/x against the stored L(C), for the C = 3..30 of the list of 1984: got [], expected [] (tol 0)
+
+Z6  the chain of N sites in the ring of 2N + 2 sites (sites 0..2N+1, reflection j -> -j), N = 2..40   [PZ6]
+[PASS] Z6a pairs (N, rule) where an invariant vector that vanishes at the sites 0 and N+1 is not sent to such a vector, or where the action on the sites 1..N is not 1 + A (rule x + 1 + 1/x) or A (rule x + 1/x): got [], expected [] (tol 0)
+[PASS] Z6b sizes N = 2..64 where the stored P(N) does not divide the stored L(2N+2): got [], expected [] (tol 0)
+[PASS] Z6c sizes N = 2..64 where the order of the ring of 2N+2 sites for the rule x + 1/x is not 2(N+1), the order of M_0: got [], expected [] (tol 0)
+
+Z7  the points of the second review   [PZ7]
+[PASS] Z7a L(41)/41 and L(47)/47 (the review has "about 25575" and "about 535"): got (25575, 0, 535443, 0), expected (25575, 0, 535443, 0) (tol 0)
+[PASS] Z7b the number of C = 3..130 with L(C) > 12 C, and the first: got (94, 15), expected (94, 15) (tol 0)
+[PASS] Z7c sizes N = 2..64 where L(2(N+1)) is not lcm(3, P(N)) (Corollary 3): got [], expected [] (tol 0)
+[PASS] Z7d T_rec(100) = 2(2^50 + 1), and 2^50 modulo 101: got (True, 100), expected (True, 100) (tol 0)
+[PASS] Z7e at 8, 16, 32 sites: the period by the printed formula of Sutner; the stored L; the list of 1984 at 8 and 16: got ([24, 48, 96], [12, 24, 48], [12, 24]), expected ([24, 48, 96], [12, 24, 48], [12, 24]) (tol 0)
+[PASS] Z7f draft 8: the display with the label eq:intro holds the cases of T_rec and the formula P(N) = 2^e lcm{...}: got (True, True), expected (True, True) (tol 0)
+[PASS] Z7g draft 8: the lemma on the fixed vectors exists with a proof, and the proof of Theorem 2 cites it: got (1, True), expected (1, True) (tol 0)
+[PASS] Z7h draft 8: the sentence on the classes of g after Theorem 7, and the reason for g = 3 pi/4 in the proof of part (b): got (1, 1), expected (1, 1) (tol 0)
+
+Z8  the text of draft 9   [PZ8]
+[PASS] Z8a draft 9: the sentences that answer (a) to (e) of the decision, each once: got [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1], expected [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1] (tol 0)
+[PASS] Z8b draft 9: phrases of draft 8 that are replaced, and open marks: got [0, 0, 0, 0], expected [0, 0, 0, 0] (tol 0)
+
+SUMMARY: 25 PASS, 0 WARN, 0 FAIL   [4 s]

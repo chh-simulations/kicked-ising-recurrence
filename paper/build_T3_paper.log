@@ -1,0 +1,35 @@
+build_T3_paper.py
+source T3_proofs.tex md5 e6458cb1ea8991d47989784d99e21394
+
+[macros] 1 match
+   old: \renewcommand{\thethm}{\Alph{thm}}\n
+   new: 
+[setting] 1 match
+   old: \section{Setting and statements}
+   new: \section{Setting and statements}\label{sec:setting}
+[setting] 1 match
+   old: \subsection{Pauli strings and matrices over $\F$}
+   new: \subsection{Pauli strings and matrices over \texorpdfstring{$\F$}{F2}}
+[proofs] 1 match
+   old: \section{One step on Pauli strings}
+   new: \section{One step on Pauli strings}\label{sec:step}
+[proofs] 1 match
+   old: \section{The ring}
+   new: \section{The ring}\label{sec:ring}
+[proofs] 1 match
+   old: \begin{rem}
+   new: \begin{rem}\label{rem:o}
+[checks] 1 match
+   old: The scripts and their outputs are in the archive that accompanies this note.
+   new: The scripts and their outputs are in the archive named in the statement on data and code. Before each group of computations the expected outcome was written down and dated; the prediction files are in the same archive.
+[checks] 1 match
+   old: \item Remark~1: odd
+   new: \item Remark~\ref{rem:o}: odd
+[checks] 1 match
+   old: \end{itemize}
+   new: \item Tables~\ref{tab:chain} and \ref{tab:ring} and the figures quoted in Secs.~\ref{sec:intro}, \ref{sec:setting} and \ref{sec:related}: written from the stored results and recomputed by a second implementation (\texttt{facts3o}).\n\end{itemize}
+
+replacements: 9, each matched exactly once
+characters taken over from T3_proofs.tex after the replacements: 42349 of 60258 in the output
+quantum/T3_paper_quantum_d0.tex md5 7170d5b505f63c6ad9b45baaed85b8f7   59977 bytes; identical to T3_paper_d0.tex from the abstract on
+T3_paper_d0.tex md5 d26d1ed34b72feb59c94f98b5cbbaf7c   60258 bytes

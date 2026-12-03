@@ -1,0 +1,98 @@
+% T3_supplement.tex   supplementary material to T3_paper.tex, draft 8, 2 December 2026
+% Made by patch_T3_paper_d6.py from the itemized list of Section 9 of draft 5, and changed by patch_T3_paper_d7.py.
+% Not to be edited by hand: later changes go into a new patch script.
+% Compile T3_paper.tex first: the numbers come from T3_paper.aux through the package xr-hyper.
+\documentclass[11pt,a4paper]{article}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{xr-hyper}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\externaldocument[P-]{T3_paper}
+\renewcommand{\labelitemi}{$\bullet$}
+
+
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}{Remark}
+
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Trec}{T_{\mathrm{rec}}}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\val}{val}
+\DeclareMathOperator{\vect}{vec}
+
+\begin{document}
+\title{Supplementary material to ``Exact recurrence of the Clifford kicked Ising chain and ring'':\\ the checks by exact computation}
+\author{Plamen Stoychev\\[2pt] {\normalsize Information Physics Institute, Sofia}\\ {\normalsize ORCID 0009-0006-7994-1816}\\ {\normalsize\texttt{plamen.stoychev@informationphysicsinstitute.net}}}
+\date{2 December 2026}
+\maketitle
+
+\noindent This supplement lists the checks by exact computation behind the paper, statement by statement.
+The numbers of the sections, theorems, lemmas, corollaries, remarks, equations, tables and references are those of the paper.
+Names in typewriter type are scripts of the archive at Zenodo, \href{https://doi.org/10.5281/zenodo.24726489}{doi:10.5281/zenodo.24726489}, which also holds their outputs and the dated predictions written before the runs.
+Each check prints one line with the value found and the value expected.
+
+All checks use exact arithmetic over $\F$ and Pauli tableaux with exact phases; dense unitaries serve as reference at small sizes.
+The general Lemmas~\ref{P-lem:order}, \ref{P-lem:residue}, \ref{P-lem:twist}, \ref{P-lem:local} and \ref{P-lem:vanish} have no check of their own.
+\begin{itemize}
+\item Lemma~\ref{P-lem:step}: matrix for $N=2$ to $128$ (\texttt{facts3g} S3); the images with their signs at every site for $N=2$ to $130$ (\texttt{facts3n} S1b); dense for $N=4,5$.
+\item Lemma~\ref{P-lem:ringstep}: matrix for $C=3$ to $130$ (\texttt{facts3h} S1a); the images with their signs for $C=3$ to $130$ (\texttt{facts3n} S1a); dense for $C=3,4,5$.
+\item Lemmas~\ref{P-lem:path}, \ref{P-lem:sub}: $N=2$ to $128$ (\texttt{facts3c} S4); against the polynomials of Ref.~\cite{VT} for $n\le130$ (\texttt{facts3j} S1).
+\item Lemmas~\ref{P-lem:cyclic}, \ref{P-lem:chi}: $N=2$ to $128$ (\texttt{facts3c} S3d, S5a, S5b).
+\item Theorem~\ref{P-thm:A}: $N=2$ to $128$ by three paths (\texttt{facts3\_t3\_pred}, \texttt{facts3d}).
+\item Lemmas~\ref{P-lem:fix}, \ref{P-lem:S}, \ref{P-lem:sign}: $N=2$ to $128$ (\texttt{facts3c} S3a to S3c, S5c).
+\item Theorem~\ref{P-thm:B}: for $U_F$, $N=2$ to $128$ (\texttt{facts3\_t3\_pred} S4, S5), with the nine values of Ref.~\cite{AVG}; for $pU_F$ with random Pauli strings $p$, $N=2$ to $40$ (\texttt{facts3n} S5).
+\item Corollary~\ref{P-cor:rev}: every site $s$ for $N=2$ to $40$ (\texttt{facts3n} S3); the sites $s=1,2,3$ for $N=2$ to $128$, and dense at every site for $N=4$ to $8$ (\texttt{facts3c} S1, S2). Corollary~\ref{P-cor:families}: sizes up to $128$ (\texttt{facts3e}, \texttt{facts3n} S6); the polynomials $G_5$ and $G_7$ (\texttt{facts3p} S4).
+\item Theorem~\ref{P-thm:C}: $C=2$ to $130$, including the $24$ values of Table~1 of Ref.~\cite{SNBER} (\texttt{facts3b}); Lemma~\ref{P-lem:localorders} for $d\le33$ and small $w$, over the product of the factors with roots of order $d$ (\texttt{facts3k}) and over each irreducible factor (\texttt{facts3n} S2); Corollary~\ref{P-cor:chainring} for $N\le64$ (\texttt{facts3b}).
+\item Theorems~\ref{P-thm:D}, \ref{P-thm:E} and Lemma~\ref{P-lem:ringS}: $C=3$ to $130$ (\texttt{facts3h}). Corollary~\ref{P-cor:general}: the circuit of Ref.~\cite{VK} for $C=3$ to $130$ (\texttt{facts3m}); its one-site gate and the images of $X_s$ and $Z_s$, dense for $C=3,4,5$ (\texttt{facts3p} S3).
+\item Theorem~\ref{P-thm:F}: $C=2$ to $130$, by the reduction of the proof (\texttt{facts3g} S4) and without it, through the powers $M_C^{L/p}$ for the primes $p$ dividing $L$ (\texttt{facts3n} S4).
+\item Remark~\ref{P-rem:o}: odd $d$ from $5$ to $129$ (\texttt{facts3k} S0c). The rule for the matrix at the head of Sec.~\ref{P-sec:other}: random Clifford angles on the sites, $N=2$ to $12$ (\texttt{facts3j} S0c).
+\item Theorem~\ref{P-thm:G}: $N=2$ to $128$ and $C=3$ to $130$ (\texttt{facts3j}). The dated prediction for part (d) was not met at $C$ divisible by $4$; the proof in the paper uses the corrected argument.
+\item Example~9 of Ref.~\cite{AVG} ($N=4$: characteristic polynomial, $U_F^{10}=i$) in exact arithmetic (\texttt{facts3g} S1).
+\item Tables~\ref{P-tab:chain} and \ref{P-tab:ring} and the figures quoted in Secs.~\ref{P-sec:intro}, \ref{P-sec:setting} and \ref{P-sec:related}: written from the stored results, with the orders $P(N)$ for $N\le41$ and $L(C)$ for $C\le130$ recomputed by a second implementation (\texttt{facts3o}).
+\item The comparison with Ref.~\cite{Sutner}: Eq.~\eqref{P-eq:Mpi} and the relation $M^{-n}=M^n+\pi_n(\hat B)\hat B$ of Remark~\ref{P-rem:weak} on explicit matrices for $N=2$ to $12$; the periods and the weak periods of the $\sigma^+$-automaton, from their definitions, on paths for $N=2$ to $128$ and on cycles for $m=3$ to $130$, against $P(N)$, $L(m)$, $\Trec(N)$ and Eqs.~\eqref{P-eq:sutner6} and \eqref{P-eq:sutner7}; the number $D$ for odd $p$ up to $129$; the orders for the rule $\sigma$ (\texttt{facts3r} N0 to N5).
+\item The numbers $o(d)$ as least common multiples of partners, and the suborders of the partners, for odd $d$ from $5$ to $129$; the partners and the labels for the suborders $2$ to $8$ against Figure~1 of Ref.~\cite{Zaidenberg}; the matrix of the example of Ref.~\cite{PNB} and its order for $C=3$ to $130$ (\texttt{facts3s} N1 to N4).
+\item The findings of the four audits were recomputed before the text was changed; the scripts are \texttt{facts3n}, \texttt{facts3p}, \texttt{facts3o} and \texttt{facts3y}.
+\item Remark~\ref{P-rem:odd}: $C=3$ to $130$ (\texttt{facts3t} T4). The fixed strings of the ring and their behaviour under translation, as used in the paragraph on the method in Sec.~\ref{P-sec:intro}: from the explicit matrix for $C=3$ to $130$ (\texttt{facts3t} T5, T7).
+\item The findings of a review of draft~5 were recomputed before the text was changed; among them the period at $N=35$, by the formula and by iteration of the recurrence (\texttt{facts3t} T1 to T3).
+\item The statements quoted from the references: against the text of their PDF files (\texttt{facts3f}, \texttt{facts3i}, \texttt{facts3l}, \texttt{facts3p}, \texttt{facts3q}, \texttt{facts3r}, \texttt{facts3s}, \texttt{facts3t} T6).
+\item The reference list: each entry against the first page of its file, and journal data that a file does not print against the citations in the other files (\texttt{facts3u}).
+\item Lemma~\ref{P-lem:phase}: on dense matrices for $N=2$ to $8$ and $C=3$ to $8$, together with the entries of $V_F$ and $V_C$ and their traces (\texttt{facts3w} W5).
+\item Theorem~\ref{P-thm:phase} and Remark~\ref{P-rem:eps}: the relation $\mathsf t^2+\mathsf t+1=0$ and the traces \eqref{P-eq:trvalues} in exact arithmetic for $N=2$ to $128$; the residues of $\Trec(N)$ modulo $4$ and $8$ on the stored periods for $N=2$ to $128$; the phase \eqref{P-eq:phase} against the phase computed from dense state vectors for $N=2$ to $21$ and $N=23$, where the least $n$ with a unimodular overlap is also compared with the stored period (\texttt{facts3w} W1 to W3, \texttt{facts3v}).
+\item Theorem~\ref{P-thm:phasering}: the traces of $V_C$ and of $V_C^2$ for $C=3$ to $130$ in exact arithmetic, the characteristic polynomial of \eqref{P-eq:t2}, and the parity of $L(C)$ on the stored periods; the phase against dense state vectors for $C=3$ to $16$ (\texttt{facts3w} W4, \texttt{facts3v}).
+\item Theorem~\ref{P-thm:free}: the order of the matrix for $N=2$ to $65$; the fixed space for $N=2$ to $65$; the invariant vectors $(1+u)s^k$ for $N=2$ to $40$; the period with the signs, the sign of the fixed string and the string $R$ for $N=2$ to $64$; the sum over a period for $N=2$ to $30$ (\texttt{facts3x} X7).
+\item Equation~\eqref{P-eq:circuit}, and the statements of Sec.~\ref{P-sec:related} on the chain with $g=0$: dense for $N=2$ to $7$; the matrix of the transition function of Ref.~\cite{Raussendorf}, its power $N+1$ and the signs, for $N=2$ to $64$ (\texttt{facts3x} X2, X3).
+\item The $28$ cycle lengths of Ref.~\cite{MOW} against $L(3)$ to $L(30)$; the three periods named in Sec.~\ref{P-sec:intro}; the bound $\Trec(N)\ge2(N+1)$ for $N=2$ to $128$ (\texttt{facts3x} X1, X4).
+\item The phases of the chain computed by the program of a second AI agent at $54$ sizes up to $N=64$, against Theorem~\ref{P-thm:phase} (\texttt{facts3x} X5; the program is in the archive).
+\item Theorems~\ref{P-thm:phase} and \ref{P-thm:phasering} on the full matrices of one step in exact integer arithmetic, for $N=2$ to $6$ and $C=3$ to $7$; the reflection in the proof of Theorem~\ref{P-thm:free} for $N=2$ to $40$; the least period of the transition function of Ref.~\cite{Raussendorf} for $N=2$ to $64$ (\texttt{facts3y} Y1, Y2, Y5).
+\end{itemize}
+
+\begin{thebibliography}{99}
+\bibitem{AVG} A. Anand, D. Valluri, and S. Ghose, Cyclotomic structure and exact recurrences in Floquet many-body quantum dynamics, arXiv:2610.17137v1 (2026).
+\bibitem{SVW} D.-M.~Schlingemann, H.~Vogts, and R.~F.~Werner, On the structure of Clifford quantum cellular automata, J. Math. Phys. \textbf{49}, 112104 (2008); arXiv:0804.4447v1.
+\bibitem{GUWZ} J.~G\"utschow, S.~Uphoff, R.~F.~Werner, and Z.~Zimbor\'as, Time asymptotics and entanglement generation of Clifford quantum cellular automata, J. Math. Phys. \textbf{51}, 015203 (2010); arXiv:0906.3195v2.
+\bibitem{G} J.~G\"utschow, Entanglement generation of Clifford quantum cellular automata, Appl. Phys. B \textbf{98}, 623 (2010); arXiv:1001.1062v1.
+\bibitem{AVDG} A.~Anand, D.~Valluri, J.~Davis, and S.~Ghose, Quantum recurrences and the arithmetic of Floquet dynamics, Quantum \textbf{10}, 2074 (2026); arXiv:2508.09933v3.
+\bibitem{Sutner} K. Sutner, $\sigma$-automata and Chebyshev-polynomials, Theor. Comput. Sci. \textbf{230}, 49 (2000).
+\bibitem{SNBER} D. T. Stephen, H. Poulsen Nautrup, J. Bermejo-Vega, J. Eisert, and R. Raussendorf, Subsystem symmetries, quantum cellular automata, and computational phases of quantum matter, Quantum \textbf{3}, 142 (2019), arXiv:1806.08780.
+\bibitem{MOW} O.~Martin, A.~M.~Odlyzko, and S.~Wolfram, Algebraic properties of cellular automata, Commun. Math. Phys. \textbf{93}, 219 (1984).
+\bibitem{SHG} G. M. Sommers, D. A. Huse, and M. J. Gullans, Crystalline quantum circuits, PRX Quantum \textbf{4}, 030313 (2023), arXiv:2210.10808v3.
+\bibitem{VK} C. W. von Keyserlingk, T. Rakovszky, F. Pollmann, and S. L. Sondhi, Operator hydrodynamics, OTOCs, and entanglement growth in systems without conservation laws, arXiv:1705.08910v1 (2017); Phys. Rev. X \textbf{8}, 021013 (2018).
+\bibitem{VT} A. Vadali and A. Turner, Equality of cycle lengths in one- and two-dimensional $\sigma$ automata, arXiv:2502.10898v2 (2026).
+\bibitem{Zaidenberg} M.~Zaidenberg, Periodic harmonic functions on lattices and points count in positive characteristic, arXiv:0706.2228v2 (2007).
+\bibitem{Raussendorf} R.~Raussendorf, Quantum computation via translation-invariant operations on a chain of qubits, Phys. Rev. A \textbf{72}, 052301 (2005); arXiv:quant-ph/0505122v2.
+\bibitem{BR} R.~Barua and S.~Ramakrishnan, $\sigma$-game, $\sigma^+$-game and two-dimensional additive cellular automata, Theor. Comput. Sci. \textbf{154}, 349 (1996).
+\bibitem{Sutner2} K.~Sutner, Decomposition of additive cellular automata, Complex Systems \textbf{13}, 245 (2001).
+\bibitem{HMP} M.~Hunziker, A.~Machiavelo, and J.~Park, Chebyshev polynomials over finite fields and reversibility of $\sigma$-automata on square grids, Theor. Comput. Sci. \textbf{320}, 465 (2004).
+\bibitem{PNB} H.~Poulsen Nautrup and H.~J.~Briegel, Measurement-based quantum computation from Clifford quantum cellular automata, arXiv:2312.13185v2 (2024).
+\bibitem{GuanHe} P.-H. Guan and Y. He, Exact results for deterministic cellular automata with additive rules, J. Stat. Phys. \textbf{43}, 463 (1986).
+\bibitem{RCB} S. V. Romero, X. Chen, and Y. Ban, Kicked-Ising quantum battery, arXiv:2511.17835v2 (2026).
+\end{thebibliography}
+\end{document}

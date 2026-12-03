@@ -1,0 +1,153 @@
+facts3b_ring.py   python 3.13.18   numpy 2.5.3   CMAX = 130
+
+S1  table: C, exact order, formula of Pred-7, value quoted from Quantum 3, 142 (Table 1) where there is one
+       2  exact 3  formula 3   quoted 3
+       3  exact 6  formula 6
+       4  exact 6  formula 6   quoted 6
+       5  exact 15  formula 15
+       6  exact 12  formula 12   quoted 12
+       7  exact 9  formula 9
+       8  exact 12  formula 12   quoted 12
+       9  exact 42  formula 42
+      10  exact 30  formula 30   quoted 30
+      11  exact 93  formula 93
+      12  exact 24  formula 24   quoted 24
+      13  exact 63  formula 63
+      14  exact 18  formula 18   quoted 18
+      15  exact 510  formula 510
+      16  exact 24  formula 24   quoted 24
+      17  exact 255  formula 255
+      18  exact 84  formula 84   quoted 84
+      19  exact 513  formula 513
+      20  exact 60  formula 60   quoted 60
+      21  exact 1170  formula 1170
+      22  exact 186  formula 186   quoted 186
+      23  exact 6141  formula 6141
+      24  exact 48  formula 48   quoted 48
+      25  exact 3075  formula 3075
+      26  exact 126  formula 126   quoted 126
+      27  exact 3066  formula 3066
+      28  exact 36  formula 36   quoted 36
+      29  exact 9831  formula 9831
+      30  exact 1020  formula 1020   quoted 1020
+      31  exact 1023  formula 1023
+      32  exact 48  formula 48   quoted 48
+      33  exact 2046  formula 2046
+      34  exact 510  formula 510   quoted 510
+      35  exact 4095  formula 4095
+      36  exact 168  formula 168   quoted 168
+      37  exact 3591  formula 3591
+      38  exact 1026  formula 1026   quoted 1026
+      39  exact 8190  formula 8190
+      40  exact 120  formula 120   quoted 120
+      41  exact 1048575  formula 1048575
+      42  exact 2340  formula 2340   quoted 2340
+      43  exact 16383  formula 16383
+      44  exact 372  formula 372   quoted 372
+      45  exact 46410  formula 46410
+      46  exact 12282  formula 12282   quoted 12282
+      47  exact 25165821  formula 25165821
+      48  exact 96  formula 96   quoted 96
+      49  exact 2097153  formula 2097153
+      50  exact 6150  formula 6150
+      51  exact 131070  formula 131070
+      52  exact 252  formula 252
+      53  exact 201326595  formula 201326595
+      54  exact 6132  formula 6132
+      55  exact 25575  formula 25575
+      56  exact 72  formula 72
+      57  exact 524286  formula 524286
+      58  exact 19662  formula 19662
+      59  exact 1610612733  formula 1610612733
+      60  exact 2040  formula 2040
+      61  exact 1073741823  formula 1073741823
+      62  exact 2046  formula 2046
+      63  exact 8190  formula 8190
+      64  exact 96  formula 96
+      65  exact 4095  formula 4095
+      66  exact 4092  formula 4092
+      67  exact 8589934593  formula 8589934593
+      68  exact 1020  formula 1020
+      69  exact 8388606  formula 8388606
+      70  exact 8190  formula 8190
+      71  exact 103079215101  formula 103079215101
+      72  exact 336  formula 336
+      73  exact 262143  formula 262143
+      74  exact 7182  formula 7182
+      75  exact 6448748550  formula 6448748550
+      76  exact 2052  formula 2052
+      77  exact 1073741823  formula 1073741823
+      78  exact 16380  formula 16380
+      79  exact 549755813889  formula 549755813889
+      80  exact 240  formula 240
+      81  exact 805306362  formula 805306362
+      82  exact 2097150  formula 2097150
+      83  exact 6597069766653  formula 6597069766653
+      84  exact 4680  formula 4680
+      85  exact 65535  formula 65535
+      86  exact 32766  formula 32766
+      87  exact 5277977955534  formula 5277977955534
+      88  exact 744  formula 744
+      89  exact 4194303  formula 4194303
+      90  exact 92820  formula 92820
+      91  exact 16777215  formula 16777215
+      92  exact 24564  formula 24564
+      93  exact 2097150  formula 2097150
+      94  exact 50331642  formula 50331642
+      95  exact 68719476735  formula 68719476735
+      96  exact 192  formula 192
+      97  exact 50331651  formula 50331651
+      98  exact 4194306  formula 4194306
+      99  exact 2162622  formula 2162622
+     100  exact 12300  formula 12300
+     101  exact 3377699720527875  formula 3377699720527875
+     102  exact 262140  formula 262140
+     103  exact 2251799813685249  formula 2251799813685249
+     104  exact 504  formula 504
+     105  exact 33554430  formula 33554430
+     106  exact 402653190  formula 402653190
+     107  exact 27021597764222973  formula 27021597764222973
+     108  exact 12264  formula 12264
+     109  exact 22906492245  formula 22906492245
+     110  exact 51150  formula 51150
+     111  exact 137438953470  formula 137438953470
+     112  exact 144  formula 144
+     113  exact 268435455  formula 268435455
+     114  exact 1048572  formula 1048572
+     115  exact 17592186044415  formula 17592186044415
+     116  exact 39324  formula 39324
+     117  exact 33554430  formula 33554430
+     118  exact 3221225466  formula 3221225466
+     119  exact 12834571005  formula 12834571005
+     120  exact 4080  formula 4080
+     121  exact 108086391056891901  formula 108086391056891901
+     122  exact 2147483646  formula 2147483646
+     123  exact 2199023255550  formula 2199023255550
+     124  exact 4092  formula 4092
+     125  exact 3377699720527875  formula 3377699720527875
+     126  exact 16380  formula 16380
+     127  exact 16383  formula 16383
+     128  exact 192  formula 192
+     129  exact 32766  formula 32766
+     130  exact 8190  formula 8190
+
+S2  exactness
+[PASS] S2a brute force on vectors = matrix path for the 85 circumferences with order <= 200000; mismatches: got 0, expected 0 (tol 0)
+[PASS] S2b every prime used in the matrix path is below the bound of the deterministic primality test: got True, expected True (tol 0)
+      recorded: largest prime used 28059810762433
+
+S3  the published table (gate)
+[PASS] S3a exact order = the 24 values quoted from Table 1 of Quantum 3, 142 (C = 2, 4, ..., 48); mismatches: got 0, expected 0 (tol 0)
+[PASS] S3b formula of Pred-7 = the same 24 values (compared by hand before the prediction was written); mismatches: got 0, expected 0 (tol 0)
+
+S4  Pred-7
+[PASS] S4a formula = exact order on the 105 circumferences without a published value (all odd C, and even C from 50); mismatches: got 0, expected 0 (tol 0)
+[PASS] S4b for C = 2^k, k >= 1: order = 3C/2 (the case proved in Appendix D of Quantum 3, 142 for trace with constant term 1): got [3, 6, 12, 24, 48, 96, 192], expected [3, 6, 12, 24, 48, 96, 192] (tol 0)
+[PASS] S4c consequence of the two formulas: L(2(N + 1)) = lcm(3, P(N)) for N = 2..64 (P from facts3_table.json); mismatches: got 0, expected 0 (tol 0)
+
+S5  recorded (not checks)
+      largest order in C = 2..130: C = 121, order 108086391056891901
+      odd circumferences 3..31: [(3, 6), (5, 15), (7, 9), (9, 42), (11, 93), (13, 63), (15, 510), (17, 255), (19, 513), (21, 1170), (23, 6141), (25, 3075), (27, 3066), (29, 9831), (31, 1023)]
+      orders o(d) used, d = 5..33: [(5, 5), (7, 9), (9, 7), (11, 31), (13, 63), (15, 17), (17, 255), (19, 513), (21, 65), (23, 2047), (25, 1025), (27, 511), (29, 3277), (31, 341), (33, 33)]
+
+SUMMARY: 7 PASS, 0 WARN, 0 FAIL   [193 s]

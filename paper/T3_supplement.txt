@@ -1,0 +1,229 @@
+    Supplementary material to “Exact recurrence of the Clifford
+                  kicked Ising chain and ring”:
+                the checks by exact computation
+                                       Plamen Stoychev
+                            Information Physics Institute, Sofia
+                               ORCID 0009-0006-7994-1816
+                   plamen.stoychev@informationphysicsinstitute.net
+
+                                       3 December 2026
+
+
+This supplement lists the checks by exact computation behind the paper, statement by state-
+ment. The numbers of the sections, theorems, lemmas, corollaries, remarks, equations, tables
+and references are those of the paper. Names in typewriter type are scripts of the archive
+at Zenodo, doi:10.5281/zenodo.24726489, which also holds their outputs and the dated predic-
+tions written before the runs. The same files are kept in the repository https://github.com/
+chh-simulations/kicked-ising-recurrence. Each check prints one line with the value found
+and the value expected.
+    All checks use exact arithmetic over F2 and Pauli tableaux with exact phases; dense unitaries
+serve as reference at small sizes. The general Lemmas 6, 7, 9, 13 and 16 have no check of their
+own. Several results were obtained by more than one program. The orders P (N ) and L(C)
+were recomputed by a second implementation (facts3o). The five auditors and the second AI
+agent named in the paper wrote programs of their own, which are in the archive (the folders
+audit/auditor files to audit/auditor5 files and audit/suggest agent files). Where
+an item below names tableaux, dense matrices or exact integer matrices side by side, these are
+separate computations of the same statement.
+
+   • Lemma 1: matrix for N = 2 to 128 (facts3g S3); the images with their signs at every site
+     for N = 2 to 130 (facts3n S1b); dense for N = 4, 5.
+
+   • Lemma 12: matrix for C = 3 to 130 (facts3h S1a); the images with their signs for C = 3
+     to 130 (facts3n S1a); dense for C = 3, 4, 5.
+
+   • Lemmas 2, 3: N = 2 to 128 (facts3c S4); against the polynomials of Ref. [11] for n ≤ 130
+     (facts3j S1).
+
+   • Lemmas 4, 5: N = 2 to 128 (facts3c S3d, S5a, S5b).
+
+   • Theorem 1: N = 2 to 128 by three paths (facts3 t3 pred, facts3d).
+
+   • Lemmas 8, 10, 11: N = 2 to 128 (facts3c S3a to S3c, S5c).
+
+   • Theorem 2: for UF , N = 2 to 128 (facts3 t3 pred S4, S5), with the nine values of Ref. [1];
+     for pUF with random Pauli strings p, N = 2 to 40 (facts3n S5).
+
+   • Corollary 2: every site s for N = 2 to 40 (facts3n S3); the sites s = 1, 2, 3 for N = 2 to
+     128, and dense at every site for N = 4 to 8 (facts3c S1, S2). Corollary 1: sizes up to 128
+     (facts3e, facts3n S6); the polynomials G5 and G7 (facts3p S4).
+
+
+                                               1
+• Theorem 3: C = 2 to 130, including the 24 values of Table 1 of Ref. [7] (facts3b);
+  Lemma 14 for d ≤ 33 and small w, over the product of the factors with roots of or-
+  der d (facts3k) and over each irreducible factor (facts3n S2); Corollary 3 for N ≤ 64
+  (facts3b).
+
+• Theorems 4, 5 and Lemma 15: C = 3 to 130 (facts3h). Corollary 4: the circuit of
+  Ref. [10] for C = 3 to 130 (facts3m); its one-site gate and the images of Xs and Zs , dense
+  for C = 3, 4, 5 (facts3p S3).
+
+• Theorem 6: C = 2 to 130, by the reduction of the proof (facts3g S4) and without it,
+                      L/p
+  through the powers MC for the primes p dividing L (facts3n S4).
+
+• Remark 1: odd d from 5 to 129 (facts3k S0c). The rule for the matrix at the head of
+  Sec. 8: random Clifford angles on the sites, N = 2 to 12 (facts3j S0c).
+
+• Theorem 7: N = 2 to 128 and C = 3 to 130 (facts3j). The dated prediction for part (d)
+  was not met at C divisible by 4; the proof in the paper uses the corrected argument.
+
+• Example 9 of Ref. [1] (N = 4: characteristic polynomial, UF10 = i) in exact arithmetic
+  (facts3g S1).
+
+• Tables 1 and 2 and the figures quoted in Secs. 1, 2 and 3: written from the stored re-
+  sults, with the orders P (N ) for N ≤ 41 and L(C) for C ≤ 130 recomputed by a second
+  implementation (facts3o).
+
+• The comparison with Ref. [6]: Eq. (10) and the relation M −n = M n + πn (B̂)B̂ of Re-
+  mark 2 on explicit matrices for N = 2 to 12; the periods and the weak periods of the
+  σ + -automaton, from their definitions, on paths for N = 2 to 128 and on cycles for m = 3
+  to 130, against P (N ), L(m), Trec (N ) and Eqs. (11) and (12); the number D for odd p up
+  to 129; the orders for the rule σ (facts3r N0 to N5).
+
+• The numbers o(d) as least common multiples of partners, and the suborders of the partners,
+  for odd d from 5 to 129; the partners and the labels for the suborders 2 to 8 against Figure 1
+  of Ref. [12]; the matrix of the example of Ref. [17] and its order for C = 3 to 130 (facts3s
+  N1 to N4).
+
+• The findings of the five audits were recomputed before the text was changed; the scripts
+  are facts3n, facts3p, facts3o, facts3y and facts4a.
+
+• Remark 3: C = 3 to 130 (facts3t T4). The fixed strings of the ring and their behaviour
+  under translation, as used in the paragraph on the method in Sec. 1: from the explicit
+  matrix for C = 3 to 130 (facts3t T5, T7).
+
+• The findings of a review of draft 5 were recomputed before the text was changed; among
+  them the period at N = 35, by the formula and by iteration of the recurrence (facts3t
+  T1 to T3).
+
+• The statements quoted from the references: against the text of their PDF files (facts3f,
+  facts3i, facts3l, facts3p, facts3q, facts3r, facts3s, facts3t T6, facts3z Z1, Z2).
+
+• The reference list: each entry against the first page of its file, and journal data that a file
+  does not print against the citations in the other files (facts3u).
+
+• Lemma 17: on dense matrices for N = 2 to 8 and C = 3 to 8, together with the entries of
+  VF and VC and their traces (facts3w W5).
+
+
+
+                                              2
+  • Theorem 9 and Remark 4: the relation t2 +t+1 = 0 and the traces (28) in exact arithmetic
+    for N = 2 to 128; the residues of Trec (N ) modulo 4 and 8 on the stored periods for N = 2
+    to 128; the phase (26) against the phase computed from dense state vectors for N = 2 to
+    21 and N = 23, where the least n with a unimodular overlap is also compared with the
+    stored period (facts3w W1 to W3, facts3v).
+
+  • Theorem 10: the traces of VC and of VC2 for C = 3 to 130 in exact arithmetic, the
+    characteristic polynomial of (29), and the parity of L(C) on the stored periods; the phase
+    against dense state vectors for C = 3 to 16 (facts3w W4, facts3v).
+
+  • Theorem 8: the order of the matrix for N = 2 to 65; the fixed space for N = 2 to 65; the
+    invariant vectors (1 + u)sk for N = 2 to 40; the period with the signs, the sign of the fixed
+    string and the string R for N = 2 to 64; the sum over a period for N = 2 to 30 (facts3x
+    X7).
+
+  • Equation (4), and the statements of Sec. 3 on the chain with g = 0: dense for N = 2 to 7;
+    the matrix of the transition function of Ref. [13], its power N + 1 and the signs, for N = 2
+    to 64 (facts3x X2, X3).
+
+  • The 28 cycle lengths of Ref. [8] against L(3) to L(30); the three periods named in Sec. 1;
+    the bound Trec (N ) ≥ 2(N + 1) for N = 2 to 128 (facts3x X1, X4).
+
+  • The phases of the chain computed by the program of a second AI agent at 54 sizes up to
+    N = 64, against Theorem 9 (facts3x X5; the program is in the archive).
+
+  • Theorems 9 and 10 on the full matrices of one step in exact integer arithmetic, for N = 2
+    to 6 and C = 3 to 7; the reflection in the proof of Theorem 8 for N = 2 to 40; the least
+    period of the transition function of Ref. [13] for N = 2 to 64 (facts3y Y1, Y2, Y5).
+
+  • The statements of Sec. 3 on Ref. [13]: the signal of the total spin of its remark 2, for N = 2
+    to 64 and every number of steps up to 2(N + 1), with the consequence that no smaller
+    power of the transition function is a multiple of the identity; the matrix of its Eq. (9) for
+    N = 2 to 64 (facts3z Z3, Z4).
+
+  • The order for the rule with x + x−1 on rings of 3 to 130 sites, as Ref. [8] states it for two
+    values per site; the embedding of the chain in the ring of 2(N + 1) sites described after
+    Corollary 3, for N = 2 to 40 (facts3z Z5, Z6).
+
+  • The points of a second review, of draft 8, were recomputed; none led to the correction of
+    a statement (facts3z Z7).
+
+  • The findings of the fifth audit, of draft 9. The chain with g = 0: the operator from its
+    definition against the circuit of Eq. (13), and its period and phase, for N = 2 to 7; the
+    power N + 1 of the transition function of Ref. [13] against the reflection, in exact integer
+    arithmetic, for N = 2 to 8, and on the state with all qubits in |0⟩ for N = 9 to 16; the
+    matrix of that function in both orders of the coordinates,
+                                                        Q        for N = 2 to 6 (facts4a A1,
+    A2). The operator for g = 3π/4 as the product of j Xj and UF in this order, for N = 2
+    to 7 (A3). The step added to the paragraph after Corollary 3, for N = 2 to 64 (A4). The
+    greatest cycle length against the order of the matrix, over all states, for rings of 3 to 9
+    sites and chains of 2 to 9 sites (A6).
+
+
+References
+[1] A. Anand, D. Valluri, and S. Ghose, Cyclotomic structure and exact recurrences in Floquet
+    many-body quantum dynamics, arXiv:2610.17137v1 (2026).
+
+                                               3
+ [2] D.-M. Schlingemann, H. Vogts, and R. F. Werner, On the structure of Clifford quantum
+     cellular automata, J. Math. Phys. 49, 112104 (2008); arXiv:0804.4447v1.
+
+ [3] J. Gütschow, S. Uphoff, R. F. Werner, and Z. Zimborás, Time asymptotics and entangle-
+     ment generation of Clifford quantum cellular automata, J. Math. Phys. 51, 015203 (2010);
+     arXiv:0906.3195v2.
+
+ [4] J. Gütschow, Entanglement generation of Clifford quantum cellular automata, Appl. Phys.
+     B 98, 623 (2010); arXiv:1001.1062v1.
+
+ [5] A. Anand, D. Valluri, J. Davis, and S. Ghose, Quantum recurrences and the arithmetic of
+     Floquet dynamics, Quantum 10, 2074 (2026); arXiv:2508.09933v3.
+
+ [6] K. Sutner, σ-automata and Chebyshev-polynomials, Theor. Comput. Sci. 230, 49 (2000).
+
+ [7] D. T. Stephen, H. Poulsen Nautrup, J. Bermejo-Vega, J. Eisert, and R. Raussendorf, Sub-
+     system symmetries, quantum cellular automata, and computational phases of quantum
+     matter, Quantum 3, 142 (2019), arXiv:1806.08780.
+
+ [8] O. Martin, A. M. Odlyzko, and S. Wolfram, Algebraic properties of cellular automata,
+     Commun. Math. Phys. 93, 219 (1984).
+
+ [9] G. M. Sommers, D. A. Huse, and M. J. Gullans, Crystalline quantum circuits, PRX Quan-
+     tum 4, 030313 (2023), arXiv:2210.10808v3.
+
+[10] C. W. von Keyserlingk, T. Rakovszky, F. Pollmann, and S. L. Sondhi, Operator hy-
+     drodynamics, OTOCs, and entanglement growth in systems without conservation laws,
+     arXiv:1705.08910v1 (2017); Phys. Rev. X 8, 021013 (2018).
+
+[11] A. Vadali and A. Turner, Equality of cycle lengths in one- and two-dimensional σ automata,
+     arXiv:2502.10898v2 (2026).
+
+[12] M. Zaidenberg, Periodic harmonic functions on lattices and points count in positive char-
+     acteristic, arXiv:0706.2228v2 (2007).
+
+[13] R. Raussendorf, Quantum computation via translation-invariant operations on a chain of
+     qubits, Phys. Rev. A 72, 052301 (2005); arXiv:quant-ph/0505122v2.
+
+[14] R. Barua and S. Ramakrishnan, σ-game, σ + -game and two-dimensional additive cellular
+     automata, Theor. Comput. Sci. 154, 349 (1996).
+
+[15] K. Sutner, Decomposition of additive cellular automata, Complex Systems 13, 245 (2001).
+
+[16] M. Hunziker, A. Machiavelo, and J. Park, Chebyshev polynomials over finite fields and
+     reversibility of σ-automata on square grids, Theor. Comput. Sci. 320, 465 (2004).
+
+[17] H. Poulsen Nautrup and H. J. Briegel, Measurement-based quantum computation from
+     Clifford quantum cellular automata, arXiv:2312.13185v2 (2024).
+
+[18] P.-H. Guan and Y. He, Exact results for deterministic cellular automata with additive rules,
+     J. Stat. Phys. 43, 463 (1986).
+
+[19] S. V. Romero, X. Chen, and Y. Ban, Kicked-Ising quantum battery, arXiv:2511.17835v2
+     (2026).
+
+
+
+
+                                               4
+

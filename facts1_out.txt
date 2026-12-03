@@ -1,0 +1,120 @@
+facts1_ki_recurrence.py   numpy 2.5.3   NMAX = 64
+
+S1  reference (dense), T_rec for N = 2..10 against the values quoted from arXiv:2610.17137v1
+[PASS] S1 dense T_rec(N=2): got 8, expected 8 (tol 0, exact)
+[PASS] S1 dense T_rec(N=3): got 12, expected 12 (tol 0, exact)
+[PASS] S1 dense T_rec(N=4): got 10, expected 10 (tol 0, exact)
+[PASS] S1 dense T_rec(N=5): got 48, expected 48 (tol 0, exact)
+[PASS] S1 dense T_rec(N=6): got 18, expected 18 (tol 0, exact)
+[PASS] S1 dense T_rec(N=7): got 24, expected 24 (tol 0, exact)
+[PASS] S1 dense T_rec(N=8): got 56, expected 56 (tol 0, exact)
+[PASS] S1 dense T_rec(N=9): got 60, expected 60 (tol 0, exact)
+[PASS] S1 dense T_rec(N=10): got 62, expected 62 (tol 0, exact)
+
+S2a elementary conjugations against dense matrices (2 sites)
+[PASS] S2a conjugation by exp(-i pi/4 Z_0), all 4 generators: got True, expected True (tol 0, exact)
+[PASS] S2a conjugation by exp(-i pi/4 Z_0 Z_1), all 4 generators: got True, expected True (tol 0, exact)
+[PASS] S2a conjugation by exp(-i pi/4 Y_0), all 4 generators: got True, expected True (tol 0, exact)
+
+S2b one-step tableau against dense U_F, every generator, N = 2..6
+[PASS] S2b tableau step equals dense conjugation, N=2, 4 generators: got True, expected True (tol 0, exact)
+[PASS] S2b tableau step equals dense conjugation, N=3, 6 generators: got True, expected True (tol 0, exact)
+[PASS] S2b tableau step equals dense conjugation, N=4, 8 generators: got True, expected True (tol 0, exact)
+[PASS] S2b tableau step equals dense conjugation, N=5, 10 generators: got True, expected True (tol 0, exact)
+[PASS] S2b tableau step equals dense conjugation, N=6, 12 generators: got True, expected True (tol 0, exact)
+
+S2c T_rec from the tableau (brute force with phases) against S1
+[PASS] S2c tableau T_rec(N=2): got 8, expected 8 (tol 0, exact)
+[PASS] S2c tableau T_rec(N=3): got 12, expected 12 (tol 0, exact)
+[PASS] S2c tableau T_rec(N=4): got 10, expected 10 (tol 0, exact)
+[PASS] S2c tableau T_rec(N=5): got 48, expected 48 (tol 0, exact)
+[PASS] S2c tableau T_rec(N=6): got 18, expected 18 (tol 0, exact)
+[PASS] S2c tableau T_rec(N=7): got 24, expected 24 (tol 0, exact)
+[PASS] S2c tableau T_rec(N=8): got 56, expected 56 (tol 0, exact)
+[PASS] S2c tableau T_rec(N=9): got 60, expected 60 (tol 0, exact)
+[PASS] S2c tableau T_rec(N=10): got 62, expected 62 (tol 0, exact)
+
+S3  symplectic period P(N) and T_rec(N), exact, N = 2..64
+    columns: N, v = v_2(N+1), q = odd part of N+1, k = ord_q(2), P, T_rec, T_rec/P, factorisation of P
+       2  0    3   2  P = 4  T_rec = 8  ratio 2   [2^2]
+       3  2    1   1  P = 12  T_rec = 12  ratio 1   [2^2 * 3]
+       4  0    5   4  P = 10  T_rec = 10  ratio 1   [2 * 5]
+       5  1    3   2  P = 24  T_rec = 48  ratio 2   [2^3 * 3]
+       6  0    7   3  P = 18  T_rec = 18  ratio 1   [2 * 3^2]
+       7  3    1   1  P = 24  T_rec = 24  ratio 1   [2^3 * 3]
+       8  0    9   6  P = 28  T_rec = 56  ratio 2   [2^2 * 7]
+       9  1    5   4  P = 60  T_rec = 60  ratio 1   [2^2 * 3 * 5]
+      10  0   11  10  P = 62  T_rec = 62  ratio 1   [2 * 31]
+      11  2    3   2  P = 48  T_rec = 96  ratio 2   [2^4 * 3]
+      12  0   13  12  P = 126  T_rec = 126  ratio 1   [2 * 3^2 * 7]
+      13  1    7   3  P = 36  T_rec = 36  ratio 1   [2^2 * 3^2]
+      14  0   15   4  P = 340  T_rec = 680  ratio 2   [2^2 * 5 * 17]
+      15  4    1   1  P = 48  T_rec = 48  ratio 1   [2^4 * 3]
+      16  0   17   8  P = 510  T_rec = 510  ratio 1   [2 * 3 * 5 * 17]
+      17  1    9   6  P = 168  T_rec = 336  ratio 2   [2^3 * 3 * 7]
+      18  0   19  18  P = 1026  T_rec = 1026  ratio 1   [2 * 3^3 * 19]
+      19  2    5   4  P = 120  T_rec = 120  ratio 1   [2^3 * 3 * 5]
+      20  0   21   6  P = 2340  T_rec = 4680  ratio 2   [2^2 * 3^2 * 5 * 13]
+      21  1   11  10  P = 372  T_rec = 372  ratio 1   [2^2 * 3 * 31]
+      22  0   23  11  P = 4094  T_rec = 4094  ratio 1   [2 * 23 * 89]
+      23  3    3   2  P = 96  T_rec = 192  ratio 2   [2^5 * 3]
+      24  0   25  20  P = 2050  T_rec = 2050  ratio 1   [2 * 5^2 * 41]
+      25  1   13  12  P = 252  T_rec = 252  ratio 1   [2^2 * 3^2 * 7]
+      26  0   27  18  P = 2044  T_rec = 4088  ratio 2   [2^2 * 7 * 73]
+      27  2    7   3  P = 72  T_rec = 72  ratio 1   [2^3 * 3^2]
+      28  0   29  28  P = 6554  T_rec = 6554  ratio 1   [2 * 29 * 113]
+      29  1   15   4  P = 2040  T_rec = 4080  ratio 2   [2^3 * 3 * 5 * 17]
+      30  0   31   5  P = 682  T_rec = 682  ratio 1   [2 * 11 * 31]
+      31  5    1   1  P = 96  T_rec = 96  ratio 1   [2^5 * 3]
+      32  0   33  10  P = 4092  T_rec = 8184  ratio 2   [2^2 * 3 * 11 * 31]
+      33  1   17   8  P = 1020  T_rec = 1020  ratio 1   [2^2 * 3 * 5 * 17]
+      34  0   35  12  P = 8190  T_rec = 8190  ratio 1   [2 * 3^2 * 5 * 7 * 13]
+      35  2    9   6  P = 336  T_rec = 672  ratio 2   [2^4 * 3 * 7]
+      36  0   37  36  P = 7182  T_rec = 7182  ratio 1   [2 * 3^3 * 7 * 19]
+      37  1   19  18  P = 2052  T_rec = 2052  ratio 1   [2^2 * 3^3 * 19]
+      38  0   39  12  P = 16380  T_rec = 32760  ratio 2   [2^2 * 3^2 * 5 * 7 * 13]
+      39  3    5   4  P = 240  T_rec = 240  ratio 1   [2^4 * 3 * 5]
+      40  0   41  20  P = 2097150  T_rec = 2097150  ratio 1   [2 * 3 * 5^2 * 11 * 31 * 41]
+      41  1   21   6  P = 4680  T_rec = 9360  ratio 2   [2^3 * 3^2 * 5 * 13]
+      42  0   43  14  P = 32766  T_rec = 32766  ratio 1   [2 * 3 * 43 * 127]
+      43  2   11  10  P = 744  T_rec = 744  ratio 1   [2^3 * 3 * 31]
+      44  0   45  12  P = 92820  T_rec = 185640  ratio 2   [2^2 * 3 * 5 * 7 * 13 * 17]
+      45  1   23  11  P = 24564  T_rec = 24564  ratio 1   [2^2 * 3 * 23 * 89]
+      46  0   47  23  P = 16777214  T_rec = 16777214  ratio 1   [2 * 47 * 178481]
+      47  4    3   2  P = 192  T_rec = 384  ratio 2   [2^6 * 3]
+      48  0   49  21  P = 4194306  T_rec = 4194306  ratio 1   [2 * 3^2 * 43 * 5419]
+      49  1   25  20  P = 12300  T_rec = 12300  ratio 1   [2^2 * 3 * 5^2 * 41]
+      50  0   51   8  P = 262140  T_rec = 524280  ratio 2   [2^2 * 3 * 5 * 17 * 257]
+      51  2   13  12  P = 504  T_rec = 504  ratio 1   [2^3 * 3^2 * 7]
+      52  0   53  52  P = 134217730  T_rec = 134217730  ratio 1   [2 * 5 * 53 * 157 * 1613]
+      53  1   27  18  P = 12264  T_rec = 24528  ratio 2   [2^3 * 3 * 7 * 73]
+      54  0   55  20  P = 51150  T_rec = 51150  ratio 1   [2 * 3 * 5^2 * 11 * 31]
+      55  3    7   3  P = 144  T_rec = 144  ratio 1   [2^4 * 3^2]
+      56  0   57  18  P = 1048572  T_rec = 2097144  ratio 2   [2^2 * 3^3 * 7 * 19 * 73]
+      57  1   29  28  P = 39324  T_rec = 39324  ratio 1   [2^2 * 3 * 29 * 113]
+      58  0   59  58  P = 1073741822  T_rec = 1073741822  ratio 1   [2 * 233 * 1103 * 2089]
+      59  2   15   4  P = 4080  T_rec = 8160  ratio 2   [2^4 * 3 * 5 * 17]
+      60  0   61  60  P = 2147483646  T_rec = 2147483646  ratio 1   [2 * 3^2 * 7 * 11 * 31 * 151 * 331]
+      61  1   31   5  P = 4092  T_rec = 4092  ratio 1   [2^2 * 3 * 11 * 31]
+      62  0   63   6  P = 16380  T_rec = 32760  ratio 2   [2^2 * 3^2 * 5 * 7 * 13]
+      63  6    1   1  P = 192  T_rec = 192  ratio 1   [2^6 * 3]
+      64  0   65  12  P = 8190  T_rec = 8190  ratio 1   [2 * 3^2 * 5 * 7 * 13]
+[PASS] S3 exact T_rec(N=2) against S1: got 8, expected 8 (tol 0, exact)
+[PASS] S3 exact T_rec(N=3) against S1: got 12, expected 12 (tol 0, exact)
+[PASS] S3 exact T_rec(N=4) against S1: got 10, expected 10 (tol 0, exact)
+[PASS] S3 exact T_rec(N=5) against S1: got 48, expected 48 (tol 0, exact)
+[PASS] S3 exact T_rec(N=6) against S1: got 18, expected 18 (tol 0, exact)
+[PASS] S3 exact T_rec(N=7) against S1: got 24, expected 24 (tol 0, exact)
+[PASS] S3 exact T_rec(N=8) against S1: got 56, expected 56 (tol 0, exact)
+[PASS] S3 exact T_rec(N=9) against S1: got 60, expected 60 (tol 0, exact)
+[PASS] S3 exact T_rec(N=10) against S1: got 62, expected 62 (tol 0, exact)
+[PASS] S3 exact T_rec equals brute force for the 50 sizes with P <= 20000: got True, expected True (tol 0, exact)
+
+S4  candidate closed form for P(N) against S3
+[PASS] S4 candidate P(N) equals exact P(N) for all 63 sizes N = 2..64: got 0, expected 0 (tol 0, exact)
+    sizes with T_rec = 2 P: [2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38, 41, 44, 47, 50, 53, 56, 59, 62]
+[PASS] S4 set {N : T_rec = 2P} equals {N : 3 | N+1} on the range: got [2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38, 41, 44, 47, 50, 53, 56, 59, 62], expected [2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 35, 38, 41, 44, 47, 50, 53, 56, 59, 62] (tol 0, exact)
+[PASS] S4 for N+1 = 2^v (v >= 2): P = T_rec = 3(N+1): got True, expected True (tol 0, exact)
+    sizes N+1 = 2^v in range: [3, 7, 15, 31, 63]
+
+SUMMARY: 39 PASS, 0 FAIL, elapsed 281.5 s

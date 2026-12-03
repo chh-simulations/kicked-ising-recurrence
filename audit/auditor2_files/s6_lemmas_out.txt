@@ -1,0 +1,5 @@
+Lemma S / fix N=2..60 fails: 0
+Lemma ringS C=3..60 fails: 0
+Theorem B for pU_F N=2..30 fails: 0 eps seen {1, -1}
+Remark o d=5..129 fails: 0
+Lemma cyclic N=2..40 fails: 0

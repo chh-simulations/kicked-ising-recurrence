@@ -1,0 +1,45 @@
+== ring phases
+C=3 L=6 gamma=omega^6  L even: omega^{-CL}  OK
+C=4 L=6 gamma=omega^0  L even: omega^{-CL}  OK
+C=5 L=15 gamma=omega^1  L odd: +-omega^{-CL}: sign -
+C=6 L=12 gamma=omega^0  L even: omega^{-CL}  OK
+C=7 L=9 gamma=omega^5  L odd: +-omega^{-CL}: sign -
+C=8 L=12 gamma=omega^0  L even: omega^{-CL}  OK
+C=9 L=42 gamma=omega^6  L even: omega^{-CL}  OK
+C=10 L=30 gamma=omega^4  L even: omega^{-CL}  OK
+C=11 L=93 gamma=omega^5  L odd: +-omega^{-CL}: sign -
+C=12 L=24 gamma=omega^0  L even: omega^{-CL}  OK
+C=13 L=63 gamma=omega^1  L odd: +-omega^{-CL}: sign -
+C=14 L=18 gamma=omega^4  L even: omega^{-CL}  OK
+C=15 L=510 gamma=omega^6  L even: omega^{-CL}  OK
+C=16 L=24 gamma=omega^0  L even: omega^{-CL}  OK
+C=17 L=255 gamma=omega^5  L odd: +-omega^{-CL}: sign -
+C=18 L=84 gamma=omega^0  L even: omega^{-CL}  OK
+C=19 L=513 gamma=omega^1  L odd: +-omega^{-CL}: sign -
+C=20 L=60 gamma=omega^0  L even: omega^{-CL}  OK
+C=21 L=1170 gamma=omega^6  L even: omega^{-CL}  OK
+C=22 L=186 gamma=omega^4  L even: omega^{-CL}  OK
+C=23 L=6141 gamma=omega^1  L odd: +-omega^{-CL}: sign -
+C=24 L=48 gamma=omega^0  L even: omega^{-CL}  OK
+C=25 L=3075 gamma=omega^1  L odd: +-omega^{-CL}: sign -
+C=26 L=126 gamma=omega^4  L even: omega^{-CL}  OK
+C=27 L=3066 gamma=omega^2  L even: omega^{-CL}  OK
+C=28 L=36 gamma=omega^0  L even: omega^{-CL}  OK
+C=29 L=9831 gamma=omega^1  L odd: +-omega^{-CL}: sign -
+C=30 L=1020 gamma=omega^0  L even: omega^{-CL}  OK
+C=31 L=1023 gamma=omega^3  L odd: +-omega^{-CL}: sign -
+C=32 L=48 gamma=omega^0  L even: omega^{-CL}  OK
+C=33 L=2046 gamma=omega^2  L even: omega^{-CL}  OK
+C=34 L=510 gamma=omega^4  L even: omega^{-CL}  OK
+C=35 L=4095 gamma=omega^7  L odd: +-omega^{-CL}: sign -
+C=36 L=168 gamma=omega^0  L even: omega^{-CL}  OK
+== proof steps for the chain, dense
+N=2 T=8 P=W=4: |tr(Q U^P)|/2^N=1.0000  (phase)^2=(1-0j)  gamma=(1+0j)  OK
+N=3 T=12 W=6: |tr U^W|=4.0000  (tr/|tr|)^2=(1+0j)  gamma=(1+0j)  formula=(1+0j)  OK
+N=4 T=10 W=5: |tr U^W|=4.0000  (tr/|tr|)^2=(-0+1j)  gamma=(-0+1j)  formula=1j  OK
+N=5 T=48 P=W=24: |tr(Q U^P)|/2^N=1.0000  (phase)^2=(1+0j)  gamma=(1+0j)  OK
+N=6 T=18 W=9: |tr U^W|=8.0000  (tr/|tr|)^2=1j  gamma=(-0+1j)  formula=1j  OK
+N=7 T=24 W=12: |tr U^W|=16.0000  (tr/|tr|)^2=(1-0j)  gamma=(1-0j)  formula=(1+0j)  OK
+N=8 T=56 P=W=28: |tr(Q U^P)|/2^N=1.0000  (phase)^2=(1+0j)  gamma=(1-0j)  OK
+N=9 T=60 W=30: |tr U^W|=32.0000  (tr/|tr|)^2=(1+0j)  gamma=(1-0j)  formula=(1+0j)  OK
+N=10 T=62 W=31: |tr U^W|=32.0000  (tr/|tr|)^2=(-0+1j)  gamma=1j  formula=1j  OK

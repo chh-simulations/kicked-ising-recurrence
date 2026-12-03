@@ -1,0 +1,16 @@
+tableau vs dense, chain default and random Clifford fields m_j, N=2..6:
+  N=2: default True; random fields True
+  N=3: default True; random fields True
+  N=4: default True; random fields True
+  N=5: default True; random fields True
+  N=6: default True; random fields True
+ring tableau vs dense C=3..6:
+  C=3: True
+  C=4: True
+  C=5: True
+  C=6: True
+Lemma 1 (exact signs) fails for N in 2..60: []
+Lemma 12 (exact signs) fails for C in 3..60: []
+matrix of U_F == M fails for N in 2..128: []
+matrix of U_C == M_C fails for C in 3..128: []
+Sec.6 rule (J=h=pi/4, site angles m_j pi/4 random in 0..7), N=2..24, 920 cases: 0 failures

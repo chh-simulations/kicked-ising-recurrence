@@ -1,0 +1,936 @@
+% T3_paper.tex   draft 10, 3 December 2026, prepared for J. Phys. A: Math. Theor.
+% Made by patch_T3_paper_d10.py from draft 9; the chain is build_T3_paper.py (draft 0), then the patches d1 to d10.
+% The list of checks is in T3_supplement.tex, made by the same patch.
+% Not to be edited by hand: later changes go into a new patch script.
+% Class: plain article. IOP Publishing accepts any common LaTeX class; its class iopjournal is optional.
+% The version in the class of the journal Quantum is not kept from this draft on.
+\documentclass[11pt,a4paper]{article}
+\input{glyphtounicode}\pdfgentounicode=1
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+
+
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}{Lemma}
+\newtheorem{cor}{Corollary}
+\theoremstyle{remark}
+\newtheorem{rem}{Remark}
+
+\newcommand{\F}{\mathbb{F}_2}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\Trec}{T_{\mathrm{rec}}}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\Fix}{Fix}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\val}{val}
+\DeclareMathOperator{\vect}{vec}
+
+\begin{document}
+\title{Exact recurrence of the Clifford kicked Ising chain and ring}
+\author{Plamen Stoychev\\[2pt] {\normalsize Information Physics Institute, Sofia}\\ {\normalsize ORCID 0009-0006-7994-1816}\\ {\normalsize\texttt{plamen.stoychev@informationphysicsinstitute.net}}}
+\hypersetup{pdfsubject={Version 10 of 3 December 2026}}
+\date{3 December 2026\\[2pt] {\normalsize Preprint: \href{https://doi.org/10.5281/zenodo.24726489}{doi:10.5281/zenodo.24726489}}}
+\maketitle
+
+\begin{abstract}
+At the Clifford points of the kicked Ising model the Floquet operator maps Pauli strings to Pauli strings, and a power of it is a multiple of the identity.
+Anand, Valluri and Ghose computed the least such power, the recurrence period, for an open chain of $2$ to $10$ qubits, and gave no formula.
+We show that, up to the signs of the Pauli strings, one step of this chain is the recurrence that Sutner studied for the $\sigma^+$-automaton on a path, and we determine the signs.
+The recurrence period of the chain of $N$ qubits is the period that Sutner determined in 2000, doubled exactly when $3$ divides $N+1$.
+On a ring the model is, up to signs, a Clifford cellular automaton whose periods Martin, Odlyzko and Wolfram listed for up to $30$ sites in 1984 and Stephen \emph{et al.} determined at powers of two.
+We prove a formula for this period at every circumference; except at powers of two it agrees with a formula that Sutner stated without proof.
+The signs do not double it, and it coincides with the recurrence time of Sommers, Huse and Gullans.
+The same period holds for the circuit of von Keyserlingk \emph{et al.}: on a ring of $C=2^n$ sites it is $3C/2$, where the published bound is $12C$.
+Without its boundary fields the chain has the period of the ring of $2N$ sites, doubled when $3$ divides $N$.
+We also determine the phase at the recurrence, which on the chain is $1$, $i$ or $-i$ by an explicit rule.
+The periods of the chain with its boundary fields and of the ring were checked by exact computation up to $128$ qubits and $130$ sites.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The kicked Ising model is a chain of qubits with an Ising interaction, a longitudinal field and, once per period, a kick by a transverse field.
+The model and the literature on it are described in Ref.~\cite{AVG}.
+When all its angles are multiples of $\pi/4$ the Floquet operator $U_F$ is a Clifford unitary: it maps every Pauli string to a Pauli string, and the evolution of operators is a linear map over the field $\F$ of two elements together with a rule for the signs.
+The matrix of this map is invertible and so has a finite order $P$; then $U_F^{P}$ is a phase times a Pauli string, and $U_F^{2P}$ is a multiple of the identity (Lemma~\ref{lem:residue}). The least power of $U_F$ that is a multiple of the identity is the recurrence period $\Trec$.
+Translation-invariant Clifford evolutions of a chain are the Clifford quantum cellular automata of Refs.~\cite{SVW,GUWZ,G}, which are described by $2\times2$ matrices of Laurent polynomials over $\F$.
+All the cases treated here have the Ising angle and the kick angle equal to $\pi/4$, which places the bulk of the chain at the self-dual point of the model, as noted in Ref.~\cite{AVG}.
+
+Anand, Valluri and Ghose~\cite{AVG} studied these exact recurrences and computed $\Trec$ for the open chain \eqref{eq:model} with $N=2$ to $10$ qubits at $J=g=h=b_1=b_N=\pi/4$.
+The values are $8, 12, 10, 48, 18, 24, 56, 60, 62$. They are not monotonic in $N$, and Ref.~\cite{AVG} gives no formula for them.
+In an earlier paper~\cite{AVDG} the same group, with J.~Davis, set up an arithmetic framework for exact, state-independent recurrences of Floquet unitaries.
+Its Theorem~2.2 states that a unitary of dimension $D$ whose entries lie in a number field of degree $m$ over the rationals can be periodic with period $n$ only if the totient of $n$ divides $D!\,m$.
+The example treated there is the kicked top, and Ising models are named as within reach of the method.
+
+The linear part of the problem is older than the quantum question. In a $\sigma^+$-automaton on a graph every cell is replaced by the sum modulo two of itself and its neighbours.
+Sutner~\cite{Sutner} studied a second-order recurrence over $\F$ attached to this rule, and its periods. For the path of $N$ cells, with adjacency matrix $A$, the recurrence is the map $(x\,|\,z)\mapsto((1+A)x+z\,|\,x)$ of Eq.~\eqref{eq:M} below, and its period is the order of our matrix.
+His Theorem~5.2 and Corollary~5.3 give this period for every path, and his Section~6 states the corresponding formula for a cycle.
+That work contains nothing on signs or on a unitary, and none of the papers on the quantum side that are cited here refers to it.
+
+The quantum question has a history on rings. With the ends of the chain joined and the boundary fields removed the model is, up to the signs, the Clifford cellular automaton that Stephen \emph{et al.}~\cite{SNBER} call $T_f$.
+The periods of the recurrence behind it were computed long before: Martin, Odlyzko and Wolfram~\cite{MOW} list the maximal cycle length of the second-order rule with $x+1+x^{-1}$ on a ring of $N$ sites for $N=3$ to $30$, without a formula.
+Stephen \emph{et al.} list the period at the $24$ even circumferences from $2$ to $48$, prove that at a circumference $2^k$ the period of an automaton of this kind is $2^k$ or $3\cdot2^{k-1}$, which gives $3\cdot 2^{k-1}$ for $T_f$, and describe the general case as difficult.
+Sommers, Huse and Gullans~\cite{SHG} define for such automata a recurrence time that allows a shift of the ring, and give bounds for it.
+Von Keyserlingk \emph{et al.}~\cite{VK} introduce a Clifford circuit whose matrix is conjugate to that of $T_f$, and prove for translation-invariant centred automata that the unitary itself returns after at most $12C$ steps when the number of sites $C$ is a power of two.
+
+This paper joins the two lines. It identifies the Clifford kicked Ising chain and ring, up to the signs, with the $\sigma^+$-automata on a path and on a cycle, and it determines the signs, which the linear theory does not contain. This gives the recurrence period of the unitary at every size.
+The orders of the matrices are stated with proofs in one notation: for the path the statement is Sutner's theorem, and for the cycle it is his formula with a proof and with a different value at powers of two (Sec.~\ref{sec:related}). Each period is reduced to the factorisation of the size and to the numbers $o(d)$ defined below.
+
+\paragraph{Results.}
+Write $N+1=2^vq$ with $q$ odd. For odd $d>3$ let $o(d)$ be the least common multiple of the multiplicative orders of the roots of $\lambda^2+(1+\eta+\eta^{-1})\lambda+1$, where $\eta$ runs over the roots of unity of order $d$ in characteristic two; for instance $o(5)=5$, $o(7)=9$ and $o(9)=7$.
+Theorems~\ref{thm:A} and \ref{thm:B} give, for the chain of Ref.~\cite{AVG} and every $N\ge2$,
+\begin{equation}
+\begin{gathered}
+\Trec(N)=\begin{cases}2P(N) & \text{if } 3\mid N+1,\\ P(N) & \text{otherwise,}\end{cases}\\[4pt]
+P(N)=2^{e}\,\lcm\bigl\{\,3\ \text{(if } v\ge1),\ \ o(d)\ \text{for the divisors } d>3 \text{ of } q\,\bigr\},
+\end{gathered}
+\label{eq:intro}
+\end{equation}
+where the exponent is $e=v+2$ if $3\mid q$, is $e=v+1$ if $q>1$ and $3\nmid q$, and is $e=v$ if $q=1$.
+Here $P(N)$ is the order of the matrix \eqref{eq:M} that describes one step on Pauli strings; Theorem~\ref{thm:A} is Theorem~5.2 of Ref.~\cite{Sutner} in the notation of this paper. The factor two comes from the signs and is the content of Theorem~\ref{thm:B}: when $3$ divides $N+1$, the power $U_F^{P(N)}$ is a phase times the product of $Y_j$ over the sites $j$ not divisible by $3$.
+In the terms of Ref.~\cite{Sutner} the recurrence period is twice the weak period of the automaton on the path, at every $N$ (Remark~\ref{rem:weak}).
+The nine values of Ref.~\cite{AVG} are reproduced (Table~\ref{tab:chain}).
+In particular $\Trec=3(N+1)$ when $N+1$ is a power of two, and for $v\ge1$ the period is $8(N+1)$ when $N+1=3\cdot2^v$ and $6(N+1)$ when $N+1=5\cdot2^v$ (Corollary~\ref{cor:families}).
+For example the period is $192$ at $N=63$ and $384$ at $N=127$, and it is $2251799813685250$ at $N=100$.
+With the boundary fields of Ref.~\cite{AVG} every site of the chain carries the same gates (Eq.~\eqref{eq:circuit}). Without them the matrix has the order $L(2N)$ of the ring of $2N$ sites, defined below, and the recurrence period is $2L(2N)$ if $3$ divides $N$ and $L(2N)$ otherwise (Theorem~\ref{thm:free}).
+
+On the ring of $C=2^wc$ sites, $c$ odd, the matrix of one step has the order
+\begin{equation}
+L(C)=\lcm\bigl\{\,3\cdot 2^{\max(w-1,0)},\ \ 2^{w+1}\ \text{(if } 3\mid c),\ \ 2^{w}\,o(d)\ \text{for the divisors } d>3 \text{ of } c\,\bigr\}
+\end{equation}
+(Theorem~\ref{thm:C}), which reproduces the $28$ values of Ref.~\cite{MOW} and the $24$ values of Ref.~\cite{SNBER} (Table~\ref{tab:ring}). This order is the period of the $\sigma^+$-automaton on the cycle; the formula stated for it in Ref.~\cite{Sutner} agrees with $L(C)$ unless $C$ is a power of two (Sec.~\ref{sec:related}).
+The signs do not double it: the recurrence period of the ring model is $L(C)$ (Theorem~\ref{thm:D}). It becomes $2L(C)$ when the field is reversed on one site and $3$ divides $C$ (Theorem~\ref{thm:E}).
+No power of the matrix below $L(C)$ is a shift of the ring, so $L(C)$ is also the recurrence time of Ref.~\cite{SHG} (Theorem~\ref{thm:F}).
+By Corollary~\ref{cor:general} the circuit of Ref.~\cite{VK} has the period $L(C)$ at every $C\ge3$. At $C=2^n$ this is $3C/2$, one eighth of the bound of Ref.~\cite{VK}.
+That bound is stated for powers of two, and it does not extend to all sizes: the period exceeds $12C$ at $94$ of the $128$ sizes from $3$ to $130$, first at $C=15$, where it is $510$.
+The chain and the ring are tied by $L(2(N+1))=\lcm(3,P(N))$ (Corollary~\ref{cor:chainring}).
+The phase at the recurrence follows from the trace of one step (Sec.~\ref{sec:phase}). By Theorem~\ref{thm:phase}, $U_F^{\Trec(N)}$ is the identity if $N$ is odd or $3$ divides $N+1$, and otherwise it is $\bigl(\tfrac{3}{N+1}\bigr)(-i)^{\Trec(N)/2}$, which is $i$ or $-i$. The Jacobi symbol $\bigl(\tfrac{3}{N+1}\bigr)$ is $1$ if $N+1\equiv\pm1$ and $-1$ if $N+1\equiv\pm5$ modulo $12$. On the ring $U_C^{L(C)}=e^{3\pi i\,CL(C)/4}$ (Theorem~\ref{thm:phasering}).
+
+For the other Clifford values of the longitudinal field (Theorem~\ref{thm:G}) the period of the chain is $2(N+1)$ for $g=0$ and $g=\pi/2$, it is that of Eq.~\eqref{eq:intro} for $g=3\pi/4$, and it is $4N$ when all fields vanish. On the ring without field it is $4C$ for odd $C$ and $C$ for even $C$.
+
+\paragraph{Method.}
+One step of the chain sends the vector $(x\,|\,z)$ of a Pauli string to $((1+A)x+z\,|\,x)$, where $A$ is the adjacency matrix of the path.
+The characteristic polynomial of $A$ over $\F$ and its factorisation are known~\cite{Sutner,VT}; a substitution turns it into the minimal polynomial of the step matrix, and the order of a matrix over $\F$ follows from the orders of the roots and the largest multiplicity. Reference~\cite{Sutner} obtains the same order from divisibility properties of the polynomials $\pi_n$ of Sec.~\ref{sec:order}.
+The signs are settled by one observation. The product of a Pauli string $p$ with its images over a full period has the vector $(1+M+\dots+M^{P-1})\,\vect(p)$, where $\vect(p)$ is the vector of $p$, and this sum over a period vanishes unless $3$ divides $N+1$, where it has rank one.
+On the ring the algebra $\F[u]/(u^C-1)$ is a product of local rings, and the order of the step matrix is found in each of them.
+The doubling by the signs has one mechanism on the chain and on the ring. If the matrix of a Clifford unitary $U$ has the order $P$, then $U^{P}$ is a phase times a Pauli string that $U$ fixes (Lemma~\ref{lem:residue}); so the signs can double the period only if the matrix has a fixed vector other than zero.
+The chain has one exactly when $3$ divides $N+1$, and the ring exactly when $3$ divides $C$.
+On the homogeneous ring that string is invariant under translation, and no fixed string other than the identity is; so the period is not doubled. One reversed field removes the invariance, and the period doubles exactly when $3$ divides $C$.
+
+\paragraph{Scope.}
+The results concern the Clifford points only. They say nothing about the model at other angles, where the Floquet operator is not Clifford, and nothing about higher dimensions.
+The open chain is that of Ref.~\cite{AVG}, with its boundary fields; Corollary~\ref{cor:rev} and Theorems~\ref{thm:G} and \ref{thm:free} show how the period changes with the fields; the chain with a boundary field at one end only is not treated.
+The formulas reduce every period to the numbers $o(d)$, for which we prove the divisibility of Remark~\ref{rem:o} and no closed expression; they correspond to the depths of Ref.~\cite{Sutner}, where their computation other than by brute force is posed as an open problem, and to the partners of Ref.~\cite{Zaidenberg} (Sec.~\ref{sec:related}).
+The phase at the recurrence is determined for the chain \eqref{eq:model} and the ring \eqref{eq:ring}, and for $g=0$ (Sec.~\ref{sec:related}); for the other fields of Sec.~\ref{sec:other} it is not.
+
+\paragraph{Organisation.}
+Section~\ref{sec:setting} states the theorems and lists the values. Section~\ref{sec:related} relates them to earlier work. Sections~\ref{sec:step} to \ref{sec:other} contain the proofs, Section~\ref{sec:phase} the phase at the recurrence, Section~\ref{sec:checks} the checks by exact computation, and Section~\ref{sec:disc} the open questions.
+
+\section{Setting and statements}\label{sec:setting}
+
+\subsection{The chain}
+The model is that of Ref.~\cite{AVG}, Eqs.~(21) to (23): an open chain of $N$ qubits with the Floquet operator
+\begin{equation}
+U_F = U_h\, e^{-iH},\qquad U_h=\exp\Bigl(-ih\sum_{j=1}^{N}Y_j\Bigr),\qquad
+H = J\sum_{j=1}^{N-1}Z_jZ_{j+1}+g\sum_{j=1}^{N}Z_j+b_1Z_1+b_NZ_N ,
+\label{eq:model}
+\end{equation}
+where $X_j$, $Y_j$, $Z_j$ are the Pauli matrices of site $j$. Unless said otherwise the parameters are
+$J=g=h=b_1=b_N=\pi/4$. The recurrence period $\Trec(N)$ is the least $n\ge 1$ for which $U_F^n$ is a multiple of the identity.
+Reference~\cite{AVG} gives the nine values $8, 12, 10, 48, 18, 24, 56, 60, 62$ for $N=2,\dots,10$.
+
+The boundary fields make one step the same on every site. With the Hadamard gate $\mathsf H$, the gates $\mathsf S=\mathrm{diag}(1,i)$ and $\mathrm{CZ}=\mathrm{diag}(1,1,1,-1)$, and $\omega=e^{i\pi/4}$,
+\begin{equation}
+U_F=\omega^{-(2N+1)}\,\prod_{j=1}^{N}(\mathsf H\mathsf S)_j\,\prod_{j=1}^{N-1}\mathrm{CZ}_{j,j+1},
+\label{eq:circuit}
+\end{equation}
+because $e^{-i\frac{\pi}{4}Z}=\omega^{-1}\mathsf S$, $e^{-i\frac{\pi}{4}Z_jZ_{j+1}}=\omega^{-1}\,\mathrm{CZ}_{j,j+1}\mathsf S_j\mathsf S_{j+1}$ and $e^{-i\frac{\pi}{4}Y}=\mathsf HZ$, every site collects $\mathsf S^3$ from its bonds and fields, and $Z\mathsf S^3=\mathsf S$.
+
+\subsection{Pauli strings and matrices over \texorpdfstring{$\F$}{F2}}
+A Pauli string on $N$ sites is, up to a phase, $\prod_j X_j^{x_j}Z_j^{z_j}$ with $x,z\in\F^N$; its vector is $(x\,|\,z)\in\F^{2N}$.
+Two strings with vectors $a=(a_x|a_z)$ and $b=(b_x|b_z)$ commute exactly when $\langle a,b\rangle := a_x\cdot b_z+a_z\cdot b_x$ vanishes, and anticommute otherwise.
+A unitary $U$ is Clifford if $UpU^{-1}$ is a Pauli string for every Pauli string $p$. Its matrix $M_U$ is the $2N\times 2N$ matrix over $\F$
+with $\vect(UpU^{-1})=M_U\,\vect(p)$, where $\vect(p)$ is the vector of $p$; it preserves the form $\langle\cdot,\cdot\rangle$.
+A Pauli string is fixed up to a sign by $U$ exactly when its vector is fixed by $M_U$.
+
+Throughout, $A$ is the adjacency matrix of the path on $N$ vertices over $\F$, the identity matrix is written $1$, the all-ones vector is written $\Omega$,
+and
+\begin{equation}
+M=\begin{pmatrix}1+A & 1\\ 1 & 0\end{pmatrix},\qquad M\binom{x}{z}=\binom{(1+A)x+z}{x}.
+\label{eq:M}
+\end{equation}
+The order of $M$ is denoted $P(N)$. We write $N+1=2^v q$ with $q$ odd.
+The Pauli string $Q$ is the product of $Y_j$ over the sites $j$ not divisible by $3$, the sites being numbered from $1$.
+
+\subsection{Statements}
+
+\begin{thm}[the order of the matrix; Sutner~\cite{Sutner}]\label{thm:A}
+For odd $d>3$ let $o(d)$ be the least common multiple of the multiplicative orders of the roots $\lambda$, in an algebraic closure of $\F$, of
+$\lambda^2+(1+\eta+\eta^{-1})\lambda+1=0$, where $\eta$ runs over the roots of unity of order $d$. For $N\ge 2$,
+\begin{equation}
+P(N)=2^{e}\,\lcm\bigl\{\,3\ \text{(if } v\ge 1),\ \ o(d)\ \text{for the divisors } d>3 \text{ of } q\,\bigr\},
+\label{eq:A}
+\end{equation}
+where the exponent is $e=v+2$ if $3\mid q$, is $e=v+1$ if $q>1$ and $3\nmid q$, and is $e=v$ if $q=1$. The least common multiple of an empty set is $1$.
+\end{thm}
+
+\begin{thm}[the signs]\label{thm:B}
+Let $N\ge 2$, let $U$ be a Clifford unitary on $N$ qubits whose matrix is $M$, and let $P=P(N)$. Then $U^{P}=\gamma R$ with $\gamma$ a phase and $R$ a Pauli string
+that commutes with $U$; the least $n$ with $U^n$ a multiple of the identity is $P$ if $R$ is a multiple of the identity and $2P$ otherwise. Moreover:
+\begin{enumerate}
+\item[(i)] if $3$ does not divide $N+1$, then $R$ is a multiple of the identity;
+\item[(ii)] if $3$ divides $N+1$, then $UQU^{-1}=\varepsilon Q$ with $\varepsilon=\pm1$; the string $R$ is a multiple of $Q$ if $\varepsilon=+1$ and of the identity if $\varepsilon=-1$;
+\item[(iii)] if $3$ divides $N+1$ and $U=U_F$, then $\varepsilon=+1$.
+\end{enumerate}
+Hence $\Trec(N)=2P(N)$ if $3$ divides $N+1$ and $\Trec(N)=P(N)$ otherwise.
+\end{thm}
+Parts (i) and (ii) rest on the fixed vectors of $M$: there is none other than zero unless $3$ divides $N+1$, and then the only one is the vector of $Q$ (Lemma~\ref{lem:fix}).
+
+The ring model on $C\ge 3$ sites is
+\begin{equation}
+U_C=U_h\exp\Bigl(-i\frac{\pi}{4}\Bigl[\sum_{j\in\mathbb{Z}_C}Z_jZ_{j+1}+\sum_{j\in\mathbb{Z}_C}Z_j\Bigr]\Bigr),\qquad h=\frac{\pi}{4},
+\label{eq:ring}
+\end{equation}
+that is, the chain with its ends joined and no boundary fields. Vectors in $\F^C$ are identified with elements of $R_C=\F[u]/(u^C-1)$, the site $j$ being the monomial $u^j$. Let
+\begin{equation}
+M_C=\begin{pmatrix}1+u+u^{-1} & 1\\ 1 & 0\end{pmatrix}\quad\text{over } R_C ,\qquad C=2^w c,\ \ c \text{ odd},
+\label{eq:MC}
+\end{equation}
+and let $L(C)$ be its order. For $C=2$ the matrix $M_C$ is defined by Eq.~\eqref{eq:MC} alone, and no ring model is attached to it.
+
+\begin{thm}[the ring without signs; compare Ref.~\cite{Sutner}, Sec.~6]\label{thm:C}
+For $C\ge 2$,
+\begin{equation}
+L(C)=\lcm\bigl\{\,3\cdot 2^{\max(w-1,0)},\ \ 2^{w+1}\ \text{(if } 3\mid c),\ \ 2^{w}\,o(d)\ \text{for the divisors } d>3 \text{ of } c\,\bigr\}.
+\label{eq:C}
+\end{equation}
+\end{thm}
+
+\begin{thm}[the ring with signs]\label{thm:D}
+For $C\ge 3$ the matrix of $U_C$ is $M_C$, and $U_C^{L(C)}$ is a multiple of the identity. The recurrence period of $U_C$ is $L(C)$.
+\end{thm}
+
+\begin{thm}[one reversed field on the ring]\label{thm:E}
+Let $C\ge 3$ and let $U_C'$ be $U_C$ with the longitudinal field reversed on one site. Its recurrence period is $2L(C)$ if $3$ divides $C$, and $L(C)$ otherwise.
+\end{thm}
+
+\begin{thm}[shifts]\label{thm:F}
+For $C\ge 2$ and $0<n<L(C)$ the matrix $M_C^{\,n}$ is not of the form $u^r\,1$. Hence the least $n$ with $M_C^{\,n}=u^r\,1$ for some $r$,
+which is the recurrence time of Ref.~\cite{SHG}, equals $L(C)$.
+\end{thm}
+
+\begin{thm}[the other Clifford values of the field]\label{thm:G}
+\begin{enumerate}
+\item[(a)] For the chain \eqref{eq:model} with $J=h=b_1=b_N=\pi/4$ and $g=0$ or $g=\pi/2$, the recurrence period is $2(N+1)$ for every $N\ge 2$.
+\item[(b)] For the same chain with $g=3\pi/4$ the recurrence period is that of Theorem~\ref{thm:B}.
+\item[(c)] For the chain with $J=h=\pi/4$ and $g=b_1=b_N=0$ the recurrence period is $4N$ for every $N\ge 2$, and the $2N$-th power of the Floquet operator is a phase times $Y_1Y_2\cdots Y_N$.
+\item[(d)] For the ring \eqref{eq:ring} with the longitudinal field removed the recurrence period is $4C$ for odd $C\ge 3$ and $C$ for even $C\ge 4$.
+\end{enumerate}
+\end{thm}
+
+The Clifford members of the family of Ref.~\cite{AVG} (its Eqs.~(32), (33)) are $J=h=b_1=b_N=\pi/4$ with $g$ a multiple of $\pi/4$; since $g$ and $g+\pi$ give the same operator up to a phase,
+Theorems~\ref{thm:B} and \ref{thm:G}(a,b) cover them.
+The operator for $g=3\pi/4$ is, up to a phase, the product $\bigl(\prod_jX_j\bigr)U_F$ of the Pauli string $\prod_jX_j$ and the operator $U_F$ for $g=\pi/4$, in this order; this string commutes with $Q$ when $3$ divides $N+1$, which is why part (b) repeats Theorem~\ref{thm:B}.
+
+Theorem~\ref{thm:A} is due to Sutner~\cite{Sutner}, and Theorem~\ref{thm:C} is in substance stated in the same reference; Sec.~\ref{sec:related} gives the comparison.
+The results of this paper are the statements on the unitary, that is Theorems~\ref{thm:B}, \ref{thm:D} and \ref{thm:E}, Corollaries~\ref{cor:rev} and \ref{cor:general} and the parts of Theorem~\ref{thm:G} that concern the signs, together with Theorem~\ref{thm:F} on shifts, Theorem~\ref{thm:free} on the chain without boundary fields, and Theorems~\ref{thm:phase} and \ref{thm:phasering} on the phase.
+For $g=0$ the period of Theorem~\ref{thm:G}(a) is in substance in a paper of Raussendorf~\cite{Raussendorf} (Sec.~\ref{sec:related}).
+
+
+\subsection{Values}
+Table~\ref{tab:chain} lists $\Trec(N)$ for $N=2$ to $41$, and Table~\ref{tab:ring} lists $L(C)$ for $C=2$ to $49$.
+Both tables were written by a script from the stored results of the exact computations of Sec.~\ref{sec:checks}, and the orders $P(N)$ and $L(C)$ were recomputed by a second implementation.
+The periods are far from monotonic: on the chain $\Trec(39)=240$ and $\Trec(40)=2097150$, and on the ring $L(47)=25165821$ and $L(48)=96$.
+
+% tables_generated.tex   written by facts3o_paper_tables.py; not to be edited by hand
+\begin{table}[t]
+\centering
+\begin{tabular}{rr@{\qquad}rr@{\qquad}rr@{\qquad}rr}
+\hline
+$N$ & $\Trec$ & $N$ & $\Trec$ & $N$ & $\Trec$ & $N$ & $\Trec$\\
+\hline
+2 & $8^{\ast}$ & 12 & $126$ & 22 & $4094$ & 32 & $8184^{\ast}$\\
+3 & $12$ & 13 & $36$ & 23 & $192^{\ast}$ & 33 & $1020$\\
+4 & $10$ & 14 & $680^{\ast}$ & 24 & $2050$ & 34 & $8190$\\
+5 & $48^{\ast}$ & 15 & $48$ & 25 & $252$ & 35 & $672^{\ast}$\\
+6 & $18$ & 16 & $510$ & 26 & $4088^{\ast}$ & 36 & $7182$\\
+7 & $24$ & 17 & $336^{\ast}$ & 27 & $72$ & 37 & $2052$\\
+8 & $56^{\ast}$ & 18 & $1026$ & 28 & $6554$ & 38 & $32760^{\ast}$\\
+9 & $60$ & 19 & $120$ & 29 & $4080^{\ast}$ & 39 & $240$\\
+10 & $62$ & 20 & $4680^{\ast}$ & 30 & $682$ & 40 & $2097150$\\
+11 & $96^{\ast}$ & 21 & $372$ & 31 & $96$ & 41 & $9360^{\ast}$\\
+\hline
+\end{tabular}
+\caption{The recurrence period $\Trec(N)$ of the chain \eqref{eq:model} at $J=g=h=b_1=b_N=\pi/4$, from Theorems~\ref{thm:A} and \ref{thm:B}. An asterisk marks the sizes with $3\mid N+1$, where the period is $2P(N)$; at the other sizes it is $P(N)$. The values for $N=2$ to $10$ are those of Ref.~\cite{AVG}.}
+\label{tab:chain}
+\end{table}
+
+\begin{table}[t]
+\centering
+\begin{tabular}{rr@{\qquad}rr@{\qquad}rr@{\qquad}rr}
+\hline
+$C$ & $L(C)$ & $C$ & $L(C)$ & $C$ & $L(C)$ & $C$ & $L(C)$\\
+\hline
+2 & $3$ & 14 & $18$ & 26 & $126$ & 38 & $1026$\\
+3 & $6$ & 15 & $510$ & 27 & $3066$ & 39 & $8190$\\
+4 & $6$ & 16 & $24$ & 28 & $36$ & 40 & $120$\\
+5 & $15$ & 17 & $255$ & 29 & $9831$ & 41 & $1048575$\\
+6 & $12$ & 18 & $84$ & 30 & $1020$ & 42 & $2340$\\
+7 & $9$ & 19 & $513$ & 31 & $1023$ & 43 & $16383$\\
+8 & $12$ & 20 & $60$ & 32 & $48$ & 44 & $372$\\
+9 & $42$ & 21 & $1170$ & 33 & $2046$ & 45 & $46410$\\
+10 & $30$ & 22 & $186$ & 34 & $510$ & 46 & $12282$\\
+11 & $93$ & 23 & $6141$ & 35 & $4095$ & 47 & $25165821$\\
+12 & $24$ & 24 & $48$ & 36 & $168$ & 48 & $96$\\
+13 & $63$ & 25 & $3075$ & 37 & $3591$ & 49 & $2097153$\\
+\hline
+\end{tabular}
+\caption{The order $L(C)$ of the matrix $M_C$, from Theorem~\ref{thm:C}. For $C\ge3$ it is the recurrence period of the ring \eqref{eq:ring} (Theorem~\ref{thm:D}). The values at the even $C$ from $2$ to $48$ are those of Table~1 of Ref.~\cite{SNBER}.}
+\label{tab:ring}
+\end{table}
+
+\section{Relation to earlier work}\label{sec:related}
+
+\paragraph{The open chain.}
+For the Clifford regime Ref.~\cite{AVG} restricts the chain \eqref{eq:model}, which it calls a well known model, to the family $J=h=b_1=b_N=\pi/4$ with $g$ a rational multiple of $\pi$ (its Eq.~(32)), whose Clifford members are those with $g$ a multiple of $\pi/4$ (its Eq.~(33)). It defines the recurrence period and reports the nine values for $N=2$ to $10$ in a figure.
+For $N=4$ it also gives the characteristic polynomial of $U_F$ and the identity $U_F^{10}=i$; both are reproduced here in exact arithmetic (Sec.~\ref{sec:checks}), and Theorem~\ref{thm:phase} gives this phase for every $N$.
+Theorems~\ref{thm:A} and \ref{thm:B} give the period for every $N$, and Theorem~\ref{thm:G}(a,b) gives it for the other members of the family.
+
+\paragraph{The $\sigma^+$-automata.}
+For a graph $H$ let $S^+$ be the identity plus the adjacency matrix of $H$ over $\F$, and let $\pi_n$ be the polynomials with $\pi_0=0$, $\pi_1=1$, $\pi_{n+1}=x\pi_n+\pi_{n-1}$.
+Reference~\cite{Sutner} defines the period $\mathrm{per}^+(H)$ as the least $n>0$ with $\pi_i(S^+)=\pi_{i+n}(S^+)$ for all $i\ge0$, and the weak period $\mathrm{wper}^+(H)$ as the least $n>0$ with $\pi_n(S^+)=0$; by its Proposition~5.2 the period is the weak period or twice the weak period.
+For the path $P_N$ on $N$ vertices $S^+=1+A$, and by induction
+\begin{equation}
+M^n=\begin{pmatrix}\pi_{n+1}(S^+) & \pi_n(S^+)\\ \pi_n(S^+) & \pi_{n-1}(S^+)\end{pmatrix}\qquad(n\ge1),
+\label{eq:Mpi}
+\end{equation}
+so that $\mathrm{per}^+(P_N)$ is the order $P(N)$ of the matrix $M$. In the same way $\mathrm{per}^+(C_m)=L(m)$ for the cycle $C_m$ on $m\ge3$ vertices.
+
+Write $[\varphi]$ for the number $1$ if the condition $\varphi$ holds and $0$ otherwise. For $m+1=2^kp$ with $p$ odd and $p>1$, Theorem~5.2 of Ref.~\cite{Sutner} states that
+\begin{equation}
+\mathrm{wper}^+(P_m)=2^{\,k+2[3\mid m+1]}\,\lcm\bigl(D,\,3^{[2\mid m+1]}\bigr),
+\label{eq:sutner6}
+\end{equation}
+where $D$ is the least common multiple of the depths of the irreducible factors of $\pi_{m+1}$ other than $x$ and $1+x$, the depth of a factor being defined there through the divisibility of the polynomials $\pi_n(1+x)$ by it. The theorem adds that $\mathrm{per}^+(P_m)$ equals $\mathrm{wper}^+(P_m)$ if $3$ divides $m+1$ and is twice it otherwise.
+Corollary~5.3 of the same reference gives $\mathrm{per}^+(P_m)=3\cdot2^k$ for $m+1=2^k$. For the weak period at these sizes it cites a conjecture of its author from 1988 and a first proof by Barua and Ramakrishnan~\cite{BR}. Corollary~4.7 of Ref.~\cite{BR} states that for $m=2^k-1$ the least $n\ge m$ for which the kernel of the $\sigma^+$-automaton on the $m\times n$ grid has the dimension $m$ is $n=m+(m+1)/2$; then $n+1=3\cdot2^{k-1}$.
+Together these statements are Theorem~\ref{thm:A}. The three cases of the exponent $e$ are the cases $p=1$, then $p>1$ with $3\nmid p$, then $3\mid p$; and the comparison at $k=0$ shows that $D$ is the least common multiple of the numbers $o(d)$ over the divisors $d>3$ of $p$.
+Theorem~\ref{thm:A} is therefore not new. Its proof in Sec.~\ref{sec:order} goes through the minimal polynomial of $M$ and is kept because the later sections use its lemmas.
+For $p=1$ the formula (6) of Ref.~\cite{Sutner} reads $2^k\cdot3$ as printed, whereas the introduction of that paper and the computation give the weak period $3\cdot2^{k-1}$; the period stated in its Corollary~5.3 is the one found here.
+
+For the cycle $C_m$ with $m=2^kp$, $p$ odd, Section~6 of Ref.~\cite{Sutner} states, without proof, that
+\begin{equation}
+\mathrm{wper}^+(C_m)=\begin{cases}2^{[3\mid m]}\,\lcm(3,D) & \text{if } k=0,\\ 2^{\,k-1+2[3\mid m]}\,\lcm(3,D) & \text{otherwise,}\end{cases}
+\label{eq:sutner7}
+\end{equation}
+with $D$ formed as before, which we read as formed from the odd part $p$ of $m$, and that $\mathrm{per}^+(C_m)$ is twice $\mathrm{wper}^+(C_m)$ exactly when $m$ is congruent to $2$ or $4$ modulo $6$.
+With $D$ the least common multiple of the $o(d)$, these two statements give $L(m)$ of Theorem~\ref{thm:C} whenever $m$ is not a power of two.
+For $m=2^k$ with $k\ge2$ they give the period $3\cdot2^{k}$, whereas $L(2^k)=3\cdot2^{k-1}$, the value proved in Ref.~\cite{SNBER}; the weak period at these sizes is $3\cdot2^{k-2}$. The cycle lengths that Ref.~\cite{MOW} lists at $4$, $8$ and $16$ sites are $6$, $12$ and $24$.
+Theorem~\ref{thm:C}, with its proof in Sec.~\ref{sec:ring}, thus supplies a proof of the formula of Ref.~\cite{Sutner} at the sizes that are not powers of two, and the value at those that are.
+For the rule $\sigma$, in which a cell is replaced by the sum of its neighbours alone, Ref.~\cite{Sutner} gives the period $2m+2$ on the path $P_m$, and on the cycle $C_m$ the period $m$ for even $m$ and $2m$ for odd $m$. These are the orders of the matrices in Theorem~\ref{thm:G}(a) and (d).
+The periods on the cycle are already in Sec.~4E of Ref.~\cite{MOW}, which gives the maximal cycle length of the second-order rule with $x+x^{-1}$ and two values per site as $N$ for even $N$ and $2N$ for odd $N$; the proof is said there to be simple and is not given. For an invertible linear map of a finite vector space the maximal cycle length is the order of the map, because there is a vector that a polynomial in the map sends to zero only if that polynomial in the map is zero.
+
+Reference~\cite{Sutner} works over $\F$ throughout and contains no statement on signs or on a unitary.
+The present paper adds the identification of the Clifford kicked Ising model with these automata (Lemmas~\ref{lem:step} and \ref{lem:ringstep}), the signs (Theorems~\ref{thm:B}, \ref{thm:D} and \ref{thm:E}, Corollaries~\ref{cor:rev} and \ref{cor:general}, and the parts of Theorem~\ref{thm:G} on signs), Theorem~\ref{thm:F} on shifts, Theorem~\ref{thm:free} on the chain without boundary fields, and the phases of Sec.~\ref{sec:phase}.
+Two points of contact with the proofs of Ref.~\cite{Sutner} may be noted. The kernel of $S^+$ on the path, which the proof of its Theorem~5.2 uses when $3$ divides $m+1$, is spanned by the pattern on the sites not divisible by $3$; this is the support of the string $Q$ of Theorem~\ref{thm:B}.
+With the relation between the period and the weak period, Theorem~\ref{thm:B} reads $\Trec(N)=2\,\mathrm{wper}^+(P_N)$ for every $N\ge2$ (Remark~\ref{rem:weak}).
+\paragraph{The numbers $o(d)$.}
+The equation that defines $o(d)$ is known from the study of harmonic functions on lattices over fields of characteristic two.
+In the survey of Zaidenberg~\cite{Zaidenberg} two odd numbers $m$ and $n$ are called partners if $\xi+\xi^{-1}=1+\eta+\eta^{-1}$ holds for a root of unity $\xi$ of exact order $m$ and a root of unity $\eta$ of exact order $n$. The relation is symmetric: the equation is $x+x^{-1}+y+y^{-1}=1$, which defines an elliptic curve.
+The partners form a graph on the odd numbers, introduced there after a suggestion of D.~Zagier, in which an edge is labelled by half the number of solutions.
+In these terms $o(d)$ is the least common multiple of the partners of $d$.
+The proof of Proposition~1.15 of Ref.~\cite{Zaidenberg}, a proposition credited there to Zagier, shows that partners have the same suborder $r$ of $2$, the least $r\ge1$ with $2^r\equiv\pm1$ modulo the number, so that each of them divides $2^r-1$ or $2^r+1$; this contains Remark~\ref{rem:o}. For the depths of irreducible polynomials the same divisibility is Theorem~3.1 of Ref.~\cite{Sutner}.
+The figures of Ref.~\cite{Zaidenberg} show the graph for $r\le12$. For the $19$ odd numbers with $2\le r\le8$, from $5$ to $257$, the partners and the labels computed here are those of its Figure~1. For example $7$ and $9$ are partners of each other only, which gives $o(7)=9$ and $o(9)=7$, and $17$ has the partners $15$ and $17$, which gives $o(17)=255$.
+The subject of Ref.~\cite{Zaidenberg} is the existence of nonzero harmonic functions on tori; the periods of the recurrence are not treated there.
+
+The first-order rules, in which one pattern alone determines the next, pose a different problem. For the rules $150$ and $90$ with fixed and with periodic boundary Sutner~\cite{Sutner2} determines the nilpotent and the regular part of the automaton and the order of the regular part; the rule for the order of a matrix used there is that of Lemma~\ref{lem:order}.
+Hunziker, Machiavelo and Park~\cite{HMP} study the reversibility of the automata on square grids over prime fields; their criterion is the same equation $x+x^{-1}+y+y^{-1}=1$ in roots of unity, and periods are not treated there.
+
+\paragraph{The automaton on a ring.}
+The oldest values known to us are those of Martin, Odlyzko and Wolfram~\cite{MOW}. In their Sec.~4E, on cellular automata of higher order, they list for the second-order rule with $x+1+x^{-1}$ and two values per site the maximal cycle length on a ring of $N$ sites, for $N=3$ to $30$.
+The $28$ numbers are $L(3)$ to $L(30)$; they form the sequence A085596 of the On-Line Encyclopedia of Integer Sequences. No formula is given there.
+In Ref.~\cite{SNBER} the automaton $T_f$ acts on a ring by $X_i\mapsto X_{i-1}Y_iX_{i+1}$ and $Z_i\mapsto X_i$, and the signs of Pauli strings are left out throughout.
+Its period is called there a ``wildly fluctuating function of $N$'', where $N$ is the circumference. It is listed for the even circumferences from $2$ to $48$,
+and it is proved that at a circumference $2^k$ the period of an automaton of this kind is $2^k$ or $3\cdot2^{k-1}$, according to the constant term of the trace of its matrix. The general case is described as difficult.
+Theorem~\ref{thm:C} gives the period at every circumference and reproduces the $24$ listed values; its relation to the formula of Ref.~\cite{Sutner} is described above. Theorem~\ref{thm:D} adds the signs, which Ref.~\cite{SNBER} does not consider.
+The matrix $M_C$ is that of the automaton called fractal in Refs.~\cite{GUWZ,G} (Eq.~(17) and Eq.~(9) there, respectively), which treat the infinite chain; Ref.~\cite{SVW} defines Clifford cellular automata on rings and tori. None of these three papers gives a period on a ring of general size.
+Poulsen Nautrup and Briegel~\cite{PNB} state that a fractal automaton on a ring of size $2^k$ returns to the identity after a number of steps of the order of the size (their Lemma~1).
+Their fractal example, $X_i\mapsto X_{i-1}Z_iX_{i+1}$ and $Z_i\mapsto X_{i-1}Y_iX_{i+1}$ (their Eq.~(3)), has the matrix $\mathsf c\,M_C\,\mathsf c^{-1}$ with $\mathsf c=\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$.
+By Corollary~\ref{cor:general} every Clifford unitary on the ring that commutes with the translation and has these images up to signs has the recurrence period $L(C)$, at every $C\ge3$. This is $3C/2$ at $C=2^k$; at the other sizes it follows Table~\ref{tab:ring}, for instance $510$ at $C=15$ and $25165821$ at $C=47$.
+For finite open chains Ref.~\cite{G} remarks that there is no general theory of how an automaton is to be adapted at the ends, and calls boundaries that are not periodic an open question.
+Up to the signs, the chain \eqref{eq:model} with its boundary fields is the fractal automaton with the images cut at the two ends (Lemma~\ref{lem:step}), and Theorems~\ref{thm:A} and \ref{thm:B} give its period.
+
+\paragraph{Recurrence up to a shift.}
+Reference~\cite{SHG} defines, for a Clifford automaton with matrix $M$ on a ring of $m$ cells, the recurrence time $\tau(m)$ as the least power with $M^{\tau}=u^{r}$ for some shift $r$.
+It writes the matrix of the self-dual kicked Ising circuit at its Clifford point, the matrix $M_{\mathrm{SDKI}}$ of Eq.~\eqref{eq:sdki} below, and credits it to Ref.~\cite{VK}.
+For automata with one qubit per cell it quotes the bound $3m/2$ at $m=2^k$ from Ref.~\cite{SNBER}. No formula at general $m$ is given there.
+By Theorem~\ref{thm:F}, $\tau(m)=L(m)$ for this automaton at every $m$.
+
+\paragraph{The unitary itself.}
+The main text of Ref.~\cite{VK} states that translation-invariant Clifford circuits have exact recurrences of the unitary on time scales linear in the system size, and refers to its Appendix~F. The theorem proved there, for centred translation-invariant automata, bounds the recurrence time of the unitary by $12C$ ``at least for system sizes'' $C=2^n$.
+Its explicit circuit, Eq.~(33) there, has the matrix $M_{\mathrm{SDKI}}$. Corollary~\ref{cor:general} gives the period of that circuit: it is $L(C)$ at every $C\ge3$.
+At powers of two this is $3C/2$. At other sizes the period is not bounded by $12C$: it exceeds $12C$ at $94$ of the $128$ sizes from $3$ to $130$, the first being $C=15$ with the period $510$, and the largest period in that range is $108086391056891901$, at $C=121$.
+By Remark~\ref{rem:odd} the period is the power of two in $C$ times a number that depends on the odd part of $C$ alone, so the sizes $2^n$ are not representative of the others.
+Appendix~F of Ref.~\cite{VK} rests on two facts that it quotes: the description of the automata by $2\times2$ matrices of Laurent polynomials, and the periodicity of an automaton whose trace is constant. They are Theorem~II.5 and Proposition~II.13 of Ref.~\cite{GUWZ}, which concern the infinite chain.
+
+\paragraph{Tools.}
+That $\pi_{N+1}$ is the minimal polynomial of the path over $\F$, and the rule $\pi_{2n}=x\pi_n^2$, are in Ref.~\cite{Sutner} (its introduction and its Proposition~2.1). The characteristic polynomial of the path and its factorisation are also in Ref.~\cite{VT} (Theorems~3.1 to 3.6 there), which takes its Theorems~3.1 and 3.2 from Ref.~\cite{Sutner}. The rule that gives the order of a matrix over $\F$ from its minimal polynomial is used in Ref.~\cite{Sutner2}; in the language of Jordan blocks it is Theorem~2.3 of Ref.~\cite{VT}, which attributes the relation to Ref.~\cite{GuanHe}.
+We use them through Lemmas~\ref{lem:path}, \ref{lem:sub} and \ref{lem:order} and give the short proofs.
+Reference~\cite{GuanHe} was not available to us in full text; it is cited as quoted in Ref.~\cite{VT}.
+
+\paragraph{The chain with $g=0$.}
+For $g=0$ the computation behind Eq.~\eqref{eq:circuit} gives
+\begin{equation}
+U_F=\omega^{-(N+1)}\,\prod_{j=1}^{N}\mathsf H_j\,\prod_{j=1}^{N-1}\mathrm{CZ}_{j,j+1}\qquad (g=0).
+\label{eq:g0}
+\end{equation}
+Up to the phase and a conjugation by the Hadamard gates this is the transition function $T$ of the scheme of Raussendorf~\cite{Raussendorf} for computation by translation-invariant operations on a chain (his Eq.~(1)); its action on Pauli strings is the matrix of his Eq.~(9).
+His Eq.~(3), proved in his appendix, states that $T^{N+1}$ is the reflection that sends the state of the chain into its mirror image, and he notes that a full cycle, after which $T$ returns to the identity, takes $2(N+1)$ steps.
+He also remarks, without proof, that for the chain started with all qubits in the state $|0\rangle$ the expectation of $\sum_jZ_j$ after $t$ steps is $N$ if $N+1$ divides $t$ and zero otherwise. A power of $T$ that is a multiple of the identity leaves this expectation at $N$, so its exponent is a multiple of $N+1$; and $T^{N+1}$, being the reflection, is not a multiple of the identity for $N\ge2$. It follows that no power of $T$ below the $2(N+1)$-th is a multiple of the identity.
+For $g=0$ the period of Theorem~\ref{thm:G}(a) is therefore in that paper in substance. The phase can be added. The proof in his appendix determines $T^{N+1}$ through its action on the operators $X_j$ and $Z_j$, that is, up to a phase. The matrices of $T$ and of the reflection are real, so this phase is $1$ or $-1$ and $T^{2(N+1)}$ is the identity. With \eqref{eq:g0} one obtains $U_F^{2(N+1)}=(-i)^{(N+1)^2}$ for $g=0$.
+The case $g=\pi/2$ is not covered by it: there the power $N+1$ carries signs for odd $N\ge3$. The proof in Sec.~\ref{sec:other} obtains the period for both values from the order of the matrix.
+
+\paragraph{The chain without fields.}
+After a change of basis on each site the chain of Theorem~\ref{thm:G}(c) is the open chain of Ref.~\cite{RCB}. The comparison is made at the end of Sec.~\ref{sec:other}.
+
+\section{One step on Pauli strings}\label{sec:step}
+
+\begin{lem}\label{lem:step}
+Let $N\ge 2$. For every site $j$,
+\begin{equation}
+U_F X_j U_F^{-1} = -\,X_{j-1}Y_jX_{j+1},\qquad U_F Z_j U_F^{-1}=X_j ,
+\label{eq:step}
+\end{equation}
+where a factor with index $0$ or $N+1$ is omitted. The matrix of $U_F$ is $M$ of Eq.~\eqref{eq:M}.
+\end{lem}
+\begin{proof}
+For an angle $\pi/4$ the elementary conjugations are
+\begin{align*}
+e^{-i\frac{\pi}{4}Z}:&\quad X\mapsto Y,\ \ Y\mapsto -X; &
+e^{-i\frac{\pi}{4}Y}:&\quad Z\mapsto X,\ \ X\mapsto -Z;\\
+e^{-i\frac{\pi}{4}Z_aZ_b}:&\quad X_a\mapsto Y_aZ_b,\ \ Y_a\mapsto -X_aZ_b, &&
+\end{align*}
+all other generators on the sites concerned being fixed. The factors of $e^{-iH}$ commute, so they may be applied in any order, and $U_h$ acts last.
+For a site $j$ with two neighbours the two bonds send $X_j$ to $Y_jZ_{j-1}$ and then to $-X_jZ_{j-1}Z_{j+1}$; the field sends this to $-Y_jZ_{j-1}Z_{j+1}$; the kick gives $-X_{j-1}Y_jX_{j+1}$.
+At the site $1$ there is one bond, which gives $Y_1Z_2$, and the total field $g+b_1=\pi/2$, whose rotation is the conjugation by $Z_1$ and gives $-Y_1Z_2$; the kick gives $-Y_1X_2$. The site $N$ is treated in the same way.
+The Ising factor fixes $Z_j$, and the kick sends it to $X_j$. The vector of $X_{j-1}Y_jX_{j+1}$ has $x$-part $e_{j-1}+e_j+e_{j+1}=(1+A)e_j$ and $z$-part $e_j$, and the vector of $X_j$ is $(e_j|0)$.
+\end{proof}
+
+\section{The order of the matrix}\label{sec:order}
+
+Let $\pi_n\in\F[x]$ be defined by $\pi_0=0$, $\pi_1=1$, $\pi_{n+1}=x\pi_n+\pi_{n-1}$.
+
+\begin{lem}[the path]\label{lem:path}
+The characteristic polynomial of $A$ is $\pi_{N+1}$, and $A$ is cyclic: its minimal polynomial is $\pi_{N+1}$.
+\end{lem}
+\begin{proof}
+Expanding $\det(x-A)$ along the last row gives the recurrence of the $\pi_n$ with the same initial values. The vectors $e_1, Ae_1,\dots,A^{N-1}e_1$ are independent because $A^ke_1$ equals $e_{k+1}$ plus a combination of $e_1,\dots,e_k$.
+\end{proof}
+This lemma and parts (a) and (d) of the next one are in Ref.~\cite{Sutner} (its introduction and its Proposition~2.1) and, in an equivalent form, in Ref.~\cite{VT}; the proofs are short and are given for completeness.
+
+\begin{lem}\label{lem:sub}
+In $\F[y,y^{-1}]$,
+\begin{equation}
+\pi_n(y+y^{-1})=\frac{y^n+y^{-n}}{y+y^{-1}}=y^{-(n-1)}\Bigl(\frac{y^n+1}{y+1}\Bigr)^{2}.
+\label{eq:sub}
+\end{equation}
+Consequently: (a) the identity $\pi_{2n}=x\,\pi_n^2$ holds; (b) for odd $q$, $\pi_q=\theta_q^2$ with $\theta_q$ squarefree of degree $(q-1)/2$, $\theta_q(0)=1$,
+whose roots are the elements $\eta+\eta^{-1}$ with $\eta^q=1$, $\eta\neq 1$; (c) the value $\theta_q(1)$ is $0$ exactly when $3$ divides $q$; (d) for $N+1=2^vq$,
+\begin{equation}
+\pi_{N+1}=x^{2^v-1}\,\theta_q^{\,2^{v+1}} .
+\label{eq:pifactor}
+\end{equation}
+\end{lem}
+\begin{proof}
+The first equality holds for $n=0,1$, and $(y+y^{-1})(y^n+y^{-n})=(y^{n+1}+y^{-n-1})+(y^{n-1}+y^{-n+1})$ gives the recurrence. The second uses $a^2+b^2=(a+b)^2$ in characteristic $2$.
+(a) By \eqref{eq:sub}, $\pi_{2n}(y+y^{-1})=(y^n+y^{-n})^2/(y+y^{-1})=(y+y^{-1})\,\pi_n(y+y^{-1})^2$, and the substitution $x\mapsto y+y^{-1}$ is injective on $\F[x]$.
+(b) Let $\Psi_q(y)=(y^q+1)/(y+1)$. It is squarefree, of even degree $q-1$, and $y^{-(q-1)/2}\Psi_q(y)$ is invariant under $y\mapsto y^{-1}$, hence equal to $\theta_q(y+y^{-1})$ for a unique $\theta_q\in\F[x]$ of degree $(q-1)/2$; then $\pi_q=\theta_q^2$ by \eqref{eq:sub}.
+A repeated factor of $\theta_q$ would give a repeated factor of $\Psi_q$. The roots of $\theta_q$ are the $\eta+\eta^{-1}$ with $\Psi_q(\eta)=0$; such a root is $0$ only if $\eta^2=1$, that is $\eta=1$, which is excluded.
+(c) The equation $\eta+\eta^{-1}=1$ says that $\eta$ is a primitive cube root of unity.
+(d) Induction on $v$ with (a): $\pi_{2^{v+1}q}=x\,(x^{2^v-1}\pi_q^{2^v})^2$.
+\end{proof}
+
+\begin{lem}\label{lem:cyclic}
+The matrix $M$ is cyclic and its minimal polynomial is
+\begin{equation}
+\chi(l)=l^N\,\pi_{N+1}\bigl(l+1+l^{-1}\bigr).
+\end{equation}
+\end{lem}
+\begin{proof}
+Let $B=1+A$ and $\hat B=\begin{pmatrix}B&0\\0&B\end{pmatrix}$. One checks $M^{-1}=\begin{pmatrix}0&1\\1&B\end{pmatrix}$, so $M+M^{-1}=\hat B$ and $M^2=\hat BM+1$.
+Hence the algebra $\F[M]$ is the set of matrices $p(\hat B)+r(\hat B)M$ with $p,r\in\F[x]$. Such a matrix is $\begin{pmatrix}p(B)+r(B)B & r(B)\\ r(B)& p(B)\end{pmatrix}$ and vanishes only if $p(B)=r(B)=0$.
+Since $B$ is cyclic with $A$ (Lemma~\ref{lem:path}), the dimension of $\F[M]$ is $2N$, the size of $M$. So the minimal polynomial of $M$ has degree $2N$.
+The polynomial $\chi$ is monic of degree $2N$, and $\chi(M)=M^N\pi_{N+1}(M+1+M^{-1})=M^N\pi_{N+1}(\hat B+1)=0$ because $\hat B+1$ is $A$ on both blocks and $\pi_{N+1}(A)=0$.
+\end{proof}
+
+\begin{lem}\label{lem:chi}
+Let $G_q(l)=l^{(q-1)/2}\theta_q(l+1+l^{-1})$, a polynomial of degree $q-1$. Then
+\begin{equation}
+\chi(l)=(l^2+l+1)^{2^v-1}\,G_q(l)^{2^{v+1}} ,
+\label{eq:chi}
+\end{equation}
+the two factors are coprime, $G_q$ is squarefree if $3\nmid q$, and $G_q=(l+1)^2H_q$ with $H_q$ squarefree and $H_q(1)\ne 0$ if $3\mid q$.
+The roots of $G_q$ are the roots $\lambda$ of $\lambda^2+(1+a)\lambda+1=0$, $a$ running over the roots of $\theta_q$.
+\end{lem}
+\begin{proof}
+Put $\tau=l+1+l^{-1}$, so that $l\tau=l^2+l+1$. By \eqref{eq:pifactor},
+\[
+l^N\pi_{N+1}(\tau)=(l\tau)^{2^v-1}\bigl(l^{(q-1)/2}\theta_q(\tau)\bigr)^{2^{v+1}},
+\]
+since $N=(2^v-1)+2^{v+1}(q-1)/2$.
+Over an algebraic closure $\theta_q(x)=\prod_a(x+a)$, so $G_q(l)=\prod_a\bigl(l^2+(1+a)l+1\bigr)$. For $a\neq 1$ the quadratic has two distinct roots, since its derivative is the nonzero constant $1+a$;
+for $a=1$ it is $(l+1)^2$, and $a=1$ occurs exactly when $3\mid q$ (Lemma~\ref{lem:sub}c). Quadratics for different $a$ have no common root, because a root $\lambda$ determines $a=\lambda+1+\lambda^{-1}$.
+A root of $l^2+l+1$ has $\tau=0$, and $\theta_q(0)\neq 0$; so the two factors of \eqref{eq:chi} are coprime.
+\end{proof}
+
+\begin{lem}[order of a polynomial]\label{lem:order}
+Let $f=\prod_i f_i^{\,b_i}\in\F[l]$ with distinct irreducible $f_i$ and $f(0)=1$. The least $n\ge1$ with $f\mid l^n-1$ is $2^t\rho$, where $\rho$ is the least common multiple of the multiplicative orders of the roots of $f$ and $t$ is the least integer with $2^t\ge\max_i b_i$.
+A matrix over $\F$ with minimal polynomial $f$ has this order.
+\end{lem}
+\begin{proof}
+Write $n=2^sn'$ with $n'$ odd. Then $l^n-1=(l^{n'}-1)^{2^s}$ and $l^{n'}-1$ is squarefree. So $f_i^{\,b_i}$ divides $l^n-1$ exactly when the roots of $f_i$ have order dividing $n'$ and $b_i\le 2^s$.
+A matrix $M'$ satisfies $M'^n=1$ exactly when its minimal polynomial divides $l^n-1$.
+\end{proof}
+The same statement is used in Ref.~\cite{Sutner2} for the order of an additive automaton on a generalised eigenspace. In the language of Jordan blocks it is Theorem~2.3 of Ref.~\cite{VT}, where it is credited to Ref.~\cite{GuanHe}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:A}]
+By Lemmas~\ref{lem:cyclic} and \ref{lem:order} the order of $M$ is that of $\chi$. In \eqref{eq:chi} the roots of $l^2+l+1$ have order $3$ and are present when $v\ge1$;
+the root $1$ has order $1$; the other roots of $G_q$ belong to the $a=\eta+\eta^{-1}$ with $\eta$ of order $d\mid q$, $d>3$, and the least common multiple of their orders is that of the $o(d)$.
+All these orders are odd. The largest multiplicity in \eqref{eq:chi} is $2^{v+2}$ if $3\mid q$, and $2^{v+1}$ if $q>1$ and $3\nmid q$. If $q=1$ then $v\ge 2$ because $N\ge 2$, $\chi=(l^2+l+1)^{2^v-1}$, and the least power of two not below $2^v-1$ is $2^v$.
+\end{proof}
+As said in Sec.~\ref{sec:related}, the statement is Theorem~5.2 of Ref.~\cite{Sutner} with its Corollary~5.3. The proof there uses the divisibility of the polynomials $\pi_n$ in place of the minimal polynomial of $M$.
+
+\begin{rem}\label{rem:o}
+Let $k$ be the least positive integer with $2^k\equiv\pm1 \pmod d$. Then $o(d)$ divides $2^{2k}-1$: for $\eta$ of order $d$ the element $\eta+\eta^{-1}$ is fixed by the $k$-th power of the Frobenius map, so it lies in the field with $2^k$ elements, and $\lambda$ lies in the field with $2^{2k}$ elements.
+The statement is contained in the proof of Proposition~1.15 of Ref.~\cite{Zaidenberg}, a proposition credited there to D.~Zagier (Sec.~\ref{sec:related}).
+\end{rem}
+
+\begin{cor}\label{cor:families}
+For a fixed odd $q$ the ratio $P(N)/(N+1)$ is the same for all $N\ge2$ with $N+1=2^vq$ and $v\ge1$. With Theorem~\ref{thm:B}, the recurrence period is $3(N+1)$ for $N+1=2^v$ with $v\ge2$,
+and for $v\ge1$ it is $8(N+1)$ for $N+1=3\cdot2^v$, $6(N+1)$ for $N+1=5\cdot2^v$, and $\tfrac{18}{7}(N+1)$ for $N+1=7\cdot 2^v$.
+\end{cor}
+\begin{proof}
+For $v\ge1$ the exponent $e$ of \eqref{eq:A} is $v$ plus a number that depends on $q$ only, and the least common multiple contains $3$ and depends on $q$ only.
+For $q=1$ this gives $P=3\cdot2^v$; for $q=3$, $P=3\cdot2^{v+2}$, and the period is $2P$; for $q=5$ and $q=7$, $P=2^{v+1}\lcm(3,o(q))$ with $o(5)=5$ and $o(7)=9$,
+because $G_5(l)=l^4+l^3+l^2+l+1$ and $G_7(l)=l^6+l^3+1=(l^9+1)/(l^3+1)$, whose roots have the orders $5$ and $9$.
+\end{proof}
+
+\section{The signs}
+
+\begin{lem}[the residue]\label{lem:residue}
+Let $U$ be Clifford with matrix $M_U$ of order $P$. Then $U^P=\gamma R$ with $\gamma$ a phase and $R$ a Pauli string, $URU^{-1}=R$, and the vector of $R$ is fixed by $M_U$.
+The least $n$ with $U^n$ a multiple of the identity is $P$ if $R$ is a multiple of the identity and $2P$ otherwise.
+\end{lem}
+\begin{proof}
+Since $M_U^P=1$, the unitary $U^P$ sends every Pauli string $p$ to $\pm p$. The signs define a character of the group of Pauli strings modulo phases, and every such character is $p\mapsto RpR^{-1}p^{-1}$ for a Pauli string $R$.
+So $R^{-1}U^P$ commutes with all Pauli strings and is a phase. Then $R=\gamma^{-1}U^P$ commutes with $U$. If $U^n$ is a multiple of the identity then $M_U^n=1$, so $P\mid n$; and $U^{2P}=\gamma^2R^2$ is a multiple of the identity.
+\end{proof}
+
+\begin{lem}[fixed vectors]\label{lem:fix}
+The fixed space of $M$ is zero if $3\nmid N+1$. If $3\mid N+1$ it is spanned by the vector $\mathsf q=(\mathsf u\,|\,\mathsf u)$ of $Q$, where $\mathsf u_j=1$ exactly when $3\nmid j$.
+\end{lem}
+\begin{proof}
+By \eqref{eq:M} a vector is fixed when $z=x$ and $Ax=x$. With $x_0=x_{N+1}=0$ the latter reads $x_{j+1}=x_j+x_{j-1}$ for $1\le j\le N$. The solutions of the recurrence with $x_0=0$ are the multiples of $(0,1,1,0,1,1,\dots)$, which vanishes at $j=N+1$ exactly when $3\mid N+1$.
+\end{proof}
+
+\begin{lem}[twist]\label{lem:twist}
+Let $U$ be Clifford with matrix $M_U$ and let $p$ be a Pauli string. For $n\ge1$,
+\begin{equation}
+(pU)^n=p\,(UpU^{-1})\,(U^2pU^{-2})\cdots(U^{n-1}pU^{-(n-1)})\;U^n ,
+\end{equation}
+and the product of Pauli strings on the right has the vector $(1+M_U+\dots+M_U^{n-1})\,\vect(p)$.
+\end{lem}
+\begin{proof} Induction on $n$, moving one factor $U$ to the right at a time. \end{proof}
+
+\begin{lem}[the sum over a period]\label{lem:S}
+Let $S=1+M+\dots+M^{P-1}$ with $P=P(N)$. If $3\nmid N+1$ then $S=0$. If $3\mid N+1$ then $Sa=\langle a,\mathsf q\rangle\,\mathsf q$ for all $a$.
+\end{lem}
+\begin{proof}
+From $(M+1)S=S(M+1)=M^P+1=0$ the image of $S$ lies in the fixed space of $M$ and $S$ vanishes on the image of $M+1$. If $3\nmid N+1$, the matrix $M+1$ is invertible (Lemma~\ref{lem:fix}) and $S=0$.
+Let $3\mid N+1$. On the generalised eigenspace of $M$ for the eigenvalue $1$ write $M=1+K$. As $M$ is cyclic, $K$ is nilpotent of index exactly $m=2^{v+2}$, the multiplicity of $l+1$ in $\chi$ (Lemma~\ref{lem:chi}).
+There $S=\sum_{k<P}(1+K)^k=\sum_{j\ge0}\binom{P}{j+1}K^j$. By Theorem~\ref{thm:A}, $P=2^{v+2}t$ with $t$ odd, so $\binom{P}{i}$ is even for $0<i<m$ and odd for $i=m$ (Lucas). Hence $S=K^{m-1}\neq0$ there.
+So $S$ has rank one with image spanned by $\mathsf q$, and $Sa=\varphi(a)\mathsf q$ for a nonzero linear form $\varphi$ with $\varphi\circ M=\varphi$. The form $a\mapsto\langle a,\mathsf q\rangle$ is nonzero and invariant, because $M$ preserves $\langle\cdot,\cdot\rangle$ and $M\mathsf q=\mathsf q$.
+The invariant linear forms are the fixed vectors of the transpose of $M$ and form a space of the dimension of the fixed space of $M$, which is one.
+\end{proof}
+
+\begin{lem}[the sign for $U_F$]\label{lem:sign}
+If $3\mid N+1$ then $U_FQU_F^{-1}=Q$.
+\end{lem}
+\begin{proof}
+Write $H=\frac{\pi}{4}\sum_I Z_I$, the sum running over the $N-1$ bonds, the $N$ sites, and once more over the sites $1$ and $N$; here $Z_I$ is the product of $Z$ over the set $I$.
+A factor $e^{-i\frac{\pi}{4}Z_I}$ fixes $Q$ if $Z_I$ commutes with $Q$ and sends $Q$ to $-iZ_IQ$ if it anticommutes. So $e^{-iH}Qe^{iH}=(-i)^{n_Q}\bigl(\prod Z_I\bigr)Q$, the product over the $n_Q$ terms that anticommute with $Q$.
+Let $N+1=3\kappa$. The site terms that anticommute are the $2\kappa$ sites not divisible by $3$. A bond $\{j,j+1\}$ anticommutes with $Q$ exactly when one of its sites is divisible by $3$: these are $2(\kappa-1)$ bonds.
+Both boundary terms anticommute. So $n_Q=4\kappa$ and $(-i)^{n_Q}=1$. The two bonds at the site $3i$ multiply to $Z_{3i-1}Z_{3i+1}$; over $i=1,\dots,\kappa-1$ this gives the product of $Z_j$ over the sites not divisible by $3$ other than $1$ and $N$.
+With the two boundary terms and the site terms the product of all $Z_I$ is the identity. Finally $U_h$ commutes with $Q$, a product of $Y$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:B}]
+The first assertion is Lemma~\ref{lem:residue}. (i) The vector of $R$ is fixed by $M$, hence zero (Lemma~\ref{lem:fix}).
+(ii) Since $M\mathsf q=\mathsf q$, $UQU^{-1}=\varepsilon Q$. The vector of $R$ is $0$ or $\mathsf q$. If $\varepsilon=-1$, then $R$ is not a multiple of $Q$ because $R$ commutes with $U$.
+Let $\varepsilon=+1$ and take a Pauli string $p$ that anticommutes with $Q$. The unitary $V=pU$ has the matrix $M$, and by Lemmas~\ref{lem:twist} and \ref{lem:S}, $V^P=p'U^P$ with $\vect(p')=\langle \vect(p),\mathsf q\rangle\mathsf q=\mathsf q$; so $V^P$ is a phase times $QR$.
+But $VQV^{-1}=pQp^{-1}=-Q$, so by the case already treated $V^P$ is a multiple of the identity. Hence $R$ is a multiple of $Q$.
+Part (iii) is Lemma~\ref{lem:sign}. The last sentence follows with Lemma~\ref{lem:step}.
+\end{proof}
+
+\begin{rem}[the weak period]\label{rem:weak}
+Let $B=1+A$, and let $W$ be the least $n\ge1$ with $\pi_n(B)=0$; this is the weak period of the $\sigma^+$-automaton on the path in Ref.~\cite{Sutner}. Then $\Trec(N)=2W$ for every $N\ge2$.
+Indeed, with $\hat B$ as in the proof of Lemma~\ref{lem:cyclic}, the relation $M^2=\hat BM+1$ gives $M^n=\pi_n(\hat B)M+\pi_{n-1}(\hat B)$ for $n\ge1$ by induction. The same holds for $M^{-1}=M+\hat B$ in place of $M$, hence $M^{-n}=M^n+\pi_n(\hat B)\hat B$.
+By the proof of Lemma~\ref{lem:cyclic} a matrix $p(\hat B)+r(\hat B)M$ determines $p(B)$ and $r(B)$. So $\pi_n(B)=0$ exactly when $M^n$ is a polynomial in $\hat B$, and then $M^{-n}=M^n$.
+The integers $n$ for which $M^n$ is a polynomial in $\hat B$ are therefore closed under sums and differences, and they are the multiples of $W$.
+Among them is $P=P(N)$, and $M^{-W}=M^{W}$ gives $P\mid 2W$; so $W$ is $P$ or $P/2$.
+If $3\nmid N+1$, then $P$ is even by Theorem~\ref{thm:A}, and $M^{P/2}=M^{-P/2}$ gives $\pi_{P/2}(B)\,B=0$. A vector $x$ with $Bx=0$ gives the fixed vector $(x\,|\,x)$ of $M$, so $B$ is invertible by Lemma~\ref{lem:fix}, and $W=P/2$.
+If $3\mid N+1$, then $P/2=2^{v+1}t$ with $t$ odd, and by Lemma~\ref{lem:sub} $\pi_{P/2}=x^{2^{v+1}-1}\pi_t^{\,2^{v+1}}$ with $\pi_t(0)=1$, whereas the minimal polynomial $\pi_{N+1}(x+1)$ of $B$ is divisible by $x^{2^{v+1}}$. So $\pi_{P/2}(B)\neq0$ and $W=P$.
+In both cases Theorem~\ref{thm:B} gives $\Trec=2W$. The relation between $W$ and $P$ is part of Theorem~5.2 of Ref.~\cite{Sutner}.
+\end{rem}
+
+\begin{cor}[one reversed field on the chain]\label{cor:rev}
+Reverse the sign of $g$ on one site $s$. The recurrence period is $2P(N)$ if $3$ divides both $N+1$ and $s$, and $P(N)$ otherwise. If instead the sign of $b_1$ is reversed, the recurrence period is $P(N)$ for every $N$.
+\end{cor}
+\begin{proof}
+Since $e^{+i\frac{\pi}{4}Z_s}=e^{-i\frac{\pi}{4}Z_s}\,(iZ_s)$, the new operator is $iU_FZ_s=i\,(U_FZ_sU_F^{-1})\,U_F=iX_sU_F$ by \eqref{eq:step}. It has the matrix $M$, and it sends $Q$ to $X_sQX_s^{-1}$, which is $+Q$ exactly when $3\mid s$.
+Apply Theorem~\ref{thm:B}(i,ii). Reversing $b_1$ gives $iX_1U_F$ in the same way, and $X_1$ anticommutes with $Q$.
+\end{proof}
+
+\section{The ring}\label{sec:ring}
+
+\begin{lem}\label{lem:ringstep}
+For $C\ge3$ and all $j\in\mathbb{Z}_C$, $U_CX_jU_C^{-1}=-X_{j-1}Y_jX_{j+1}$ and $U_CZ_jU_C^{-1}=X_j$. The matrix of $U_C$ is $M_C$.
+\end{lem}
+\begin{proof} Every site has two neighbours, so the computation for an inner site in the proof of Lemma~\ref{lem:step} applies. \end{proof}
+Up to the signs this is the automaton $T_f$ of Ref.~\cite{SNBER}, Eq.~(20), and $M_C$ is its matrix. The matrix $M_{\mathrm{SDKI}}$ of Ref.~\cite{SHG}, Eq.~(59), is
+\begin{equation}
+M_{\mathrm{SDKI}}=\mathsf b\,M_C\,\mathsf b^{-1},\qquad \mathsf b=\begin{pmatrix}1&0\\1&1\end{pmatrix},
+\label{eq:sdki}
+\end{equation}
+and has the same order. It is the matrix of the circuit of Ref.~\cite{VK}, Eq.~(33), which on the ring is
+\begin{equation}
+U_f=\exp\Bigl(\frac{i\pi}{3\sqrt3}\sum_s(-X_s+Y_s-Z_s)\Bigr)\,\exp\Bigl(\frac{i\pi}{4}\sum_sZ_sZ_{s+1}\Bigr).
+\label{eq:vk}
+\end{equation}
+Indeed, the one-site factor equals $\frac12\bigl(1+i(-X+Y-Z)\bigr)$, because $(-X+Y-Z)^2=3$, and conjugation by it sends $X$ to $Z$ and $Z$ to $-Y$.
+The other factor fixes $Z_s$ and sends $X_s$ to a sign times $Z_{s-1}X_sZ_{s+1}$. So $U_fZ_sU_f^{-1}=-Y_s$ and $U_fX_sU_f^{-1}=\pm Y_{s-1}Z_sY_{s+1}$.
+The vectors of these images, $(1\,|\,1)$ for $Z_s$ and $(u+u^{-1}\,|\,1+u+u^{-1})$ for $X_s$, are the second and the first column of $M_{\mathrm{SDKI}}$, and $U_f$ commutes with the translation.
+
+\subsection{Local rings}
+Let $f$ run over the irreducible factors of $u^c-1$ in $\F[u]$; they are distinct, and $u^C-1=\prod_f f^{2^w}$. By the Chinese remainder theorem $R_C$ is the product of the rings $R_f=\F[u]/(f^{2^w})$, and the order of $M_C$ is the least common multiple of its orders over the $R_f$.
+Let $k=\F[u]/(f)$ and let $d$ be the order of the roots of $f$; the order $d$ divides $c$.
+
+\begin{lem}\label{lem:local}
+In $R_f$ there is an element $\zeta$ with $f(\zeta)=0$, so that $\F[\zeta]$ is a field isomorphic to $k$, and $u=\zeta(1+\delta)$ where $\delta$ generates the maximal ideal, $\delta^{2^w}=0$ and $\delta^{2^w-1}\neq0$.
+Thus $R_f=k[\delta]/(\delta^{2^w})$. For a nonzero $r=\delta^m\cdot(\text{unit})$ put $\val(r)=m$; then $r^{2^t}=0$ exactly when $2^t\val(r)\ge 2^w$.
+\end{lem}
+\begin{proof}
+The maximal ideal is generated by $f(u)$, hence by $\beta=u^c-1$, the other factors of $u^c-1$ being units in $R_f$; and $\beta^{2^w}=0\ne\beta^{2^w-1}$.
+Choose $m$ with $2^m\equiv1\pmod c$ and $2^m\ge 2^w$, and let $\zeta=u^{2^m}$. Then $\zeta^c=(1+\beta)^{2^m}=1$, and $\zeta\equiv u$ modulo the maximal ideal. Since $\prod_{f'}f'(\zeta)=\zeta^c-1=0$ and $f'(\zeta)$ is a unit for $f'\neq f$, we get $f(\zeta)=0$.
+Put $\delta=u\zeta^{-1}-1$. Then $\beta=(1+\delta)^c-1=\delta\cdot(\text{unit})$ because $c$ is odd.
+The map from $k[X]/(X^{2^w})$ to $R_f$ that sends $X$ to $\delta$ is onto because $u=\zeta(1+\delta)$, and both sides have dimension $2^w\deg f$ over $\F$.
+\end{proof}
+
+In $R_f$ put $T=1+u+u^{-1}$ and $T_0=1+\zeta+\zeta^{-1}\in k$. Expanding $u^{-1}=\zeta^{-1}(1+\delta+\delta^2+\dots)$,
+\begin{equation}
+T-T_0=(\zeta+\zeta^{-1})\,\delta+\zeta^{-1}(\delta^2+\delta^3+\cdots).
+\label{eq:T}
+\end{equation}
+Note $M_C^2=TM_C+1$, and $\det(M_C+1)=T$.
+
+\begin{lem}[local orders]\label{lem:localorders}
+The order of $M_C$ over $R_f$ is $3\cdot2^{\max(w-1,0)}$ if $d=1$, it is $2^{w+1}$ if $d=3$, and it is $2^w$ times the order of a root of $\lambda^2+(1+\zeta+\zeta^{-1})\lambda+1$ if $d>3$.
+\end{lem}
+\begin{proof}
+\emph{The case $d=3$.} Here $T_0=0$ and $\zeta+\zeta^{-1}=1$, so by \eqref{eq:T} $\val(T)=1$ if $w\ge1$, and $T=0$ if $w=0$. From $(M_C+1)^2=TM_C$ we get $M_C^{2^{t+1}}+1=(M_C+1)^{2^{t+1}}=T^{2^t}M_C^{2^t}$, which vanishes exactly when $2^t\ge2^w$. So $M_C^{2^{w+1}}=1$, and $M_C^{2^w}\neq1$: for $w\ge1$ by the same identity with $t=w-1$, and for $w=0$ because $M_C=\begin{pmatrix}0&1\\1&0\end{pmatrix}$ there.
+
+\emph{The cases $d\neq3$.} Now $T_0\neq0$. Let $k'$ be $k$ or its quadratic extension, containing a root $\lambda_0$ of $\lambda^2+T_0\lambda+1$, and let $R'=k'[\delta]/(\delta^{2^w})\supseteq R_f$; the order of $M_C$ over $R'$ is its order over $R_f$.
+For $\nu$ in the maximal ideal of $R'$, $\lambda_0(1+\nu)+\lambda_0^{-1}(1+\nu)^{-1}=T_0+T_0\nu+\lambda_0^{-1}(\nu^2+\nu^3+\cdots)$. As $T_0$ is a unit, the equation
+\begin{equation}
+T_0\nu+\lambda_0^{-1}(\nu^2+\nu^3+\cdots)=T-T_0
+\label{eq:nu}
+\end{equation}
+has a unique solution $\nu$ in the maximal ideal, found degree by degree in $\delta$, and $\val(\nu)=\val(T-T_0)$, or $\nu=0$ if $T=T_0$. Then $\lambda=\lambda_0(1+\nu)$ satisfies $\lambda+\lambda^{-1}=T$,
+and $(\lambda,1)^{\mathsf T}$, $(\lambda^{-1},1)^{\mathsf T}$ are eigenvectors of $M_C$ with eigenvalues $\lambda$, $\lambda^{-1}$. The matrix with these columns has determinant $\lambda+\lambda^{-1}=T$, a unit. So $M_C$ is diagonalisable over $R'$ and its order is that of $\lambda$.
+The elements $\lambda_0$ and $1+\nu$ commute and have orders that are odd and a power of two respectively, so $\ord\lambda=\ord\lambda_0\cdot\ord(1+\nu)$, and $\ord(1+\nu)$ is the least $2^t$ with $\nu^{2^t}=0$.
+If $d>3$, then $\zeta\ne\zeta^{-1}$ and by \eqref{eq:T} $\val(\nu)=1$ for $w\ge 1$, so $\ord(1+\nu)=2^w$; this holds for $w=0$ too, where $\nu=0$.
+If $d=1$, then $\zeta=1$, $T_0=1$, $\lambda_0$ is a primitive cube root of unity, and $T-T_0=\delta^2+\delta^3+\cdots$: so $\nu=0$ for $w\le1$, and $\val(\nu)=2$, $\ord(1+\nu)=2^{w-1}$, for $w\ge2$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:C}]
+Take the least common multiple of the orders of Lemma~\ref{lem:localorders} over the factors $f$ of $u^c-1$. The factor $u+1$ is always present; the factor $u^2+u+1$ is present exactly when $3\mid c$;
+the factors with roots of order $d>3$ are present for the divisors $d>3$ of $c$, their roots run over all roots of unity of order $d$, and the least common multiple of the orders of the corresponding $\lambda_0$ is $o(d)$:
+the Frobenius map and inversion preserve orders, so every root of unity of order $d$ gives the order found for the root chosen in its factor.
+\end{proof}
+
+\begin{cor}\label{cor:chainring}
+For $N\ge2$, $L(2(N+1))=\lcm(3,P(N))$.
+\end{cor}
+\begin{proof} Compare \eqref{eq:C} for $w=v+1$, $c=q$ with \eqref{eq:A} in the three cases of $e$. \end{proof}
+That $P(N)$ divides $L(2(N+1))$ can be seen without the formulas. Number the sites of the ring of $2(N+1)$ sites from $0$. The vectors that are invariant under the reflection $j\mapsto -j$ and vanish at the sites $0$ and $N+1$ are sent to vectors of the same kind by the multiplication by $1+u+u^{-1}$, which acts on their entries at the sites $1,\dots,N$ as $1+A$. Indeed, the multiplication commutes with the reflection, and for such a vector $x$ the image has at the site $0$ the entry $x_{-1}+x_0+x_1=2x_1=0$ and at the site $N+1$ the entry $x_N+x_{N+1}+x_{N+2}=2x_N=0$, because $x_{N+2}=x_{-N}=x_N$. So $M$ is the restriction of $M_{2(N+1)}$ to the pairs of such vectors.
+For rules of first order this embedding of a chain with fixed ends is in Sec.~4F of Ref.~\cite{MOW}; the appendix of Ref.~\cite{Raussendorf} solves the recurrence with $x+x^{-1}$ on the chain by the same folding.
+
+\begin{rem}[the odd part of the circumference]\label{rem:odd}
+By \eqref{eq:C}, $L(2^wc)=2^w\,L(c)$ for every odd $c\ge3$ and every $w\ge0$, and $L(2^w)=3\cdot2^{w-1}$ for $w\ge1$.
+Indeed, for odd $c\ge3$ the right-hand side of \eqref{eq:C} is $2^{w}\lcm\{3,o(d)\}$ if $3\nmid c$, where $c$ itself is a divisor greater than $3$, and $2^{w+1}\lcm\{3,o(d)\}$ if $3\mid c$; here $d$ runs over the divisors $d>3$ of $c$, and the numbers $o(d)$ are odd by Remark~\ref{rem:o}.
+So the ratio $L(C)/C$ depends on the odd part of $C$ alone. It is $3/2$ for the powers of two, and $2$, $3$, $9/7$ and $34$ for the odd parts $3$, $5$, $7$ and $15$; for the odd part $121$ it is about $8.9\cdot10^{14}$.
+For the chain the corresponding statement is Corollary~\ref{cor:families}.
+\end{rem}
+
+\subsection{Signs, a reversed field, shifts}
+
+\begin{proof}[Proof of Theorem~\ref{thm:D}]
+The matrix is given by Lemma~\ref{lem:ringstep}. By Lemma~\ref{lem:residue}, $U_C^{L}=\gamma R$ with $L=L(C)$. The operator $U_C$ commutes with the translation $\mathcal{T}$ by one site, and $\gamma$ is a number; hence $\mathcal{T}R\mathcal{T}^{-1}=\gamma^{-1}\mathcal{T}U_C^{L}\mathcal{T}^{-1}=R$. The vector $(x|z)$ of $R$ is therefore invariant under translation, so that $x$ and $z$ are $0$ or the all-ones vector $\Omega$.
+It is fixed by $M_C$, so $z=x$ and $(1+u+u^{-1})x=0$. But $(1+u+u^{-1})\Omega=\Omega$. So $R$ is a multiple of the identity.
+\end{proof}
+
+The proof uses the matrix and the invariance under translation only.
+\begin{cor}\label{cor:general}
+Let $C\ge3$, and let $U$ be a Clifford unitary on the ring that commutes with the translation by one site and whose matrix is $\mathsf a\,M_C\,\mathsf a^{-1}$ for an invertible $2\times2$ matrix $\mathsf a$ over $R_C$.
+Then $U^{L(C)}$ is a multiple of the identity, and the recurrence period of $U$ is $L(C)$.
+\end{cor}
+\begin{proof}
+The matrix of $U$ has the order $L(C)$. Since $U$ commutes with the translation, so does the string $R$ of Lemma~\ref{lem:residue}, as in the proof of Theorem~\ref{thm:D}. Its vector $\mathsf r$ is therefore invariant under translation, so both its components are $0$ or $\Omega$; then the same holds for $\mathsf a^{-1}\mathsf r$, because the product of an element of $R_C$ and $\Omega$ is $0$ or $\Omega$.
+The vector $\mathsf a^{-1}\mathsf r$ is fixed by $M_C$, hence zero as in the proof of Theorem~\ref{thm:D}.
+\end{proof}
+By \eqref{eq:sdki} this applies to the circuit of Ref.~\cite{VK}, Eq.~(33), on a ring of $C$ sites: its recurrence period is $L(C)$ for every $C\ge3$, for example $3C/2$ when $C$ is a power of two.
+Theorem~1 of Ref.~\cite{VK} gives the bound $12C$ for powers of two.
+
+\begin{lem}\label{lem:ringS}
+Let $S=1+M_C+\dots+M_C^{L-1}$, $L=L(C)$. If $3\nmid C$ then $S=0$. If $3\mid C$ then the image of $S$ is the fixed space of $M_C$, which has dimension $2$ and consists of the vectors $(x|x)$ with $(u^2+u+1)x=0$, and the kernel of $S$ is the set of vectors $a$ with $\langle a,b\rangle=0$ for all fixed $b$.
+\end{lem}
+\begin{proof}
+As in Lemma~\ref{lem:S}, $(M_C+1)S=0$. Over a factor $R_f$ with $d\ne3$ the determinant $T$ of $M_C+1$ is a unit, so $S=0$ there. This proves the first assertion and leaves the factor with $d=3$, where $k$ has four elements.
+There put $K=M_C+1$, so $K^2=TM_C$ and $K^{2^{w+1}}=0$. Since $3\mid c$, the power of two in $L$ is $2^{w+1}$ by \eqref{eq:C}, and as in Lemma~\ref{lem:S} $S=K^{2^{w+1}-1}=K\,T^{2^w-1}M_C^{2^w-1}$.
+Now $T^{2^w-1}$ is a unit times $\delta^{2^w-1}$, which is annihilated by $\delta$; so $S\binom{a}{b}=\delta^{2^w-1}\cdot(\text{unit})\cdot\bar K\binom{\bar a'}{\bar b'}$, where the bars denote reduction modulo $\delta$, $\binom{a'}{b'}=M_C^{2^w-1}\binom{a}{b}$, and $\bar K=\begin{pmatrix}1&1\\1&1\end{pmatrix}$.
+The image is $\{\delta^{2^w-1}(s,s): s\in k\}$, of dimension $2$ over $\F$. This is also the fixed space: a fixed vector has $z=x$ and $Tx=0$, and $T$ is a unit times $\delta$ on this factor and a unit on the others.
+Finally $S$ is self-adjoint for $\langle\cdot,\cdot\rangle$, because $M_C$ preserves the form and $j\mapsto L-j$ permutes the exponents; for a self-adjoint map the kernel is the orthogonal of the image.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:E}]
+As in Corollary~\ref{cor:rev}, $U_C'=iX_sU_C$, with matrix $M_C$. By Lemma~\ref{lem:twist} and Theorem~\ref{thm:D}, $U_C'^{\,L}$ is a phase times a Pauli string with vector $S\,\vect(X_s)$.
+If $3\nmid C$ this is zero. If $3\mid C$ the fixed strings are the products of $Y$ over the sites not congruent to $a$ modulo $3$, for $a=0,1,2$; the string $X_s$ anticommutes with the two of them that have $Y$ at $s$,
+so $S\,\vect(X_s)\ne0$ by Lemma~\ref{lem:ringS}, and the period is $2L$ by Lemma~\ref{lem:residue}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:F}]
+Suppose $M_C^{\,n}=u^r\,1$ with $0<n<L$ and $0\le r<C$. Determinants give $u^{2r}=1$, so $r=0$ or $r=C/2$. The first is excluded because $n<L$. So $C$ is even, $r=C/2$, $M_C^{2n}=1$ and $n=L/2$; in particular $L$ is even.
+Consider the factor $R_f$ with $f=u+1$, where $u=1+\delta$ and $u^{C/2}=(1+\delta)^{c2^{w-1}}=1+\delta^{2^{w-1}}\ne1$.
+If $c>1$, then by \eqref{eq:C} $L/2$ is a multiple of $3\cdot2^{w-1}$, the order of $M_C$ on this factor, so $M_C^{L/2}=1$ there: a contradiction.
+If $c=1$, then $L=3\cdot2^{w-1}$, which is even only for $w\ge2$. With $\lambda=\lambda_0(1+\nu)$ as in the proof of Lemma~\ref{lem:localorders}, \eqref{eq:nu} gives $\nu=\delta^2+\delta^3+(\text{terms of degree}\ge4)$;
+the other eigenvalue is $\lambda^{-1}=\lambda_0^{-1}(1+\nu')$ with $\nu'=\nu+\nu^2+\cdots$, which has the same terms of degree $2$ and $3$. For both,
+$\lambda^{L/2}=(1+\nu)^{3\cdot2^{w-2}}=(1+\nu^{2^{w-2}})^3=1+\nu^{2^{w-2}}=1+\delta^{2^{w-1}}+\delta^{3\cdot2^{w-2}}$, because $\lambda_0^3=1$, $\nu^{2^{w-1}}=0$, and the terms of degree at least $2^w$ in $\delta$ vanish.
+So $M_C^{L/2}=(1+\delta^{2^{w-1}}+\delta^{3\cdot 2^{w-2}})\,1=(1+u^{C/4}+u^{-C/4})\,1$, which differs from $u^{C/2}\,1$.
+\end{proof}
+
+\section{The other Clifford values of the field}\label{sec:other}
+
+Let the total longitudinal angle on site $j$ be $m_j\pi/4$ with $m_j$ an integer ($m_j\pi/4=g$ plus the boundary field, if any). For $J=h=\pi/4$ the computation of Lemma~\ref{lem:step} gives the matrix
+$\begin{pmatrix}B&1\\1&0\end{pmatrix}$ with $B=A+D$, where $D$ is diagonal, $D_{jj}=1$ for a site with two neighbours and odd $m_j$, and for a site with one neighbour and even $m_j$, and $D_{jj}=0$ otherwise. On a ring every site has two neighbours.
+So $B=A$ for $g\in\{0,\pi/2\}$ with $b_1=b_N=\pi/4$, and $B=A+E_{11}+E_{NN}$ for $g=b_1=b_N=0$, where $E_{jj}$ is the matrix unit.
+
+\begin{lem}[vanishing residue]\label{lem:vanish}
+Let $U$ be Clifford with matrix $M_U$ of order $P$ and $U^P=\gamma R$. If $1+M_U+\dots+M_U^{P-1}=0$, then $R$ is a multiple of the identity.
+\end{lem}
+\begin{proof}
+By Lemma~\ref{lem:twist}, $(pU)^P$ is a phase times $U^P$ for every Pauli string $p$, so $pU$ has the same string $R$, and $R$ commutes with $pU$ by Lemma~\ref{lem:residue}.
+If $R$ were not a multiple of the identity, a string $p$ anticommuting with $R$ would give $(pU)R(pU)^{-1}=pRp^{-1}=-R$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:G}]
+(a) Let $M_0=\begin{pmatrix}A&1\\1&0\end{pmatrix}$. Entry for entry it is the matrix of Eq.~(9) of Ref.~\cite{Raussendorf}, which acts there on vectors written with the $z$ part first; the Hadamard gates that relate $U_F$ to $T$ exchange the two parts. As in Lemma~\ref{lem:cyclic}, with $B=A$, the matrix $M_0$ is cyclic with minimal polynomial $l^N\pi_{N+1}(l+l^{-1})=\Phi(l)^2$, $\Phi=(l^{N+1}+1)/(l+1)$, by \eqref{eq:sub}.
+The order of $l$ modulo $\Phi$ is $N+1$ for $N\ge2$, and the order modulo $\Phi^2$ is a multiple of it. Now $l^{N+1}+1=(l+1)\Phi$ is not divisible by $\Phi^2$, while its square is; so the order of $M_0$ is $2(N+1)$.
+The multiplicity of $l+1$ in $\Phi^2$ is $2^{v+1}-2$, and $2(N+1)=2^{v+1}q$; so all binomial coefficients $\binom{2(N+1)}{i}$ with $0<i\le2^{v+1}-2$ are even and the sum over a period vanishes on the generalised eigenspace for the eigenvalue $1$, as in Lemma~\ref{lem:S}; it vanishes on the other eigenspaces as well.
+Lemma~\ref{lem:vanish} gives the claim for every Clifford unitary with the matrix $M_0$.
+
+(b) Since $e^{-i\frac{3\pi}{4}Z}=e^{-i\frac{\pi}{4}Z}(-iZ)$, the operator is $(-i)^NU_F\prod_jZ_j=(-i)^N\bigl(\prod_jX_j\bigr)U_F$ by \eqref{eq:step}. Its matrix is $M$.
+If $3\mid N+1$, the string $Q$ has $Y$ on $2(N+1)/3$ sites, an even number, so $\prod_jX_j$ commutes with $Q$ and $\varepsilon=+1$ as for $U_F$. Apply Theorem~\ref{thm:B}.
+
+(c) Let $B_1=A+E_{11}+E_{NN}$ and $M_1=\begin{pmatrix}B_1&1\\1&0\end{pmatrix}$. Expanding the determinant in the two corner entries, the characteristic polynomial of $B_1$ is $\pi_{N+1}+\pi_{N-1}$,
+and by \eqref{eq:sub} its value at $y+y^{-1}$ is $y^N+y^{-N}$. The matrix $B_1$ is cyclic by the argument of Lemma~\ref{lem:path}, so as in Lemma~\ref{lem:cyclic} $M_1$ is cyclic with minimal polynomial $l^N(l^N+l^{-N})=(l^N+1)^2$, of order $2N$.
+With $2^{\alpha}$ the largest power of two that divides $N$, the factor $l+1$ has multiplicity $2^{\alpha+1}$, the power of two in $2N$. As in Lemma~\ref{lem:S} the sum over a period is $a\mapsto\langle a,\mathsf q_1\rangle\mathsf q_1$,
+where the vector $\mathsf q_1=(\Omega|\Omega)$ of $\mathcal{Y}=Y_1\cdots Y_N$ spans the fixed space ($B_1x=0$ forces $x$ constant). Every bond commutes with $\mathcal{Y}$, and so does the kick; so the operator fixes $\mathcal{Y}$ with the sign $+$, and the argument of Theorem~\ref{thm:B}(ii) gives $R\propto\mathcal{Y}$.
+
+(d) The matrix is $M_{\mathrm{glider}}=\begin{pmatrix}u+u^{-1}&1\\1&0\end{pmatrix}$ over $R_C$, the glider automaton of Ref.~\cite{SNBER}. For $k\ge1$ one has $M_{\mathrm{glider}}^k=c_kM_{\mathrm{glider}}+c_{k-1}$ with $c_0=0$ and $c_k=\sum_{i=0}^{k-1}u^{k-1-2i}$.
+Since $M_{\mathrm{glider}}\binom{u}{1}=u\binom{u}{1}$, $M_{\mathrm{glider}}^n=1$ forces $u^n=1$, so the order is a multiple of $C$. Counting exponents modulo $C$: for even $C$, $c_C=0$ and $c_{C-1}=1$; for odd $C$, $c_C=\Omega\neq0$, $c_{2C}=0$ and $c_{2C-1}=1$.
+So the order $L_{\mathrm{glider}}$ is $C$ for even $C$ and $2C$ for odd $C$, as stated in Refs.~\cite{SNBER,MOW}. Let $S$ be the sum over a period. As in Theorem~\ref{thm:D} the string $R$ is invariant under translation and fixed, so it is a multiple of the identity or of $\mathcal{Y}=\prod_jY_j$; and the operator fixes $\mathcal{Y}$ with the sign $+$.
+
+\emph{Odd $C$.} On the factors of $R_C$ other than $u+1$ the matrix $M_{\mathrm{glider}}+1$ is invertible, its determinant being $u+u^{-1}$, and $S=0$. The factor $u+1$ is the field $\F$, where $M_{\mathrm{glider}}=1+K$ with $K=\begin{pmatrix}1&1\\1&1\end{pmatrix}$, $K^2=0$, and $S=\binom{2C}{2}K=K$.
+So $S$ has rank one with image spanned by $(\Omega|\Omega)$, and as in Theorem~\ref{thm:B}(ii) $R\propto\mathcal{Y}$: the period is $2L_{\mathrm{glider}}=4C$.
+
+\emph{Even $C$.} As $c_{C-1}=1$, $S=\sigma\,(M_{\mathrm{glider}}+1)$ with $\sigma=\sum_{k=1}^{C-1}c_k$. The monomial $u^r$ occurs in $\sigma$ with multiplicity $C/2$ for even $r$ and $C/2-1$ for odd $r$.
+So $\sigma=\Omega_0$, the sum of the even powers of $u$, if $C\equiv2\pmod4$, and $\sigma=u\Omega_0$ if $4\mid C$. Since $\Omega_0(u+u^{-1})=0$, $S\,\vect(X_j)=(\sigma u^j|\sigma u^j)$: the string $Y_{(j)}$ of $Y$ on the sites of the parity of $j$ if $C\equiv2\pmod 4$, and the string $Y_{(j+1)}$ of the other parity if $4\mid C$.
+Each of the $C$ bonds anticommutes with $Y_{(j)}$ and the bonds multiply to the identity, so the operator sends $Y_{(j)}$ and $Y_{(j+1)}$ to $(-1)^{C/2}$ times themselves, as in Lemma~\ref{lem:sign}.
+Let $U$ denote the Floquet operator and $V=X_jU$. By Lemma~\ref{lem:twist}, $V^C$ is a phase times $R_V$, where $R_V$ is the product of $R$ and the string with vector $S\,\vect(X_j)$; by Lemma~\ref{lem:residue}, $R_V$ commutes with $V$.
+Suppose $R\propto\mathcal{Y}$. Then $R_V$ is $Y_{(j+1)}$ for $C\equiv2\pmod4$ and $Y_{(j)}$ for $4\mid C$, and $VR_VV^{-1}=(-1)^{C/2}X_jR_VX_j^{-1}$ is $(-1)^{C/2}R_V$ in the first case and $-(-1)^{C/2}R_V$ in the second: in both cases $-R_V$, a contradiction.
+So $R$ is a multiple of the identity and the period is $C$.
+\end{proof}
+
+Part (c) is, after the on-site change of basis $\exp(-i\frac{\pi}{4}Z)$, the open chain of Ref.~\cite{RCB}. That paper states that the monodromy on the open chain is $2N$ up to a global phase and the parity operator, and that $2N$ steps return every Majorana operator with a minus sign.
+This agrees with (c), because the parity string anticommutes with every Majorana operator. Part (d) is the same model on a ring, which Ref.~\cite{RCB} also treats.
+
+\begin{thm}[the chain without boundary fields]\label{thm:free}
+Let $N\ge2$ and let $U_F'$ be the Floquet operator \eqref{eq:model} with $J=g=h=\pi/4$ and $b_1=b_N=0$. Its matrix has the order $L(2N)$, and its recurrence period is $2L(2N)$ if $3$ divides $N$ and $L(2N)$ otherwise.
+\end{thm}
+\begin{proof}
+By the rule at the head of this section the matrix is $M'=\begin{pmatrix}B'&1\\1&0\end{pmatrix}$ with $B'=A+D$, where $D_{jj}=1$ for $1<j<N$ and $D_{11}=D_{NN}=0$.
+
+\emph{Order.} On the ring of $2N$ sites let $\rho$ be the reflection $j\mapsto 2N+1-j$, which fixes no site. A vector $x$ with $\rho x=x$ is given by its entries at the sites $1,\dots,N$, and at these sites $(1+u+u^{-1})x$ is $B'$ applied to them: on the ring the neighbours of the site $1$ are the sites $2$ and $2N$, and the site $2N$ is the mirror image of the site $1$, so that the entry of $x$ there is $x_1$ and cancels the term $x_1$ of the site itself; in the same way the site $N+1$ is the mirror image of the site $N$.
+The reflection reverses the direction of the ring, $\rho(ux)=u^{-1}\rho(x)$, so it commutes with the multiplication by $1+u+u^{-1}$. Hence $M_{2N}$ maps the vectors $(x|z)$ with $\rho x=x$ and $\rho z=z$ to vectors of the same kind, and $M'$ is its restriction to them.
+In $R_{2N}$ the reflection is $x(u)\mapsto u\,x(u^{-1})$. Let $\F[s]$ be the subring generated by $s=u+u^{-1}$; it has the basis $1$ and $u^j+u^{-j}$ for $0<j<N$. The products $(1+u)p$ with $p$ in $\F[s]$ are invariant under $\rho$, and multiplication by $1+u$ is injective on $\F[s]$, because the annihilator of $1+u$ is spanned by $\Omega$, which contains the monomial $u^N$ and is not in $\F[s]$.
+By their number these products are all the invariant vectors. Since the entries of $M_{2N}$ lie in $\F[s]$, a power $M'^{\,n}$ is the identity exactly when $M_{2N}^{\,n}$ is. So the order of $M'$ is $L(2N)$.
+
+\emph{Fixed vectors.} A vector is fixed by $M'$ when $z=x$ and $B'x=0$, that is $x_2=0$, $x_{j+1}=x_j+x_{j-1}$ for $1<j<N$, and $x_{N-1}=0$. The solutions of the first two conditions are the multiples of $(1,0,1,1,0,1,\dots)$, with $x_j=1$ exactly when $j\not\equiv2\pmod 3$, and the last condition holds for it exactly when $3\mid N$.
+For $3\mid N$ let $\mathsf q'=(x|x)$ be this vector and $Q'$ the product of $Y_j$ over the sites $j\not\equiv2\pmod 3$.
+
+\emph{Signs.} If $3\nmid N$ the matrix $M'$ has no fixed vector other than zero, as just shown. The vector of the string $R$ of Lemma~\ref{lem:residue} is fixed by $M'$, so $R$ is a multiple of the identity and the period is $L(2N)$.
+Let $N=3\kappa$ and $S'=1+M'+\dots+M'^{\,L-1}$ with $L=L(2N)$. This is the restriction of the sum $S$ of Lemma~\ref{lem:ringS} for $C=2N$, whose image is fixed by $M_{2N}$; so the image of $S'$ lies in the span of $\mathsf q'$.
+It is not zero. In the factor with $d=3$ of the proof of Lemma~\ref{lem:ringS} the matrix $M_{2N}$ reduces modulo $\delta$ to $\bigl(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}\bigr)$, and $1+u$ reduces to $1+\zeta\ne0$, where $\zeta$ is the class of $u$. For the invariant vector $(1+u\,|\,0)$ the formula for $S$ in that proof therefore gives a unit times $\delta^{2^w-1}\bar K\binom{0}{1+\zeta}\ne0$.
+As in the proof of Lemma~\ref{lem:S}, $S'a=\langle a,\mathsf q'\rangle\,\mathsf q'$ for all $a$.
+The count of Lemma~\ref{lem:sign} gives $U_F'Q'U_F'^{-1}=Q'$: the terms of $H$ that anticommute with $Q'$ are the $2\kappa$ site terms on its support and the $2\kappa$ bonds that contain a site $j\equiv2\pmod 3$, so that the factor is $(-i)^{4\kappa}=1$, and the product of these terms is the identity.
+The argument of the proof of Theorem~\ref{thm:B}(ii) now shows that $R$ is a multiple of $Q'$. So the period is $2L(2N)$.
+\end{proof}
+
+For $N=2,\dots,10$ the periods of this chain are $6, 24, 12, 30, 48, 18, 24, 168, 60$.
+
+\section{The phase at the recurrence}\label{sec:phase}
+
+Let $\omega=e^{i\pi/4}$. Every factor of $U_F$ and of $U_C$ has the form $\exp(-i\frac{\pi}{4}p)$ with a Pauli string $p$, and
+\begin{equation}
+\exp\Bigl(-i\frac{\pi}{4}p\Bigr)=\omega\,G_p,\qquad G_p=\tfrac12\bigl((1-i)-(1+i)p\bigr).
+\label{eq:GP}
+\end{equation}
+The matrix $G_p$ has its entries in the ring $\mathbb{Z}[i,\frac12]$, and its eigenvalues are $-i$ on the eigenspace $p=1$ and $1$ on the eigenspace $p=-1$.
+One step of the chain \eqref{eq:model} has $3N+1$ such factors: $N$ kicks, $N-1$ bonds and $N+2$ fields, because the field at each end is $\pi/2$. One step of the ring \eqref{eq:ring} has $3C$. So
+\begin{equation}
+U_F=\omega^{3N+1}\,V_F,\qquad U_C=\omega^{3C}\,V_C ,
+\label{eq:VF}
+\end{equation}
+where $V_F$ and $V_C$ are unitary matrices with entries in $\mathbb{Z}[i,\frac12]$.
+
+\begin{lem}[the phase from a trace]\label{lem:phase}
+Let $V$ be a unitary matrix with entries in $\mathbb{Z}[i,\frac12]$, and let $V^{m}=c$ for an integer $m\ge1$ and a number $c$. Then $c$ is a fourth root of unity.
+Write $w^{*}$ for the complex conjugate of a number $w$. If $m$ is even, then $c\operatorname{tr}V=\operatorname{tr}V$ when $4$ divides $m$, and $c\operatorname{tr}V=(\operatorname{tr}V)^{*}$ otherwise.
+If $m$ is odd, then $c\operatorname{tr}V^{2}=\operatorname{tr}V$ when $m\equiv3\pmod 4$, and $c\operatorname{tr}V^{2}=(\operatorname{tr}V)^{*}$ when $m\equiv1\pmod 4$.
+\end{lem}
+\begin{proof}
+The number $c$ is an entry of $V^{m}$, so $c=a/2^k$ with $a$ in $\mathbb{Z}[i]$ and $|a|^2=4^k$. By unique factorisation in $\mathbb{Z}[i]$ the number $a$ is a unit times $(1+i)^{2k}=(2i)^k$, so $c$ is a fourth root of unity.
+Then $V^{4m}=1$, and the eigenvalues $\lambda_j$ of $V$ are roots of unity of order dividing $4m$. For $n$ prime to $4m$ let $\sigma_n$ be the automorphism of the field of the $4m$-th roots of unity that raises each of them to the power $n$. It sends $\operatorname{tr}V=\sum_j\lambda_j$ to $\sum_j\lambda_j^n=\operatorname{tr}V^n$.
+The entries of $V$ lie in $\mathbb{Z}[i,\frac12]$, so $\operatorname{tr}V=a'+b'i$ with rational $a'$ and $b'$; and $i$ is one of the $4m$-th roots of unity, so $\sigma_n(\operatorname{tr}V)=a'+b'i^n$.
+For even $m$ take $n=m+1$, which is prime to $4m$: then $V^{n}=cV$ and $i^n=(-1)^{m/2}i$. For odd $m$ take $n=m+2$, which is prime to $4m$: then $V^n=cV^2$, and $i^n$ is $i$ for $m\equiv3$ and $-i$ for $m\equiv1\pmod4$.
+\end{proof}
+
+\begin{thm}[the phase on the chain]\label{thm:phase}
+For $N\ge2$,
+\begin{equation}
+U_F^{\Trec(N)}=(-1)^{\epsilon_N}\,\omega^{(3N+1)\Trec(N)},\qquad \epsilon_N=1\ \text{if } 6\mid N,\quad \epsilon_N=0\ \text{otherwise}.
+\label{eq:phase}
+\end{equation}
+This phase is $1$ if $4$ divides $\Trec(N)$, that is, if $N$ is odd or $3$ divides $N+1$. Otherwise $\Trec(N)/2$ is odd and the phase is $\bigl(\tfrac{3}{N+1}\bigr)\,(-i)^{\Trec(N)/2}$, which is $i$ or $-i$; here $\bigl(\tfrac{3}{N+1}\bigr)$ is the Jacobi symbol, equal to $1$ if $N+1\equiv\pm1\pmod{12}$ and to $-1$ if $N+1\equiv\pm5\pmod{12}$.
+\end{thm}
+\begin{proof}
+In the basis of the operators $Z_j$ the diagonal entries of $G_{Y_j}$ are $(1-i)/2$, and the other factors of $V_F$ are diagonal. So $\operatorname{tr}V_F$ is $((1-i)/2)^N$ times the sum, over $z\in\{1,-1\}^N$, of the product of the eigenvalues of the diagonal factors: a factor $-i$ for every bond with $z_jz_{j+1}=1$ and for every field gate on a site with $z_j=1$.
+With $S=\begin{pmatrix}-i&1\\1&-i\end{pmatrix}$, $D=\begin{pmatrix}-i&0\\0&1\end{pmatrix}$ and $\mathsf t=\frac{1-i}{2}SD$ this is
+\begin{equation}
+\operatorname{tr}V_F=\Bigl(\frac{1-i}{2}\Bigr)^{2}\,(1,1)\,D^2\,\mathsf t^{\,N-2}\,S\,D^2\begin{pmatrix}1\\1\end{pmatrix}.
+\label{eq:trV}
+\end{equation}
+The matrix $\mathsf t$ has the trace $-1$ and the determinant $1$, so $\mathsf t^2+\mathsf t+1=0$ and $\mathsf t^3=1$. Hence $\operatorname{tr}V_F$ depends on $N$ modulo $3$ only, and \eqref{eq:trV} at $N=2,3,4$ gives
+\begin{equation}
+\operatorname{tr}V_F=-1+i,\quad -i,\quad 1\qquad\text{for } N\equiv 2,\ 0,\ 1 \pmod 3 .
+\label{eq:trvalues}
+\end{equation}
+In particular the trace is not zero. Let $T=\Trec(N)$ and $V_F^{T}=c$.
+By Theorems~\ref{thm:A} and \ref{thm:B}, if $3\mid N+1$ then $T=2P(N)$ with $e=v+2\ge2$, so $8\mid T$; if $N$ is odd and $3\nmid N+1$ then $T=P(N)$ with $e\ge2$ (for $q=1$ because $N+1=2^v\ge4$), so $4\mid T$; if $N$ is even and $3\nmid N+1$ then $v=0$ and $e=1$, the numbers $o(d)$ are odd by Remark~\ref{rem:o}, and $T=P(N)\equiv2\pmod4$.
+In the first two cases Lemma~\ref{lem:phase} gives $c=1$, and $\omega^{(3N+1)T}=1$, because $8\mid T$ in the first case and $3N+1$ is even in the second.
+In the third case the lemma gives $c=(\operatorname{tr}V_F)^{*}/\operatorname{tr}V_F$, which by \eqref{eq:trvalues} is $-1$ for $3\mid N$ and $1$ for $N\equiv1\pmod 3$; this is $(-1)^{\epsilon_N}$, and it is $-\bigl(\tfrac{N+1}{3}\bigr)$ in terms of the Legendre symbol.
+Further $\omega^{(3N+1)T}=i^{(3N+1)T/2}=(-1)^{N/2}\,i^{T/2}$, because $N$ is even and $T/2$ is odd. By the law of quadratic reciprocity $\bigl(\tfrac{3}{N+1}\bigr)=(-1)^{N/2}\bigl(\tfrac{N+1}{3}\bigr)$, so the phase is $-\bigl(\tfrac{3}{N+1}\bigr)i^{T/2}=\bigl(\tfrac{3}{N+1}\bigr)(-i)^{T/2}$.
+\end{proof}
+
+So the least $n$ with $U_F^n=1$ is $\Trec(N)$ if $N$ is odd or $3$ divides $N+1$, and $4\Trec(N)$ otherwise.
+For $N=2,\dots,10$ the phases are $1,1,i,1,i,1,1,1,i$; the value at $N=4$ is that of Ref.~\cite{AVG}. For $N\le128$ the phase is $1$ at $85$ sizes, $i$ at $28$ and $-i$ at $14$, the first of these being $N=16$.
+
+\begin{rem}\label{rem:eps}
+For a Clifford unitary $U$ on $N$ qubits, $|\operatorname{tr}U|^2$ is the sum of the signs $s(p)$ over the Pauli strings $p$, taken modulo phases, with $UpU^{-1}=s(p)\,p$; this follows from $\sum_p p\,B\,p^{-1}=2^N\operatorname{tr}B$ for $B=U^{-1}$.
+For $3\mid N+1$ these strings are the identity and $Q$ (Lemma~\ref{lem:fix}), so $|\operatorname{tr}U_F|^2=1+\varepsilon$ in the notation of Theorem~\ref{thm:B}, and \eqref{eq:trvalues} gives $\varepsilon=+1$. This is a second derivation of Theorem~\ref{thm:B}(iii).
+\end{rem}
+
+\begin{thm}[the phase on the ring]\label{thm:phasering}
+For $C\ge3$, $U_C^{L(C)}=\omega^{3C\,L(C)}$.
+\end{thm}
+\begin{proof}
+The trace of $V_C$ is the same sum with periodic boundary conditions: $\operatorname{tr}V_C=\operatorname{tr}\mathsf t^{\,C}$, which is $2$ if $3\mid C$ and $-1$ otherwise. It is real and not zero. Let $L=L(C)$ and $V_C^{L}=c$ (Theorem~\ref{thm:D}). If $L$ is even, Lemma~\ref{lem:phase} gives $c=1$.
+By \eqref{eq:C}, $L$ is odd exactly when $C$ is odd and prime to $3$, and then the lemma gives $c\operatorname{tr}V_C^2=\operatorname{tr}V_C=-1$.
+The trace of $V_C^2$ is a sum over two rows of spins $z,z'\in\{1,-1\}^C$ with weights between neighbouring sites. Its transfer matrix, indexed by the pairs $(z_j,z_j')$ in the order $(1,1)$, $(1,-1)$, $(-1,1)$, $(-1,-1)$, is
+\begin{equation}
+\mathsf t_2=\frac12\begin{pmatrix}-i&-i&-i&-i\\1&-1&1&-1\\1&1&-1&-1\\i&-i&-i&i\end{pmatrix},
+\label{eq:t2}
+\end{equation}
+whose characteristic polynomial is $(\lambda+1)^2(\lambda^2-\lambda+1)$. So $\operatorname{tr}V_C^2=\operatorname{tr}\mathsf t_2^{\,C}=2(-1)^C+2\cos(\pi C/3)$, which is $-1$ for odd $C$ prime to $3$. Hence $c=1$ in every case.
+\end{proof}
+
+\section{Checks by exact computation}\label{sec:checks}
+
+All checks use exact arithmetic over $\F$ and Pauli tableaux with exact phases; dense unitaries serve as reference at small sizes. The scripts and their outputs are in the archive named in the data availability statement. For the principal computations the expected outcome was written down and dated before the run; these predictions are in the same archive, with a list of the checks that were made without one.
+The derivations and the scripts were produced with an AI model under the direction of the author; this is described in the AI disclosure statement in the Acknowledgments.
+The general Lemmas~\ref{lem:order}, \ref{lem:residue}, \ref{lem:twist}, \ref{lem:local} and \ref{lem:vanish} have no check of their own.
+For the chain \eqref{eq:model} and the ring \eqref{eq:ring} every other lemma, theorem, corollary and remark was checked, at every $N$ from $2$ to $128$ and at every $C$ from $3$ to $130$ unless a smaller range is named here.
+The smaller ranges are these: Theorem~\ref{thm:B} for general unitaries with the matrix $M$, on products $pU_F$ with random Pauli strings $p$ for $N\le40$; Corollary~\ref{cor:rev} at every site for $N\le40$ and at the sites $1$, $2$, $3$ for $N\le128$; Lemma~\ref{lem:localorders} for $d\le33$ and small $w$; Corollary~\ref{cor:chainring} for $N\le64$; the matrix identity of Remark~\ref{rem:weak} and the rule for the matrix at the head of Sec.~\ref{sec:other} for $N\le12$; Lemma~\ref{lem:phase} on dense matrices for $N\le8$ and $C\le8$.
+For Theorem~\ref{thm:free} the order was checked for $N\le65$ and the period with the signs for $N\le64$.
+For Theorems~\ref{thm:phase} and \ref{thm:phasering} the traces and the residues of the periods that their proofs use were computed in exact arithmetic at every size, and the phases themselves from dense state vectors for $N\le21$, $N=23$ and $C\le16$, and from the full matrices of one step in exact integer arithmetic for $N\le6$ and $C\le7$. The phases of the chain were also computed at $54$ sizes up to $N=64$ by a program of a second AI agent, which evaluates the scalar through exact sums of Gauss type. That agent worked from the sixth draft, in which the phase was an open question, and found the rule of Theorem~\ref{thm:phase} from these values; see the AI disclosure statement.
+Corollary~\ref{cor:general} was checked for the circuit of Ref.~\cite{VK}; for the example of Ref.~\cite{PNB} the conjugacy and the order of its matrix were checked.
+The orders $P(N)$ for $N\le41$ and $L(C)$ for $C\le130$ were recomputed by a second implementation, and Tables~\ref{tab:chain} and \ref{tab:ring} were written from the stored results by a script.
+The dated prediction for Theorem~\ref{thm:G}(d) was not met at $C$ divisible by $4$; the proof above uses the corrected argument.
+The findings of the five audits, of two reviews and of the report of the second AI agent were recomputed before the text was changed.
+The supplementary material lists the checks statement by statement, with the names of the scripts.
+The statements quoted from the references were checked against the text of their PDF files by scripts; for Ref.~\cite{VK} the arXiv version~1 and the journal version were read, and for Refs.~\cite{SVW,GUWZ,G} the arXiv versions.
+The text layer of the PDF of Ref.~\cite{Sutner} lacks some of its symbols, so its formulas (6) and (7) were also read on the page images. The same was done for Figure~1 of Ref.~\cite{Zaidenberg} and for Corollary~4.7 of Ref.~\cite{BR}, whose PDF is a scan. The file of Ref.~\cite{MOW} is a scan as well, and the formula quoted from its Sec.~4E was read on the page image; for Ref.~\cite{Raussendorf} the arXiv version~2 was read. Reference~\cite{GuanHe} is known here through Ref.~\cite{VT} only.
+
+
+\section{Open questions}\label{sec:disc}
+
+\begin{enumerate}
+\item \emph{The numbers $o(d)$.} The formulas express every period through the orders $o(d)$. Remark~\ref{rem:o} gives a multiple of each of them, and each is computed in the field with $2^{2k}$ elements, $k$ as in that remark.
+We know no closed expression for $o(d)$, and no bound from below that would decide how fast the largest periods grow with the size. Remark~\ref{rem:weak} gives $\Trec(N)\ge2(N+1)$, because $\pi_n$ has the degree $n-1$ and the minimal polynomial of $\hat B$ has the degree $N$; equality holds at $N=4$ and at no other $N\le128$.
+To compute these orders, the depths of Ref.~\cite{Sutner}, other than by brute force is the open problem~7.2 of that reference.
+In the terms of Ref.~\cite{Zaidenberg} they are the orders of the coordinates of the points of the curve $x+x^{-1}+y+y^{-1}=1$ over the algebraic closure of $\F$.
+\item \emph{The phase for other fields.} Section~\ref{sec:phase} gives the phase at the recurrence for the chain \eqref{eq:model} and the ring \eqref{eq:ring}, and Sec.~\ref{sec:related} gives it for $g=0$. For the other fields of Sec.~\ref{sec:other}, and for a field reversed on one site, it has not been computed; Lemma~\ref{lem:phase} applies whenever the traces that it needs are not zero.
+\item \emph{Other automata.} For the dense class of the square lattice Ref.~\cite{SHG} reports that $\tau(m)/2^k$ is $2^p+2$ or $2^p-2$ when $m=j2^k$, with $p$ depending on $j$ alone, and leaves the explanation to the reader.
+Whether the local analysis of Sec.~\ref{sec:ring} explains this has not been tried.
+\item \emph{Other angles.} Away from the Clifford points the method of this paper does not apply.
+\end{enumerate}
+
+\section*{Data availability statement}
+The data that support the findings of this study are the scripts of all checks, their outputs, and the dated predictions written before the runs. They are openly available at Zenodo, \href{https://doi.org/10.5281/zenodo.24726489}{doi:10.5281/zenodo.24726489}, and the same files are kept in the repository \url{https://github.com/chh-simulations/kicked-ising-recurrence}. The checks are listed statement by statement in the supplementary material.
+Each check prints one line with the value found and the value expected.
+
+\section*{Acknowledgments}
+\paragraph{AI disclosure statement.}
+The derivations, the scripts, the checks and the text of this paper were produced with the AI model Claude (Anthropic) in sessions directed by the author, under a written protocol of the author.
+The sessions ran on the model Claude Fable 5.2; the audits were made by separate agents of the Opus class of the same provider.
+The protocol requires that every statement is gated by a kept script before it enters a document, that statements quoted from other papers are compared with the text of their PDF files by a script, that expected outcomes are written and dated before the runs, and that the proofs are audited by a separate AI agent that has not seen the work.
+Five such audits were made. The first three were of the first version of the proofs, of the first draft of this paper and of the corrections that followed. The fourth was of the seventh draft, where the subject was what had been written after the third audit. The fifth was of the ninth draft, where the subject was every change made after the seventh: the answers to the fourth audit and to a second review, and what is said of two sources that had then been read in full. The findings and the outcome of each are in the archive; the reports of the fourth and of the fifth name what they did not check. The corrections that answer the fifth audit were checked by scripts and have not been audited again.
+A second AI agent of the same provider was given the sixth draft, in which the phase at the recurrence was an open question, and was asked for suggestions. It proposed the statement of Theorem~\ref{thm:free} with numerical evidence, and it found the rule of Theorem~\ref{thm:phase} by computations of its own and gave it in the form with the Jacobi symbol. In the sessions the same rule had been found and proved, in another form, before the report of that agent arrived; the form of Theorem~\ref{thm:phase} with the Jacobi symbol is the one that agent gave. The proof of Theorem~\ref{thm:free} was written after its report.
+The reference list was compiled from the PDF files of the cited works, which the author supplied; a script compared each entry with the first page of its file, and journal data that a file does not print with the citations in the other files. Reference~\cite{GuanHe} was not available in full text and is cited as quoted in Ref.~\cite{VT}. References~\cite{MOW} and \cite{Raussendorf} were pointed out by the second agent; the author then supplied their files, and what is said of them here was compared with these files as for the other references.
+The problem was found in a survey of open topics that the author asked the model to make, and was selected by the author.
+The author takes full responsibility for the content.
+
+
+
+\begin{thebibliography}{99}
+\bibitem{AVG} A. Anand, D. Valluri, and S. Ghose, Cyclotomic structure and exact recurrences in Floquet many-body quantum dynamics, arXiv:2610.17137v1 (2026).
+\bibitem{SVW} D.-M.~Schlingemann, H.~Vogts, and R.~F.~Werner, On the structure of Clifford quantum cellular automata, J. Math. Phys. \textbf{49}, 112104 (2008); arXiv:0804.4447v1.
+\bibitem{GUWZ} J.~G\"utschow, S.~Uphoff, R.~F.~Werner, and Z.~Zimbor\'as, Time asymptotics and entanglement generation of Clifford quantum cellular automata, J. Math. Phys. \textbf{51}, 015203 (2010); arXiv:0906.3195v2.
+\bibitem{G} J.~G\"utschow, Entanglement generation of Clifford quantum cellular automata, Appl. Phys. B \textbf{98}, 623 (2010); arXiv:1001.1062v1.
+\bibitem{AVDG} A.~Anand, D.~Valluri, J.~Davis, and S.~Ghose, Quantum recurrences and the arithmetic of Floquet dynamics, Quantum \textbf{10}, 2074 (2026); arXiv:2508.09933v3.
+\bibitem{Sutner} K. Sutner, $\sigma$-automata and Chebyshev-polynomials, Theor. Comput. Sci. \textbf{230}, 49 (2000).
+\bibitem{SNBER} D. T. Stephen, H. Poulsen Nautrup, J. Bermejo-Vega, J. Eisert, and R. Raussendorf, Subsystem symmetries, quantum cellular automata, and computational phases of quantum matter, Quantum \textbf{3}, 142 (2019), arXiv:1806.08780.
+\bibitem{MOW} O.~Martin, A.~M.~Odlyzko, and S.~Wolfram, Algebraic properties of cellular automata, Commun. Math. Phys. \textbf{93}, 219 (1984).
+\bibitem{SHG} G. M. Sommers, D. A. Huse, and M. J. Gullans, Crystalline quantum circuits, PRX Quantum \textbf{4}, 030313 (2023), arXiv:2210.10808v3.
+\bibitem{VK} C. W. von Keyserlingk, T. Rakovszky, F. Pollmann, and S. L. Sondhi, Operator hydrodynamics, OTOCs, and entanglement growth in systems without conservation laws, arXiv:1705.08910v1 (2017); Phys. Rev. X \textbf{8}, 021013 (2018).
+\bibitem{VT} A. Vadali and A. Turner, Equality of cycle lengths in one- and two-dimensional $\sigma$ automata, arXiv:2502.10898v2 (2026).
+\bibitem{Zaidenberg} M.~Zaidenberg, Periodic harmonic functions on lattices and points count in positive characteristic, arXiv:0706.2228v2 (2007).
+\bibitem{Raussendorf} R.~Raussendorf, Quantum computation via translation-invariant operations on a chain of qubits, Phys. Rev. A \textbf{72}, 052301 (2005); arXiv:quant-ph/0505122v2.
+\bibitem{BR} R.~Barua and S.~Ramakrishnan, $\sigma$-game, $\sigma^+$-game and two-dimensional additive cellular automata, Theor. Comput. Sci. \textbf{154}, 349 (1996).
+\bibitem{Sutner2} K.~Sutner, Decomposition of additive cellular automata, Complex Systems \textbf{13}, 245 (2001).
+\bibitem{HMP} M.~Hunziker, A.~Machiavelo, and J.~Park, Chebyshev polynomials over finite fields and reversibility of $\sigma$-automata on square grids, Theor. Comput. Sci. \textbf{320}, 465 (2004).
+\bibitem{PNB} H.~Poulsen Nautrup and H.~J.~Briegel, Measurement-based quantum computation from Clifford quantum cellular automata, arXiv:2312.13185v2 (2024).
+\bibitem{GuanHe} P.-H. Guan and Y. He, Exact results for deterministic cellular automata with additive rules, J. Stat. Phys. \textbf{43}, 463 (1986).
+\bibitem{RCB} S. V. Romero, X. Chen, and Y. Ban, Kicked-Ising quantum battery, arXiv:2511.17835v2 (2026).
+\end{thebibliography}
+\end{document}

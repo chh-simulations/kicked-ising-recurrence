@@ -1,0 +1,94 @@
+changes_d4_to_d5.txt   written by patch_T3_paper_d5.py
+
+From draft 4 (md5 36ef6ee6975063a2a9e77eb567507644) to draft 5 (md5 f8c8ce7b3e5e871826fe7f66c0ce2a32) of the paper, article class.
+V: the venue, J. Phys. A, and what its publisher asks. L: the literature read on 1 December 2026 (seven papers).
+A: the abstract. O: other changes of the session.  22 changes.
+
+1. V (header of the file)
+   old: % T3_paper.tex   draft 4, 1 December 2026 \n % Made by patch_T3_paper_d4.py from draft 3; the chain is build_T3_paper.py (draft 0), then the patches d1, d2, d3, d4. \n % Not to be edited by hand: later changes go into a new patch script. \n % Class: plain article for the draft. The class of the journal (quantumarticle) is to be applied \n % when the package for submission is made; it was not installed where this draft was compiled.
+   new: % T3_paper.tex   draft 5, 1 December 2026, prepared for J. Phys. A: Math. Theor. \n % Made by patch_T3_paper_d5.py from draft 4; the chain is build_T3_paper.py (draft 0), then the patches d1 to d5. \n % Not to be edited by hand: later changes go into a new patch script. \n % Class: plain article. IOP Publishing accepts any common LaTeX class; its class iopjournal is optional. \n % The version in the class of the journal Quantum is not kept from this draft on.
+
+2. V (the draft number on the title page)
+   old: \date{Draft 4, 1 December 2026}
+   new: \date{Draft 5, 1 December 2026}
+
+3. A (abstract: the source paper)
+   old: Anand, Valluri and Ghose computed the least such power, the recurrence period, for an open chain of $2$ to $10$ qubits; the nine values, from $8$ to $62$, are not monotonic in the number of qubits, and no formula was given.
+   new: Anand, Valluri and Ghose computed the least such power, the recurrence period, for an open chain of $2$ to $10$ qubits, and gave no formula.
+
+4. A (abstract: the chain)
+   old: doubled by the signs exactly when $3$ divides $N+1$. At every $N$ it is twice the weak period of the automaton. The order $P(N)$ is obtained from the factorisation of $N+1$ and from the multiplicative orders of the roots of explicit quadratic equations over finite fields. \n For $N+1$ a power of two the period is $3(N+1)$.
+   new: doubled by the signs exactly when $3$ divides $N+1$. At every $N$ it is twice the weak period of the automaton, and it is $3(N+1)$ when $N+1$ is a power of two.
+
+5. A (abstract: the ring)
+   old: The order of its matrix is the period of the $\sigma^+$-automaton on a cycle, for which Sutner stated a formula without proof. \n We prove a formula for every circumference, which differs from the stated one when the circumference is a power of two; we prove that the signs do not double the period, and that it coincides with the recurrence time of Sommers, Huse and Gullans for this automaton.
+   new: We prove a formula for the order of its matrix at every circumference; it agrees with a formula that Sutner stated without proof for the $\sigma^+$-automaton on a cycle, except at powers of two. \n We prove that the signs do not double the period, and that it coincides with the recurrence time of Sommers, Huse and Gullans for this automaton.
+
+6. L (introduction, scope: the partners)
+   old: they correspond to the depths of Ref.~\cite{Sutner}, where their computation other than by brute force is posed as an open problem.
+   new: they correspond to the depths of Ref.~\cite{Sutner}, where their computation other than by brute force is posed as an open problem, and to the partners of Ref.~\cite{Zaidenberg} (Sec.~\ref{sec:related}).
+
+7. L (relation to earlier work: Barua and Ramakrishnan, now read)
+   old: For the weak period at these sizes it cites a conjecture of its author from 1988 and a first proof by Barua and Ramakrishnan in 1996.
+   new: For the weak period at these sizes it cites a conjecture of its author from 1988 and a first proof by Barua and Ramakrishnan~\cite{BR}. Corollary~4.7 of Ref.~\cite{BR} states that for $m=2^k-1$ the least $n\ge m$ for which the kernel of the $\sigma^+$-automaton on the $m\times n$ grid has the dimension $m$ is $n=m+(m+1)/2$; then $n+1=3\cdot2^{k-1}$.
+
+8. L (relation to earlier work: the numbers o(d) are least common multiples of partners; the first-order rules; the open mark narrowed)
+   old: \tocheck{The literature on $\sigma$-automata after Ref.~\cite{Sutner} has not been read for this draft. Found by title only, in a search of 1 December 2026: M.~Hunziker, A.~Machiavelo and J.~Park, Chebyshev polynomials over finite fields and reversibility of $\sigma$-automata on square grids, Theor. Comput. Sci. 320, 465 (2004); the survey arXiv:0706.2228 on periodic harmonic functions on lattices in positive characteristic; and, for Clifford automata on rings of size $2^k$, H.~Poulsen Nautrup and H.~J.~Briegel, arXiv:2312.13185. They are to be examined for statements on the periods before submission.}
+   new: \paragraph{The numbers $o(d)$.} \n The equation that defines $o(d)$ is known from the study of harmonic functions on lattices over fields of characteristic two. \n In the survey of Zaidenberg~\cite{Zaidenberg} two odd numbers $m$ and $n$ are called partners if $\xi+\xi^{-1}=1+\eta+\eta^{-1}$ holds for a root of unity $\xi$ of exact order $m$ and a root of unity $\eta$ of exact order $n$. The relation is symmetric: the equation is $x+x^{-1}+y+y^{-1}=1$, which defines an elliptic curve. \n The partners form a graph on the odd numbers, introduced there after a suggestion of D.~Zagier, in which an edge is labelled by half the number of solutions. \n In these terms $o(d)$ is the least common multiple of the partners of $d$. \n The proof of Proposition~1.15 of Ref.~\cite{Zaidenberg}, a proposition credited there to Zagier, shows that partners have the same suborder $r$ of $2$, the least $r\ge1$ with $2^r\equiv\pm1$ modulo the number, so that each of them divides $2^{2r}-1$; this contains Remark~\ref{rem:o}. \n The figures of Ref.~\cite{Zaidenberg} show the graph for $r\le12$. For the $19$ odd numbers with $2\le r\le8$, from $5$ to $257$, the partners and the labels computed here are those of its Figure~1. For example $7$ and $9$ are partners of each other only, which gives $o(7)=9$ and $o(9)=7$, and $17$ has the partners $15$ and $17$, which gives $o(17)=255$. \n The subject of Ref.~\cite{Zaidenberg} is the existence of nonzero harmonic functions on tori; the periods of the recurrence are not treated there. \n  \n The first-order rules, in which one pattern alone determines the next, pose a different problem. For the rules $150$ and $90$ with fixed and with periodic boundary Sutner~\cite{Sutner2} determines the nilpotent and the regular part of the automaton and the order of the regular part; the rule for the order of a matrix used there is that of Lemma~\ref{lem:order}. \n \tocheck{Not read: M.~Hunziker, A.~Machiavelo and J.~Park, Chebyshev polynomials over finite fields and reversibility of $\sigma$-automata on square grids, Theor. Comput. Sci. 320, 465 (2004). As described in Ref.~\cite{Zaidenberg}, its results concern the existence of harmonic functions on square toric boards. To be read before submission.}
+
+9. L (the automaton on a ring: Poulsen Nautrup and Briegel, and the period of their fractal example)
+   old: None of these three papers gives a period on a ring of general size.
+   new: None of these three papers gives a period on a ring of general size. \n Poulsen Nautrup and Briegel~\cite{PNB} state that a fractal automaton on a ring of size $2^k$ returns to the identity after a number of steps of the order of the size (their Lemma~1). \n Their fractal example, $X_i\mapsto X_{i-1}Z_iX_{i+1}$ and $Z_i\mapsto X_{i-1}Y_iX_{i+1}$ (their Eq.~(3)), has the matrix $\mathsf c\,M_C\,\mathsf c^{-1}$ with $\mathsf c=\bigl(\begin{smallmatrix}1&1\\0&1\end{smallmatrix}\bigr)$. \n By Corollary~\ref{cor:general} every Clifford unitary on the ring that commutes with the translation and has these images up to signs has the recurrence period $L(C)$, at every $C\ge3$. This is $3C/2$ at $C=2^k$; at the other sizes it follows Table~\ref{tab:ring}, for instance $510$ at $C=15$ and $25165821$ at $C=47$.
+
+10. L (tools: the rule for the order)
+   old: The rule that gives the order of a matrix over $\F$ from its Jordan blocks is Theorem~2.3 of Ref.~\cite{VT}, which attributes the relation to Ref.~\cite{GuanHe}.
+   new: The rule that gives the order of a matrix over $\F$ from its minimal polynomial is used in Ref.~\cite{Sutner2}; in the language of Jordan blocks it is Theorem~2.3 of Ref.~\cite{VT}, which attributes the relation to Ref.~\cite{GuanHe}.
+
+11. L (after Lemma 6)
+   old: The same statement in the language of Jordan blocks is Theorem~2.3 of Ref.~\cite{VT}, where it is credited to Ref.~\cite{GuanHe}.
+   new: The same statement is used in Ref.~\cite{Sutner2} for the order of an additive automaton on a generalised eigenspace. In the language of Jordan blocks it is Theorem~2.3 of Ref.~\cite{VT}, where it is credited to Ref.~\cite{GuanHe}.
+
+12. L (Remark 1: the credit)
+   old: so it lies in the field with $2^k$ elements, and $\lambda$ lies in the field with $2^{2k}$ elements. \n \end{rem}
+   new: so it lies in the field with $2^k$ elements, and $\lambda$ lies in the field with $2^{2k}$ elements. \n The statement is contained in the proof of Proposition~1.15 of Ref.~\cite{Zaidenberg}, a proposition credited there to D.~Zagier (Sec.~\ref{sec:related}). \n \end{rem}
+
+13. V (checks: how the work was produced, as the policy of the publisher asks for the methods)
+   old: The general Lemmas~\ref{lem:order}, \ref{lem:residue}, \ref{lem:twist}, \ref{lem:local} and \ref{lem:vanish} have no check of their own.
+   new: The derivations and the scripts were produced with an AI model under the direction of the author; this is described in the AI disclosure statement in the Acknowledgments. \n The general Lemmas~\ref{lem:order}, \ref{lem:residue}, \ref{lem:twist}, \ref{lem:local} and \ref{lem:vanish} have no check of their own.
+
+14. L (the list of checks: the partners and the example of Poulsen Nautrup and Briegel)
+   old: the orders for the rule $\sigma$ (\texttt{facts3r} N0 to N5).
+   new: the orders for the rule $\sigma$ (\texttt{facts3r} N0 to N5). \n \item The numbers $o(d)$ as least common multiples of partners, and the suborders of the partners, for odd $d$ from $5$ to $129$; the partners and the labels for the suborders $2$ to $8$ against Figure~1 of Ref.~\cite{Zaidenberg}; the matrix of the example of Ref.~\cite{PNB} and its order for $C=3$ to $130$ (\texttt{facts3s} N1 to N4).
+
+15. L (the sentence on the quoted statements)
+   old: The statements quoted from Refs.~\cite{AVG,SNBER,SHG,VT,Sutner,RCB,VK,AVDG,SVW,GUWZ,G} were checked against the text of the PDFs (\texttt{facts3f}, \texttt{facts3i}, \texttt{facts3l}, \texttt{facts3p}, \texttt{facts3q}, \texttt{facts3r});
+   new: The statements quoted from Refs.~\cite{AVG,SNBER,SHG,VT,Sutner,RCB,VK,AVDG,SVW,GUWZ,G,Zaidenberg,Sutner2,BR,PNB} were checked against the text of the PDFs (\texttt{facts3f}, \texttt{facts3i}, \texttt{facts3l}, \texttt{facts3p}, \texttt{facts3q}, \texttt{facts3r}, \texttt{facts3s});
+
+16. L (page images)
+   old: so its formulas (6) and (7) were also read on the page images.
+   new: so its formulas (6) and (7) were also read on the page images. The same was done for Figure~1 of Ref.~\cite{Zaidenberg} and for Corollary~4.7 of Ref.~\cite{BR}, whose PDF is a scan.
+
+17. L (open questions: the curve)
+   old: To compute these orders, the depths of Ref.~\cite{Sutner}, other than by brute force is the open problem~7.2 of that reference.
+   new: To compute these orders, the depths of Ref.~\cite{Sutner}, other than by brute force is the open problem~7.2 of that reference. \n In the terms of Ref.~\cite{Zaidenberg} they are the orders of the coordinates of the points of the curve $x+x^{-1}+y+y^{-1}=1$ over the algebraic closure of $\F$.
+
+18. V (data availability statement)
+   old: \section*{Data and code} \n The scripts of all checks, their outputs, and the dated predictions written before the runs are in the archive \tocheck{repository and DOI, to be assigned at deposit}.
+   new: \section*{Data availability statement} \n The data that support the findings of this study are the scripts of all checks, their outputs, and the dated predictions written before the runs. They are openly available in the archive \tocheck{repository and DOI, to be assigned at deposit}.
+
+19. V (the AI disclosure statement stands in the Acknowledgments)
+   old: \section*{Author contribution and use of AI tools} \n \tocheck{Draft of the statement. To be completed and confirmed by the author.} \n The derivations, the scripts, the checks and the text of this paper were produced with the AI model Claude (Anthropic) in sessions directed by the author, under a written protocol of the author.
+   new: \section*{Acknowledgments} \n \paragraph{AI disclosure statement.} \n \tocheck{Draft of the statement. To be completed and confirmed by the author. The policy of IOP Publishing asks that it names the tool, says how it was used, and says how far the author verified its outputs.} \n The derivations, the scripts, the checks and the text of this paper were produced with the AI model Claude (Anthropic) in sessions directed by the author, under a written protocol of the author. \n \tocheck{Model versions, to be confirmed by the author: the sessions of 1 December 2026 ran on Claude Fable 5.2; the audits were made by agents of the Opus class of the same provider.}
+
+20. V, O (what is not audited; the references are to be verified by the author)
+   old: \tocheck{The corrections made after the third audit, and the revision that followed the reading of Ref.~\cite{Sutner} (draft~4), have not been audited.}
+   new: \tocheck{The corrections made after the third audit, and the revisions that followed the reading of Ref.~\cite{Sutner} and of the later literature (drafts~4 and 5), have not been audited.} \n \tocheck{The reference list was compiled by the model from the PDF files supplied by the author. The policy of IOP Publishing does not allow such tools to generate reference lists and asks the authors to verify every cited source: each entry is to be checked by the author against its source.}
+
+21. V (other acknowledgments)
+   old: \section*{Acknowledgments} \n \tocheck{To be written by the author.}
+   new: \paragraph{Other acknowledgments.} \n \tocheck{To be written by the author.}
+
+22. L (the bibliography: four entries)
+   old: \bibitem{G} J.~G\"utschow, Entanglement generation of Clifford quantum cellular automata, Appl. Phys. B \textbf{98}, 623 (2010); arXiv:1001.1062v1.
+   new: \bibitem{G} J.~G\"utschow, Entanglement generation of Clifford quantum cellular automata, Appl. Phys. B \textbf{98}, 623 (2010); arXiv:1001.1062v1. \n \bibitem{Zaidenberg} M.~Zaidenberg, Periodic harmonic functions on lattices and points count in positive characteristic, arXiv:0706.2228v2 (2007). \n \bibitem{Sutner2} K.~Sutner, Decomposition of additive cellular automata, Complex Systems \textbf{13}, 245 (2001). \n \bibitem{BR} R.~Barua and S.~Ramakrishnan, $\sigma$-game, $\sigma^+$-game and two-dimensional additive cellular automata, Theor. Comput. Sci. \textbf{154}, 349 (1996). \n \bibitem{PNB} H.~Poulsen Nautrup and H.~J.~Briegel, Measurement-based quantum computation from Clifford quantum cellular automata, arXiv:2312.13185v2 (2024).
+

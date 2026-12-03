@@ -1,0 +1,36 @@
+chain default N=2..9:
+  N=2 T_rec=8
+  N=3 T_rec=12
+  N=4 T_rec=10
+  N=5 T_rec=48
+  N=6 T_rec=18
+  N=7 T_rec=24
+  N=8 T_rec=56
+  N=9 T_rec=60
+G(a) g=0 and g=pi/2; G(b) g=3pi/4; G(c) g=b=0:
+  N=2 g=0:6 g=pi/2:6 g=3pi/4:8 g=b=0:8 (2(N+1)=6, 4N=8); U^(2N) ∝ Y..Y: True
+  N=3 g=0:8 g=pi/2:8 g=3pi/4:12 g=b=0:12 (2(N+1)=8, 4N=12); U^(2N) ∝ Y..Y: True
+  N=4 g=0:10 g=pi/2:10 g=3pi/4:10 g=b=0:16 (2(N+1)=10, 4N=16); U^(2N) ∝ Y..Y: True
+  N=5 g=0:12 g=pi/2:12 g=3pi/4:48 g=b=0:20 (2(N+1)=12, 4N=20); U^(2N) ∝ Y..Y: True
+  N=6 g=0:14 g=pi/2:14 g=3pi/4:18 g=b=0:24 (2(N+1)=14, 4N=24); U^(2N) ∝ Y..Y: True
+  N=7 g=0:16 g=pi/2:16 g=3pi/4:24 g=b=0:28 (2(N+1)=16, 4N=28); U^(2N) ∝ Y..Y: True
+  N=8 g=0:18 g=pi/2:18 g=3pi/4:56 g=b=0:32 (2(N+1)=18, 4N=32); U^(2N) ∝ Y..Y: True
+  N=9 g=0:20 g=pi/2:20 g=3pi/4:60 g=b=0:36 (2(N+1)=20, 4N=36); U^(2N) ∝ Y..Y: True
+Cor 2: reversed g on site s (s=1..N), reversed b1:
+  N=2 rev g at s=1..N: [4, 4]; rev b1: 4
+  N=3 rev g at s=1..N: [12, 12, 12]; rev b1: 12
+  N=4 rev g at s=1..N: [10, 10, 10, 10]; rev b1: 10
+  N=5 rev g at s=1..N: [24, 24, 48, 24, 24]; rev b1: 24
+  N=6 rev g at s=1..N: [18, 18, 18, 18, 18, 18]; rev b1: 18
+  N=7 rev g at s=1..N: [24, 24, 24, 24, 24, 24, 24]; rev b1: 24
+  N=8 rev g at s=1..N: [28, 28, 56, 28, 28, 56, 28, 28]; rev b1: 28
+  N=9 rev g at s=1..N: [60, 60, 60, 60, 60, 60, 60, 60, 60]; rev b1: 60
+ring default (Thm D), one reversed field (Thm E), no field (G(d)):
+  C=3 ring:6 reversed:12 nofield:12  (0.0s)
+  C=4 ring:6 reversed:6 nofield:4  (0.0s)
+  C=5 ring:15 reversed:15 nofield:20  (0.0s)
+  C=6 ring:12 reversed:24 nofield:6  (0.0s)
+  C=7 ring:9 reversed:9 nofield:28  (0.0s)
+  C=8 ring:12 reversed:12 nofield:8  (0.1s)
+  C=9 ring:42 reversed:84 nofield:36  (3.1s)
+  C=10 ring:30 reversed:30 nofield:10  (10.2s)

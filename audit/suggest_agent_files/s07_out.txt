@@ -1,0 +1,58 @@
+== orders of the matrix by class (g mod 2, m1 mod 2, mN mod 2)
+N=2: g odd: [ends even,even]=4 (P(N)=4)  [odd,odd]=6 (L(2N)=6)  [even,odd]=5 (L(2N+1)=15) | g even: [odd,odd]=4 [even,even]=6 [mixed]=5   checks=(True, True, True, False, False, True)
+N=3: g odd: [ends even,even]=12 (P(N)=12)  [odd,odd]=12 (L(2N)=12)  [even,odd]=9 (L(2N+1)=9) | g even: [odd,odd]=6 [even,even]=8 [mixed]=7   checks=(True, True, True, False, False, True)
+N=4: g odd: [ends even,even]=10 (P(N)=10)  [odd,odd]=12 (L(2N)=12)  [even,odd]=14 (L(2N+1)=42) | g even: [odd,odd]=8 [even,even]=10 [mixed]=9   checks=(True, True, True, False, False, True)
+N=5: g odd: [ends even,even]=24 (P(N)=24)  [odd,odd]=30 (L(2N)=30)  [even,odd]=31 (L(2N+1)=93) | g even: [odd,odd]=10 [even,even]=12 [mixed]=11   checks=(True, True, True, False, False, True)
+N=6: g odd: [ends even,even]=18 (P(N)=18)  [odd,odd]=24 (L(2N)=24)  [even,odd]=63 (L(2N+1)=63) | g even: [odd,odd]=12 [even,even]=14 [mixed]=13   checks=(True, True, True, False, False, True)
+N=7: g odd: [ends even,even]=24 (P(N)=24)  [odd,odd]=18 (L(2N)=18)  [even,odd]=170 (L(2N+1)=510) | g even: [odd,odd]=14 [even,even]=16 [mixed]=15   checks=(True, True, True, False, False, True)
+N=8: g odd: [ends even,even]=28 (P(N)=28)  [odd,odd]=24 (L(2N)=24)  [even,odd]=255 (L(2N+1)=255) | g even: [odd,odd]=16 [even,even]=18 [mixed]=17   checks=(True, True, True, False, False, True)
+N=9: g odd: [ends even,even]=60 (P(N)=60)  [odd,odd]=84 (L(2N)=84)  [even,odd]=513 (L(2N+1)=513) | g even: [odd,odd]=18 [even,even]=20 [mixed]=19   checks=(True, True, True, False, False, True)
+N=10: g odd: [ends even,even]=62 (P(N)=62)  [odd,odd]=60 (L(2N)=60)  [even,odd]=1170 (L(2N+1)=1170) | g even: [odd,odd]=20 [even,even]=22 [mixed]=21   checks=(True, True, True, False, False, True)
+N=11: g odd: [ends even,even]=48 (P(N)=48)  [odd,odd]=186 (L(2N)=186)  [even,odd]=2047 (L(2N+1)=6141) | g even: [odd,odd]=22 [even,even]=24 [mixed]=23   checks=(True, True, True, False, False, True)
+N=12: g odd: [ends even,even]=126 (P(N)=126)  [odd,odd]=48 (L(2N)=48)  [even,odd]=1025 (L(2N+1)=3075) | g even: [odd,odd]=24 [even,even]=26 [mixed]=25   checks=(True, True, True, False, False, True)
+N=13: g odd: [ends even,even]=36 (P(N)=36)  [odd,odd]=126 (L(2N)=126)  [even,odd]=1022 (L(2N+1)=3066) | g even: [odd,odd]=26 [even,even]=28 [mixed]=27   checks=(True, True, True, False, False, True)
+N=14: g odd: [ends even,even]=340 (P(N)=340)  [odd,odd]=36 (L(2N)=36)  [even,odd]=3277 (L(2N+1)=9831) | g even: [odd,odd]=28 [even,even]=30 [mixed]=29   checks=(True, True, True, False, False, True)
+N=15: g odd: [ends even,even]=48 (P(N)=48)  [odd,odd]=1020 (L(2N)=1020)  [even,odd]=341 (L(2N+1)=1023) | g even: [odd,odd]=30 [even,even]=32 [mixed]=31   checks=(True, True, True, False, False, True)
+N=16: g odd: [ends even,even]=510 (P(N)=510)  [odd,odd]=48 (L(2N)=48)  [even,odd]=2046 (L(2N+1)=2046) | g even: [odd,odd]=32 [even,even]=34 [mixed]=33   checks=(True, True, True, False, False, True)
+all order relations hold: False
+== doubling by the signs: list of N with T = 2P, for each (g, m1, mN) mod 4
+g=0 m1=0 mN=0: doubled at N = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+g=0 m1=0 mN=1: doubled at N = []
+g=0 m1=0 mN=2: doubled at N = []
+g=0 m1=0 mN=3: doubled at N = []
+g=0 m1=1 mN=1: doubled at N = []
+g=0 m1=1 mN=2: doubled at N = []
+g=0 m1=1 mN=3: doubled at N = []
+g=0 m1=2 mN=2: doubled at N = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+g=0 m1=2 mN=3: doubled at N = []
+g=0 m1=3 mN=3: doubled at N = []
+g=1 m1=0 mN=0: doubled at N = [2, 5, 8, 11, 14]
+g=1 m1=0 mN=1: doubled at N = [4, 7, 10, 13, 16]
+g=1 m1=0 mN=2: doubled at N = []
+g=1 m1=0 mN=3: doubled at N = []
+g=1 m1=1 mN=1: doubled at N = [3, 6, 9, 12, 15]
+g=1 m1=1 mN=2: doubled at N = []
+g=1 m1=1 mN=3: doubled at N = []
+g=1 m1=2 mN=2: doubled at N = [2, 5, 8, 11, 14]
+g=1 m1=2 mN=3: doubled at N = [4, 7, 10, 13, 16]
+g=1 m1=3 mN=3: doubled at N = [3, 6, 9, 12, 15]
+g=2 m1=0 mN=0: doubled at N = [2, 4, 6, 8, 10, 12, 14, 16]
+g=2 m1=0 mN=1: doubled at N = []
+g=2 m1=0 mN=2: doubled at N = [3, 5, 7, 9, 11, 13, 15]
+g=2 m1=0 mN=3: doubled at N = []
+g=2 m1=1 mN=1: doubled at N = []
+g=2 m1=1 mN=2: doubled at N = []
+g=2 m1=1 mN=3: doubled at N = []
+g=2 m1=2 mN=2: doubled at N = [2, 4, 6, 8, 10, 12, 14, 16]
+g=2 m1=2 mN=3: doubled at N = []
+g=2 m1=3 mN=3: doubled at N = []
+g=3 m1=0 mN=0: doubled at N = [2, 5, 8, 11, 14]
+g=3 m1=0 mN=1: doubled at N = []
+g=3 m1=0 mN=2: doubled at N = []
+g=3 m1=0 mN=3: doubled at N = [4, 7, 10, 13, 16]
+g=3 m1=1 mN=1: doubled at N = [3, 6, 9, 12, 15]
+g=3 m1=1 mN=2: doubled at N = [4, 7, 10, 13, 16]
+g=3 m1=1 mN=3: doubled at N = []
+g=3 m1=2 mN=2: doubled at N = [2, 5, 8, 11, 14]
+g=3 m1=2 mN=3: doubled at N = []
+g=3 m1=3 mN=3: doubled at N = [3, 6, 9, 12, 15]

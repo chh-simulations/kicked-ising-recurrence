@@ -1,0 +1,82 @@
+facts3u_biblio_gate.py   python 3.13.18
+
+order of the list in the source: AVG SVW GUWZ G AVDG Sutner SNBER MOW SHG VK VT Zaidenberg Raussendorf BR Sutner2 HMP PNB GuanHe RCB
+[PASS] U0 every key has a file: got [], expected [] (tol 0)
+
+U1  authors and title on the first page of the own file
+[PASS] U1 [1] AVG: every surname; every part of the title: got (True, True), expected (True, True) (tol 0)
+[PASS] U1 [7] SNBER: every surname; every part of the title: got (True, True), expected (True, True) (tol 0)
+[PASS] U1 [9] SHG: every surname; every part of the title: got (True, True), expected (True, True) (tol 0)
+[PASS] U1 [11] VT: every surname; every part of the title: got (True, True), expected (True, True) (tol 0)
+[PASS] U1 [6] Sutner: every surname; every part of the title: got (True, True), expected (True, True) (tol 0)
+[PASS] U1 [19] RCB: every surname; every part of the title: got (True, True), expected (True, True) (tol 0)
+[PASS] U1 [10] VK1: every surname; every part of the title: got (True, True), expected (True, True) (tol 0)
+[PASS] U1 [10] VKX: every surname; every part of the title: got (True, True), expected (True, True) (tol 0)
+[PASS] U1 [5] AVDG: every surname; every part of the title: got (True, True), expected (True, True) (tol 0)
+[PASS] U1 [2] SVW: every surname; every part of the title: got (True, True), expected (True, True) (tol 0)
+[PASS] U1 [3] GUWZ: every surname; every part of the title: got (True, True), expected (True, True) (tol 0)
+[PASS] U1 [4] G: every surname; every part of the title: got (True, True), expected (True, True) (tol 0)
+[PASS] U1 [12] Zaidenberg: every surname; every part of the title: got (True, True), expected (True, True) (tol 0)
+[PASS] U1 [15] Sutner2: every surname; every part of the title: got (True, True), expected (True, True) (tol 0)
+[PASS] U1 [14] BR: every surname; every part of the title: got (True, True), expected (True, True) (tol 0)
+[PASS] U1 [17] PNB: every surname; every part of the title: got (True, True), expected (True, True) (tol 0)
+[PASS] U1 [16] HMP: every surname; every part of the title: got (True, True), expected (True, True) (tol 0)
+[PASS] U1 [8] MOW: every surname; every part of the title: got (True, True), expected (True, True) (tol 0)
+[PASS] U1 [13] Raussendorf: every surname; every part of the title: got (True, True), expected (True, True) (tol 0)
+
+U2  the identifier in the own file (arXiv: the stamp of the first page; journal: name, volume, first page, year)
+[PASS] U2 [1] AVG: the stamp arXiv:2610.17137v1 and its year: got 2026, expected 2026 (tol 0)
+      [7] SNBER: stamp arXiv:1806.08780v3, year of this version 2019 (the entry gives the year of the journal)
+[PASS] U2 [7] SNBER: the stamp arXiv:1806.08780v3 is on the first page: got True, expected True (tol 0)
+      [9] SHG: stamp arXiv:2210.10808v3, year of this version 2023 (the entry gives the year of the journal)
+[PASS] U2 [9] SHG: the stamp arXiv:2210.10808v3 is on the first page: got True, expected True (tol 0)
+[PASS] U2 [11] VT: the stamp arXiv:2502.10898v2 and its year: got 2026, expected 2026 (tol 0)
+[PASS] U2 [6] Sutner: journal, volume, first page, year in the own file: got True, expected True (tol 0)
+[PASS] U2 [19] RCB: the stamp arXiv:2511.17835v2 and its year: got 2026, expected 2026 (tol 0)
+[PASS] U2 [10] VK1: the stamp arXiv:1705.08910v1 and its year: got 2017, expected 2017 (tol 0)
+[PASS] U2 [10] VKX: journal, volume, first page, year in the own file: got True, expected True (tol 0)
+      [5] AVDG: stamp arXiv:2508.09933v3, year of this version 2026 (the entry gives the year of the journal)
+[PASS] U2 [5] AVDG: the stamp arXiv:2508.09933v3 is on the first page: got True, expected True (tol 0)
+      [2] SVW: stamp arXiv:0804.4447v1, year of this version 2008 (the entry gives the year of the journal)
+[PASS] U2 [2] SVW: the stamp arXiv:0804.4447v1 is on the first page: got True, expected True (tol 0)
+      [3] GUWZ: stamp arXiv:0906.3195v2, year of this version 2010 (the entry gives the year of the journal)
+[PASS] U2 [3] GUWZ: the stamp arXiv:0906.3195v2 is on the first page: got True, expected True (tol 0)
+      [4] G: stamp arXiv:1001.1062v1, year of this version 2010 (the entry gives the year of the journal)
+[PASS] U2 [4] G: the stamp arXiv:1001.1062v1 is on the first page: got True, expected True (tol 0)
+[PASS] U2 [12] Zaidenberg: the stamp arXiv:0706.2228v2 and its year: got 2007, expected 2007 (tol 0)
+[PASS] U2 [15] Sutner2: journal, volume, first page, year in the own file: got True, expected True (tol 0)
+[PASS] U2 [14] BR: journal, volume, first page, year in the own file: got True, expected True (tol 0)
+[PASS] U2 [17] PNB: the stamp arXiv:2312.13185v2 and its year: got 2024, expected 2024 (tol 0)
+[PASS] U2 [16] HMP: journal, volume, first page, year in the own file: got True, expected True (tol 0)
+[PASS] U2 [8] MOW: journal, volume, first page, year in the own file: got True, expected True (tol 0)
+      [13] Raussendorf: stamp arXiv:quant-ph/0505122v2, year of this version 2005 (the entry gives the year of the journal)
+[PASS] U2 [13] Raussendorf: the stamp arXiv:quant-ph/0505122v2 is on the first page: got True, expected True (tol 0)
+
+U3  journal data that the own file may not print: the own file, and the other files that cite them
+      [7] SNBER ['3', '142', '2019']: in the own file False; cited so in ['PNB', 'SHG']
+[PASS] U3 [7] SNBER: volume, page and year after the journal name, in the own file or in another file: got True, expected True (tol 0)
+      [9] SHG ['4', '030313', '2023']: in the own file False; cited so in ['AVG', 'RCB']
+[PASS] U3 [9] SHG: volume, page and year after the journal name, in the own file or in another file: got True, expected True (tol 0)
+      [5] AVDG ['10', '2074', '2026']: in the own file False; cited so in ['AVG']
+[PASS] U3 [5] AVDG: volume, page and year after the journal name, in the own file or in another file: got True, expected True (tol 0)
+      [2] SVW ['49', '112104', '2008']: in the own file False; cited so in ['PNB', 'RCB', 'SHG', 'SNBER', 'VK1', 'VKX']
+[PASS] U3 [2] SVW: volume, page and year after the journal name, in the own file or in another file: got True, expected True (tol 0)
+      [3] GUWZ ['51', '015203', '2010']: in the own file False; cited so in ['SHG', 'SNBER', 'VK1', 'VKX']
+[PASS] U3 [3] GUWZ: volume, page and year after the journal name, in the own file or in another file: got True, expected True (tol 0)
+      [4] G ['98', '623', '2010']: in the own file False; cited so in ['SHG', 'VK1', 'VKX']
+[PASS] U3 [4] G: volume, page and year after the journal name, in the own file or in another file: got True, expected True (tol 0)
+      [13] Raussendorf ['72', '052301', '2005']: in the own file False; cited so in ['PNB', 'SNBER']
+[PASS] U3 [13] Raussendorf: volume, page and year after the journal name, in the own file or in another file: got True, expected True (tol 0)
+      [18] Guan and He ['43', '463', '1986']: cited with title, journal, volume, first page and year in ['VT']
+[PASS] U3 [18] Guan and He: the files that cite it with these data: got ['VT'], expected ['VT'] (tol 0)
+
+U4  the entries of the source of the paper carry the same data
+[PASS] U4a number of entries; the entries that have no file among the arguments: got (19, ['GuanHe']), expected (19, ['GuanHe']) (tol 0)
+[PASS] U4b entries whose surnames, identifier or journal data differ from those tested above: got [], expected [] (tol 0)
+[PASS] U4c the entry of Guan and He has volume 43, page 463, year 1986: got True, expected True (tol 0)
+
+U5  quoted from Ref. AVG in the introduction
+[PASS] U5a "The choices J = h = pi/4 place the bulk circuit at the self-dual point" (as the text layer has it): got 1, expected 1 (tol 0)
+[PASS] U5b it introduces the model with references to the literature: "kicked Ising 1D chain [52-54]": got 1, expected 1 (tol 0)
+
+SUMMARY: 52 PASS, 0 WARN, 0 FAIL   [3 s]

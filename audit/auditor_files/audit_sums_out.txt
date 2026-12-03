@@ -1,0 +1,2 @@
+Lemma 10, G(a) sum, G(c) sum (N=2..100): failures []
+Theorem G(d): order of M_g, multiplicities in sigma, S v(X_j), odd-C sum (C=3..130): failures []

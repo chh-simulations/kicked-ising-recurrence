@@ -1,0 +1,2 @@
+entries 40 48
+table mismatches: 0

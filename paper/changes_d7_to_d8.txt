@@ -1,0 +1,128 @@
+changes_d7_to_d8.txt   written by patch_T3_paper_d8.py
+
+Paper: from draft 7 (md5 bc3a226407f41dfacb8e62c2cbef1725) to draft 8 (md5 b7c56502670e27029c658cb50428945a).
+Supplement: from draft 7 (md5 fd0be25490328a6672c0556c3d74e8b0) to draft 8 (md5 9e80aa3b4cbe37ec0a465f5f688a1e68); its reference list is that of the paper.
+O: own reading of the text layer of draft 7. A: the fourth audit, with the number of the finding. M: the last marks.
+24 replacements in the paper, 5 in the supplement. Open marks left in the paper: 0.
+The reference list is in the order of first citation: unchanged.
+
+PAPER
+
+1. M (header of the file)
+   old: % T3_paper.tex   draft 7, 1 December 2026, prepared for J. Phys. A: Math. Theor. \n % Made by patch_T3_paper_d7.py from draft 6; the chain is build_T3_paper.py (draft 0), then the patches d1 to d7.
+   new: % T3_paper.tex   draft 8, 2 December 2026, prepared for J. Phys. A: Math. Theor. \n % Made by patch_T3_paper_d8.py from draft 7; the chain is build_T3_paper.py (draft 0), then the patches d1 to d8.
+
+2. M (title page: the word Draft goes; the number of the version is in the properties of the PDF)
+   old: \date{Draft 7, 1 December 2026\\[2pt]
+   new: \hypersetup{pdfsubject={Version 8 of 2 December 2026}} \n \date{2 December 2026\\[2pt]
+
+3. M (the macro of the open marks, no longer used)
+   old: % open points of the draft; every one of them has to be gone before submission \n \newcommand{\tocheck}[1]{\textbf{[#1]}} \n 
+   new: 
+
+4. O (abstract: the sentence on the checks names the two models it is about)
+   old: The periods were checked by exact computation on chains of up to $128$ qubits and rings of up to $130$ sites.
+   new: The periods of the chain with its boundary fields and of the ring were checked by exact computation up to $128$ qubits and $130$ sites.
+
+5. O (introduction: the two sentences on Ref. AVG stood between "a linear map" and "this map"; they are taken out here and set at two other places of the paragraph)
+   old: The model and the literature on it are described in Ref.~\cite{AVG}. All the cases treated here have the Ising angle and the kick angle equal to $\pi/4$, which places the bulk of the chain at the self-dual point of the model, as noted there. \n The matrix of this map is invertible
+   new: The matrix of this map is invertible
+
+6. O (introduction: the first of the two sentences, after the first sentence of the paper, so that Ref. AVG stays the first citation)
+   old: once per period, a kick by a transverse field.
+   new: once per period, a kick by a transverse field. \n The model and the literature on it are described in Ref.~\cite{AVG}.
+
+7. O (introduction: the second of the two sentences, at the end of the paragraph)
+   old: which are described by $2\times2$ matrices of Laurent polynomials over $\F$. \n  \n Anand, Valluri and Ghose~\cite{AVG} studied
+   new: which are described by $2\times2$ matrices of Laurent polynomials over $\F$. \n All the cases treated here have the Ising angle and the kick angle equal to $\pi/4$, which places the bulk of the chain at the self-dual point of the model, as noted in Ref.~\cite{AVG}. \n  \n Anand, Valluri and Ghose~\cite{AVG} studied
+
+8. O (relation to earlier work: what the paper adds, with the statements of draft 7)
+   old: and the parts of Theorem~\ref{thm:G} on signs), and Theorem~\ref{thm:F} on shifts.
+   new: and the parts of Theorem~\ref{thm:G} on signs), Theorem~\ref{thm:F} on shifts, Theorem~\ref{thm:free} on the chain without boundary fields, and the phases of Sec.~\ref{sec:phase}.
+
+9. O, A-G1 and A-L2 (proof of the theorem on the chain without boundary fields: it is the vector of R that is fixed, and the matrix has no fixed vector)
+   old: \emph{Signs.} If $3\nmid N$ the string $R$ of Lemma~\ref{lem:residue} has a fixed vector, so it is a multiple of the identity and the period is $L(2N)$.
+   new: \emph{Signs.} If $3\nmid N$ the matrix $M'$ has no fixed vector other than zero, as just shown. The vector of the string $R$ of Lemma~\ref{lem:residue} is fixed by $M'$, so $R$ is a multiple of the identity and the period is $L(2N)$.
+
+10. A-E1, A-L1 and A-G2 (the same proof: the second neighbour of the site 1 is the mirror image of the site 1, not its own; why the ring matrix keeps the invariant vectors)
+   old: and at these sites $(1+u+u^{-1})x$ is $B'$ applied to them, because the second neighbour of the site $1$ is its own mirror image, and likewise at the site $N$. \n So $M'$ is the restriction of $M_{2N}$ to the vectors $(x|z)$ with $\rho x=x$ and $\rho z=z$.
+   new: and at these sites $(1+u+u^{-1})x$ is $B'$ applied to them: on the ring the neighbours of the site $1$ are the sites $2$ and $2N$, and the site $2N$ is the mirror image of the site $1$, so that the entry of $x$ there is $x_1$ and cancels the term $x_1$ of the site itself; in the same way the site $N+1$ is the mirror image of the site $N$. \n The reflection reverses the direction of the ring, $\rho(ux)=u^{-1}\rho(x)$, so it commutes with the multiplication by $1+u+u^{-1}$. Hence $M_{2N}$ maps the vectors $(x|z)$ with $\rho x=x$ and $\rho z=z$ to vectors of the same kind, and $M'$ is its restriction to them.
+
+11. A-U1 (results: what the result of Raussendorf gives for g = 0)
+   old: For $g=0$ the statement of Theorem~\ref{thm:G}(a) is contained in a result of Raussendorf~\cite{Raussendorf} (Sec.~\ref{sec:related}).
+   new: For $g=0$ the recurrence after $2(N+1)$ steps that Theorem~\ref{thm:G}(a) states follows from a result of Raussendorf~\cite{Raussendorf} (Sec.~\ref{sec:related}).
+
+12. A-U1 (relation to earlier work: the same, with what that result leaves to the proof here)
+   old: For $g=0$ Theorem~\ref{thm:G}(a) is therefore contained in that result, which also gives the phase: $U_F^{2(N+1)}=(-i)^{(N+1)^2}$.
+   new: For $g=0$ it gives $U_F^{2(N+1)}=(-i)^{(N+1)^2}$, which is the recurrence of Theorem~\ref{thm:G}(a) with its phase; that no smaller power of $U_F$ is a multiple of the identity follows from the order $2(N+1)$ of the matrix, found in the proof of that theorem.
+
+13. A-L4 (the phase: a Pauli string is written p, as elsewhere in the paper; P is the order of the matrix)
+   old: has the form $\exp(-i\frac{\pi}{4}P)$ with a Pauli string $P$, and
+   new: has the form $\exp(-i\frac{\pi}{4}p)$ with a Pauli string $p$, and
+
+14. A-L4 (the same, in the equation)
+   old: \exp\Bigl(-i\frac{\pi}{4}P\Bigr)=\omega\,G_P,\qquad G_P=\tfrac12\bigl((1-i)-(1+i)P\bigr).
+   new: \exp\Bigl(-i\frac{\pi}{4}p\Bigr)=\omega\,G_p,\qquad G_p=\tfrac12\bigl((1-i)-(1+i)p\bigr).
+
+15. A-L4 (the same, after the equation)
+   old: The matrix $G_P$ has its entries in the ring $\mathbb{Z}[i,\frac12]$, and its eigenvalues are $-i$ on the eigenspace $P=1$ and $1$ on the eigenspace $P=-1$.
+   new: The matrix $G_p$ has its entries in the ring $\mathbb{Z}[i,\frac12]$, and its eigenvalues are $-i$ on the eigenspace $p=1$ and $1$ on the eigenspace $p=-1$.
+
+16. A-L3, A-G3 and O (the lemma on the phase and its proof: the exponent is written m, so that no power reads as a transpose; why the trace is a + bi with rational a, b; the complex conjugate written with a star, which a text layer keeps)
+   old: Let $V$ be a unitary matrix with entries in $\mathbb{Z}[i,\frac12]$, and let $V^{T}=c$ for an integer $T\ge1$ and a number $c$. Then $c$ is a fourth root of unity. \n If $T$ is even, then $c\operatorname{tr}V=\operatorname{tr}V$ when $4$ divides $T$, and $c\operatorname{tr}V=\overline{\operatorname{tr}V}$ otherwise. \n If $T$ is odd, then $c\operatorname{tr}V^{2}=\operatorname{tr}V$ when $T\equiv3\pmod 4$, and $c\operatorname{tr}V^{2}=\overline{\operatorname{tr}V}$ when $T\equiv1\pmod 4$. \n \end{lem} \n \begin{proof} \n The number $c$ is an entry of $V^T$, so $c=a/2^k$ with $a$ in $\mathbb{Z}[i]$ and $|a|^2=4^k$. By unique factorisation in $\mathbb{Z}[i]$ the number $a$ is a unit times $(1+i)^{2k}=(2i)^k$, so $c$ is a fourth root of unity. \n Then $V^{4T}=1$, and the eigenvalues $\lambda_j$ of $V$ are roots of unity of order dividing $4T$. For $n$ prime to $4T$ let $\sigma_n$ be the automorphism of the field of the $4T$-th roots of unity that raises each of them to the power $n$. It sends $\operatorname{tr}V=\sum_j\lambda_j$ to $\sum_j\lambda_j^n=\operatorname{tr}V^n$. \n Since $\operatorname{tr}V=a'+b'i$ with rational $a'$ and $b'$, also $\sigma_n(\operatorname{tr}V)=a'+b'i^n$. \n For even $T$ take $n=T+1$, which is prime to $4T$: then $V^{n}=cV$ and $i^n=(-1)^{T/2}i$. For odd $T$ take $n=T+2$, which is prime to $4T$: then $V^n=cV^2$, and $i^n$ is $i$ for $T\equiv3$ and $-i$ for $T\equiv1\pmod4$.
+   new: Let $V$ be a unitary matrix with entries in $\mathbb{Z}[i,\frac12]$, and let $V^{m}=c$ for an integer $m\ge1$ and a number $c$. Then $c$ is a fourth root of unity. \n Write $w^{*}$ for the complex conjugate of a number $w$. If $m$ is even, then $c\operatorname{tr}V=\operatorname{tr}V$ when $4$ divides $m$, and $c\operatorname{tr}V=(\operatorname{tr}V)^{*}$ otherwise. \n If $m$ is odd, then $c\operatorname{tr}V^{2}=\operatorname{tr}V$ when $m\equiv3\pmod 4$, and $c\operatorname{tr}V^{2}=(\operatorname{tr}V)^{*}$ when $m\equiv1\pmod 4$. \n \end{lem} \n \begin{proof} \n The number $c$ is an entry of $V^{m}$, so $c=a/2^k$ with $a$ in $\mathbb{Z}[i]$ and $|a|^2=4^k$. By unique factorisation in $\mathbb{Z}[i]$ the number $a$ is a unit times $(1+i)^{2k}=(2i)^k$, so $c$ is a fourth root of unity. \n Then $V^{4m}=1$, and the eigenvalues $\lambda_j$ of $V$ are roots of unity of order dividing $4m$. For $n$ prime to $4m$ let $\sigma_n$ be the automorphism of the field of the $4m$-th roots of unity that raises each of them to the power $n$. It sends $\operatorname{tr}V=\sum_j\lambda_j$ to $\sum_j\lambda_j^n=\operatorname{tr}V^n$. \n The entries of $V$ lie in $\mathbb{Z}[i,\frac12]$, so $\operatorname{tr}V=a'+b'i$ with rational $a'$ and $b'$; and $i$ is one of the $4m$-th roots of unity, so $\sigma_n(\operatorname{tr}V)=a'+b'i^n$. \n For even $m$ take $n=m+1$, which is prime to $4m$: then $V^{n}=cV$ and $i^n=(-1)^{m/2}i$. For odd $m$ take $n=m+2$, which is prime to $4m$: then $V^n=cV^2$, and $i^n$ is $i$ for $m\equiv3$ and $-i$ for $m\equiv1\pmod4$.
+
+17. O (the complex conjugate written with a star, in the proof of the theorem on the phase of the chain; the lemma is applied there with m = T)
+   old: the lemma gives $c=\overline{\operatorname{tr}V_F}/\operatorname{tr}V_F$,
+   new: the lemma gives $c=(\operatorname{tr}V_F)^{*}/\operatorname{tr}V_F$,
+
+18. O (the theorem on the phase of the chain: the Jacobi symbol also by its rule)
+   old: which is $i$ or $-i$; here $\bigl(\tfrac{3}{N+1}\bigr)=\pm1$ is the Jacobi symbol.
+   new: which is $i$ or $-i$; here $\bigl(\tfrac{3}{N+1}\bigr)$ is the Jacobi symbol, equal to $1$ if $N+1\equiv\pm1\pmod{12}$ and to $-1$ if $N+1\equiv\pm5\pmod{12}$.
+
+19. M and A-U2 (AI disclosure statement: the fourth audit, and what the second agent contributed; the last open mark goes)
+   old: Three such audits were made: of the first version of the proofs, of the first draft of this paper, and of the corrections that followed. The findings and the outcome of each are in the archive. \tocheck{The corrections made after the third audit, and the revisions that followed the reading of Ref.~\cite{Sutner}, of the later literature and of an independent review (drafts~4 to 6), have not been audited.}
+   new: Four such audits were made: of the first version of the proofs, of the first draft of this paper, of the corrections that followed, and of the seventh draft, where the subject was what had been written after the third audit. The findings and the outcome of each are in the archive; the report of the fourth names what it did not check. The corrections that answer the fourth audit were checked by scripts and have not been audited again. \n A second AI agent of the same provider was given the sixth draft, in which the phase at the recurrence was an open question, and was asked for suggestions. It proposed the statement of Theorem~\ref{thm:free} with numerical evidence, and it found the rule of Theorem~\ref{thm:phase} by computations of its own and gave it in the form with the Jacobi symbol. In the sessions the same rule had been found and proved before the report of that agent arrived; the proof of Theorem~\ref{thm:free} was written after it.
+
+20. A-U2 (the same statement: the two references to which the second agent pointed)
+   old: References~\cite{MOW} and \cite{Raussendorf} were found by a second AI agent that was asked for a critical reading of a draft; they were read on the web, the first in a reprint and the second in its arXiv version.
+   new: References~\cite{MOW} and \cite{Raussendorf}, to which the second agent pointed, were read on the web, the first in a reprint and the second in its arXiv version.
+
+21. A-U2 (section on the checks: the program of the second agent)
+   old: The phases of the chain were also computed at $54$ sizes up to $N=64$ by a program of a second AI agent, which had no knowledge of the proofs and evaluates the scalar through exact sums of Gauss type.
+   new: The phases of the chain were also computed at $54$ sizes up to $N=64$ by a program of a second AI agent, which evaluates the scalar through exact sums of Gauss type. That agent worked from the sixth draft, in which the phase was an open question, and found the rule of Theorem~\ref{thm:phase} from these values; see the AI disclosure statement.
+
+22. A-G3 (section on the checks: the phases also from the full matrices in exact integer arithmetic, a check made with the gate of the audit)
+   old: and the phases themselves from dense state vectors for $N\le21$, $N=23$ and $C\le16$.
+   new: and the phases themselves from dense state vectors for $N\le21$, $N=23$ and $C\le16$, and from the full matrices of one step in exact integer arithmetic for $N\le6$ and $C\le7$.
+
+23. A-U3 (section on the checks: the predictions)
+   old: Before each group of computations the expected outcome was written down and dated; the prediction files are in the same archive.
+   new: For the principal computations the expected outcome was written down and dated before the run; these predictions are in the same archive.
+
+24. A (section on the checks: what was recomputed before the text was changed)
+   old: The findings of the three audits and of one review were recomputed before the text was changed.
+   new: The findings of the four audits, of one review and of the report of the second AI agent were recomputed before the text was changed.
+
+SUPPLEMENT
+
+S1. A (the item on the audits)
+   old: \item The findings of the three audits were recomputed before the text was changed; the scripts are \texttt{facts3n}, \texttt{facts3p} and \texttt{facts3o}.
+   new: \item The findings of the four audits were recomputed before the text was changed; the scripts are \texttt{facts3n}, \texttt{facts3p}, \texttt{facts3o} and \texttt{facts3y}.
+
+S2. A (a new item: the checks made with the gate of the fourth audit)
+   old: (\texttt{facts3x} X5; the program is in the archive). \n \end{itemize}
+   new: (\texttt{facts3x} X5; the program is in the archive). \n \item Theorems~\ref{P-thm:phase} and \ref{P-thm:phasering} on the full matrices of one step in exact integer arithmetic, for $N=2$ to $6$ and $C=3$ to $7$; the reflection in the proof of Theorem~\ref{P-thm:free} for $N=2$ to $40$; the least period of the transition function of Ref.~\cite{Raussendorf} for $N=2$ to $64$ (\texttt{facts3y} Y1, Y2, Y5). \n \end{itemize}
+
+S3. M (header of the file)
+   old: % T3_supplement.tex   supplementary material to T3_paper.tex, draft 7, 1 December 2026
+   new: % T3_supplement.tex   supplementary material to T3_paper.tex, draft 8, 2 December 2026
+
+S4. M (title page)
+   old: \date{Draft 7, 1 December 2026}
+   new: \date{2 December 2026}
+
+S5. M (the macro of the open marks, no longer used)
+   old: % open points of the draft; every one of them has to be gone before submission \n \newcommand{\tocheck}[1]{\textbf{[#1]}} \n 
+   new: 
+

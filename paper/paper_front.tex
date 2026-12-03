@@ -1,0 +1,79 @@
+
+\begin{document}
+\title{Exact recurrence of the Clifford kicked Ising chain and ring}
+\author{Plamen Stoychev\\[2pt] {\normalsize Information Physics Institute, Sofia}\\ {\normalsize ORCID 0009-0006-7994-1816}}
+\date{Draft 0, 1 December 2026}
+\maketitle
+
+\begin{abstract}
+At the Clifford points of the kicked Ising model the Floquet operator maps Pauli strings to Pauli strings, and a power of it is a multiple of the identity.
+Anand, Valluri and Ghose computed the least such power, the recurrence period, for an open chain of $2$ to $10$ qubits; the nine values, from $8$ to $62$, are not monotonic in the number of qubits, and no formula was given.
+We prove a formula for every number of qubits $N$. The period is the order $P(N)$ of a $2N\times2N$ matrix over the field of two elements, which we obtain from the factorisation of $N+1$ and from the multiplicative orders of the roots of explicit quadratic equations over finite fields; the signs of the Pauli strings double it exactly when $3$ divides $N+1$.
+For $N+1$ a power of two the period is $3(N+1)$.
+On a ring the model is, up to signs, the Clifford cellular automaton whose period Stephen \emph{et al.} listed at $24$ circumferences and determined at powers of two.
+We give the period at every circumference, prove that the signs do not double it, and prove that it coincides with the recurrence time of Sommers, Huse and Gullans for this automaton.
+The same period holds for the circuit of von Keyserlingk \emph{et al.}: on a ring of $C=2^n$ sites it is $3C/2$, where the published bound is $12C$.
+For the longitudinal fields $g=0$ and $g=\pi/2$ the period on the chain is $2(N+1)$, and without any field it is $4N$.
+The theorems were checked by exact computation on chains of up to $128$ qubits and rings of up to $130$ sites.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+The kicked Ising model is a chain of qubits with an Ising interaction, a longitudinal field and, once per period, a kick by a transverse field.
+When all its angles are multiples of $\pi/4$ the Floquet operator $U_F$ is a Clifford unitary: it maps every Pauli string to a Pauli string, and the evolution of operators is a linear map over the field $\F$ of two elements together with a rule for the signs.
+\tocheck{General references on the model and on Clifford cellular automata are to be added here, each one checked at its source.}
+A linear map on a finite space has a finite order, so some power of $U_F$ is a multiple of the identity. The least such power is the recurrence period $\Trec$.
+
+Anand, Valluri and Ghose~\cite{AVG} studied these exact recurrences and computed $\Trec$ for the open chain \eqref{eq:model} with $N=2$ to $10$ qubits at $J=g=h=b_1=b_N=\pi/4$.
+The values are $8, 12, 10, 48, 18, 24, 56, 60, 62$. They are not monotonic in $N$, and Ref.~\cite{AVG} gives no formula for them.
+
+The question has a history on rings. With the ends of the chain joined and the boundary fields removed the model is, up to the signs, the Clifford cellular automaton that Stephen \emph{et al.}~\cite{SNBER} call $T_f$.
+They list its period at the $24$ even circumferences from $2$ to $48$, prove that at a circumference $2^k$ the period of an automaton of this kind is $2^k$ or $3\cdot2^{k-1}$, which gives $3\cdot 2^{k-1}$ for $T_f$, and describe the general case as difficult.
+Sommers, Huse and Gullans~\cite{SHG} define for such automata a recurrence time that allows a shift of the ring, and give bounds for it.
+Von Keyserlingk \emph{et al.}~\cite{VK} introduce a Clifford circuit whose matrix is conjugate to that of $T_f$, and prove for translation-invariant centred automata that the unitary itself returns after at most $12C$ steps when the number of sites $C$ is a power of two.
+
+This paper gives the periods in closed form, with the signs, and proves them.
+
+\paragraph{Results.}
+Write $N+1=2^vq$ with $q$ odd. For odd $d>3$ let $o(d)$ be the least common multiple of the multiplicative orders of the roots of $\lambda^2+(1+\eta+\eta^{-1})\lambda+1$, where $\eta$ runs over the roots of unity of order $d$ in characteristic two; for instance $o(5)=5$, $o(7)=9$ and $o(9)=7$.
+Theorems~\ref{thm:A} and \ref{thm:B} give, for the chain of Ref.~\cite{AVG} and every $N\ge2$,
+\begin{equation}
+\begin{gathered}
+\Trec(N)=\begin{cases}2P(N) & \text{if } 3\mid N+1,\\ P(N) & \text{otherwise,}\end{cases}\\[4pt]
+P(N)=2^{e}\,\lcm\bigl\{\,3\ \text{(if } v\ge1),\ \ o(d)\ \text{for the divisors } d>3 \text{ of } q\,\bigr\},
+\end{gathered}
+\label{eq:intro}
+\end{equation}
+with $e=v+2$ if $3\mid q$, $e=v+1$ if $q>1$ and $3\nmid q$, and $e=v$ if $q=1$.
+Here $P(N)$ is the order of the matrix \eqref{eq:M} that describes one step on Pauli strings, and the factor two comes from the signs: when $3$ divides $N+1$, the power $U_F^{P(N)}$ is a phase times the product of $Y_j$ over the sites $j$ not divisible by $3$.
+The nine values of Ref.~\cite{AVG} are reproduced (Table~\ref{tab:chain}).
+In particular $\Trec=3(N+1)$ when $N+1$ is a power of two, and for $v\ge1$ the period is $8(N+1)$ when $N+1=3\cdot2^v$ and $6(N+1)$ when $N+1=5\cdot2^v$ (Corollary~\ref{cor:families}).
+
+On the ring of $C=2^wc$ sites, $c$ odd, the matrix of one step has the order
+\begin{equation}
+L(C)=\lcm\bigl\{\,3\cdot 2^{\max(w-1,0)},\ \ 2^{w+1}\ \text{(if } 3\mid c),\ \ 2^{w}\,o(d)\ \text{for the divisors } d>3 \text{ of } c\,\bigr\}
+\end{equation}
+(Theorem~\ref{thm:C}), which reproduces the $24$ values of Ref.~\cite{SNBER} (Table~\ref{tab:ring}).
+The signs do not double it: the recurrence period of the ring model is $L(C)$ (Theorem~\ref{thm:D}). It becomes $2L(C)$ when the field is reversed on one site and $3$ divides $C$ (Theorem~\ref{thm:E}).
+No power of the matrix below $L(C)$ is a shift of the ring, so $L(C)$ is also the recurrence time of Ref.~\cite{SHG} (Theorem~\ref{thm:F}).
+By Corollary~\ref{cor:general} the circuit of Ref.~\cite{VK} has the period $L(C)$ at every $C\ge3$. At $C=2^n$ this is $3C/2$, one eighth of the bound of Ref.~\cite{VK}.
+That bound is stated for powers of two, and it does not extend to all sizes: the period exceeds $12C$ at $94$ of the $128$ sizes from $3$ to $130$, first at $C=15$, where it is $510$.
+The chain and the ring are tied by $L(2(N+1))=\lcm(3,P(N))$ (Corollary~\ref{cor:chainring}).
+
+For the other Clifford values of the longitudinal field (Theorem~\ref{thm:G}) the period of the chain is $2(N+1)$ for $g=0$ and $g=\pi/2$, it is that of Eq.~\eqref{eq:intro} for $g=3\pi/4$, and it is $4N$ when all fields vanish. On the ring without field it is $4C$ for odd $C$ and $C$ for even $C$.
+
+\paragraph{Method.}
+One step of the chain sends the vector $(x\,|\,z)$ of a Pauli string to $((1+A)x+z\,|\,x)$, where $A$ is the adjacency matrix of the path.
+The characteristic polynomial of $A$ over $\F$ and its factorisation are known~\cite{VT}; a substitution turns it into the minimal polynomial of the step matrix, and the order of a matrix over $\F$ follows from the orders of the roots and the largest multiplicity.
+The signs are settled by one observation. The product of a Pauli string with its images over a full period has the vector $(1+M+\dots+M^{P-1})\,v$, and this sum over a period vanishes unless $3$ divides $N+1$, where it has rank one.
+On the ring the algebra $\F[u]/(u^C-1)$ is a product of local rings, and the order of the step matrix is found in each of them.
+
+\paragraph{Scope.}
+The results concern the Clifford points only. They say nothing about the model at other angles, where the Floquet operator is not Clifford, and nothing about higher dimensions.
+The open chain is that of Ref.~\cite{AVG}, with its boundary fields; Corollary~\ref{cor:rev} and Theorem~\ref{thm:G} show how the period changes with the fields.
+The formulas reduce every period to the numbers $o(d)$, for which we prove the divisibility of Remark~\ref{rem:o} and no closed expression.
+The phase $\gamma$ in $U_F^{\Trec}=\gamma$ is not determined here.
+
+\paragraph{Organisation.}
+Section~\ref{sec:setting} states the theorems and lists the values. Section~\ref{sec:related} relates them to earlier work. Sections~\ref{sec:step} to \ref{sec:other} contain the proofs, Section~\ref{sec:checks} the checks by exact computation, and Section~\ref{sec:disc} the open questions.
+

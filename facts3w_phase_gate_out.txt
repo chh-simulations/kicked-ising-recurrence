@@ -1,0 +1,42 @@
+facts3w_phase_gate.py   python 3.13.18
+
+W1  tr V for the chain, V = omega^(-(3N+1)) U_F, by the 2 x 2 transfer matrix
+[PASS] W1a the normalised transfer matrix satisfies t^2 + t + 1 = 0 (so t^3 = 1): got True, expected True (tol 0)
+      tr V for N = 2..7: 2: -1+i  3: -i  4: 1  5: -1+i  6: -i  7: 1
+[PASS] W1b tr V depends on N modulo 3 (number of N from 2 to 125 with tr V_(N+3) = tr V_N): got 124, expected 124 (tol 0)
+[PASS] W1c [PW1] (tr V)^2 = -1 if N = 0, (tr V)^2 = 1 if N = 1, |tr V|^2 = 2 if N = 2 modulo 3 (number of N in agreement, N = 2..128): got 127, expected 127 (tol 0)
+
+W2  T_rec modulo 4 and 8 (stored table, N = 2..128)
+[PASS] W2a [PW2] 8 | T if 3 | N+1; 4 | T if N is odd; T = 2 mod 4 if N is even and 3 does not divide N+1 (number in agreement): got 127, expected 127 (tol 0)
+
+W3  the phase of the chain: U_F^T = omega^k
+[PASS] W3a c is 1 or -1 at every N; c = -1 exactly when 6 | N (number in agreement): got (True, 127), expected (True, 127) (tol 0)
+[PASS] W3b [PW3] k = 0 if N is odd or 3 | N+1, and k is 2 or 6 otherwise (number in agreement): got 127, expected 127 (tol 0)
+      k for N = 2..40: 2:0 3:0 4:2 5:0 6:2 7:0 8:0 9:0 10:2 11:0 12:2 13:0 14:0 15:0 16:6 17:0 18:2 19:0 20:0 21:0 22:2 23:0 24:6 25:0 26:0 27:0 28:2 29:0 30:2 31:0 32:0 33:0 34:2 35:0 36:2 37:0 38:0 39:0 40:6
+      sizes up to 128 with gamma = i: 28; with gamma = -i: 14; with gamma = 1: 85
+[PASS] W3e for even N with 3 not dividing N+1 the phase is (-1)^[6 | N] i^((N+1) T/2), with an odd exponent (number in agreement; number of such N): got (42, 42), expected (42, 42) (tol 0)
+[PASS] W3f the numbers of sizes up to 128 with gamma = 1, i, -i, and the first size with -i: got (85, 28, 14, 16), expected (85, 28, 14, 16) (tol 0)
+[PASS] W3g the same phase written with the Jacobi symbol: 1 if 4 | T, and (3 | N+1) (-i)^(T/2) if T = 2 mod 4 (number in agreement, N = 2..128): got 127, expected 127 (tol 0)
+[PASS] W3h for even N with 3 not dividing N+1 the Jacobi symbol (3 | N+1) is 1 if N+1 is 1 or 11 modulo 12 and -1 if N+1 is 5 or 7 modulo 12 (number in agreement; residues that occur): got (42, [1, 5, 7, 11]), expected (42, [1, 5, 7, 11]) (tol 0)
+[PASS] W3c [PW3] the dense values of facts3v equal the formula (sizes: 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 23): got [], expected [] (tol 0)
+[PASS] W3d the nine sizes of Ref. AVG, N = 2..10: gamma = 1, 1, i, 1, i, 1, 1, 1, i: got [0, 0, 2, 0, 2, 0, 0, 0, 2], expected [0, 0, 2, 0, 2, 0, 0, 0, 2] (tol 0)
+
+W4  the ring: V = omega^(-3C) U_C, U_C^L = omega^k
+[PASS] W4a [PW4] tr V = 2 if 3 | C and -1 otherwise (number in agreement, C = 3..130): got 128, expected 128 (tol 0)
+[PASS] W4b L(C) is odd exactly when C is odd and 3 does not divide C (number in agreement); number of such C: got (128, 42), expected (128, 42) (tol 0)
+      the 4 x 4 transfer matrix, times 2, rows (z1, z2) = ++, +-, -+, --: [[-i, -i, -i, -i], [1, -1, 1, -1], [1, 1, -1, -1], [i, -i, -i, i]]
+[PASS] W4f its characteristic polynomial is x^4 + x^3 + x + 1 = (x + 1)^2 (x^2 - x + 1): e1, e2, e3, e4: got ['-1', '0', '-1', '1'], expected ['-1', '0', '-1', '1'] (tol 0)
+[PASS] W4g tr V^2 on the ring is 2 (-1)^C + 2 cos(pi C/3), that is 4, -1, 1, -4, 1, -1 for C = 0..5 modulo 6 (number in agreement, C = 3..130): got 128, expected 128 (tol 0)
+[PASS] W4c [PW4] tr V^2 = -1 at every C with odd L (the values that occur): got ['-1'], expected ['-1'] (tol 0)
+[PASS] W4d [PW4] c = 1 at every C from 3 to 130 (number): got 128, expected 128 (tol 0)
+[PASS] W4e [PW4] the dense values of facts3v equal omega^(3 C L) (sizes: 3 4 5 6 7 8 9 10 11 12 13 14 15 16): got [], expected [] (tol 0)
+      k for C = 3..24: 3:6 4:0 5:1 6:0 7:5 8:0 9:6 10:4 11:5 12:0 13:1 14:4 15:6 16:0 17:5 18:0 19:1 20:0 21:6 22:4 23:1 24:0
+
+W5  dense matrices (numpy): the entries of V, the traces, the lemma
+[PASS] W5a [PW5] sizes where 2^n V has an entry that is not a Gaussian integer (chain N = 2..8, ring C = 3..8): got [], expected [] (tol 0)
+[PASS] W5b [PW5] sizes where tr V differs from the transfer-matrix value: got [], expected [] (tol 0)
+[PASS] W5c sizes where V^T is not the scalar c found above, or U^T is not omega^k: got [], expected [] (tol 0)
+[PASS] W5d [PW5] sizes where tr V^(T+1) differs from c tr V (even T), or tr V^(T+2) from c tr V^2 (odd T): got [], expected [] (tol 0)
+[PASS] W5e ring sizes with odd L (5, 7) where tr V^2 differs from the 4 x 4 transfer-matrix value: got [], expected [] (tol 0)
+
+SUMMARY: 24 PASS, 0 WARN, 0 FAIL   [1 s]

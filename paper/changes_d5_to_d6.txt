@@ -1,0 +1,83 @@
+changes_d5_to_d6.txt   written by patch_T3_paper_d6.py
+
+From draft 5 (md5 f8c8ce7b3e5e871826fe7f66c0ce2a32) to draft 6 (md5 dc2787af0c3cac409c5d23599f38ac82) of the paper, article class.
+Supplement T3_supplement_d6.tex: md5 056e8e7abfc3ef4a044f44ad15789072.
+H: the header (address, DOI). S: the list of checks into the supplement. R: the independent review of draft 5.
+L: literature. O: other.  16 replacements; then the list of checks of Section 9 (md5 45c9cc25caa0d83a7b6fdc0a237aacf2, 4102 characters)
+is cut out and replaced by a summary. The list is the body of the supplement, with the prefix P- in its labels,
+one phrase changed and three items added.
+
+1. H (header of the file)
+   old: % T3_paper.tex   draft 5, 1 December 2026, prepared for J. Phys. A: Math. Theor. \n % Made by patch_T3_paper_d5.py from draft 4; the chain is build_T3_paper.py (draft 0), then the patches d1 to d5.
+   new: % T3_paper.tex   draft 6, 1 December 2026, prepared for J. Phys. A: Math. Theor. \n % Made by patch_T3_paper_d6.py from draft 5; the chain is build_T3_paper.py (draft 0), then the patches d1 to d6. \n % The list of checks is in T3_supplement.tex, made by the same patch.
+
+2. R (the text layer of the PDF: every glyph mapped to Unicode)
+   old: \documentclass[11pt,a4paper]{article}
+   new: \documentclass[11pt,a4paper]{article} \n \input{glyphtounicode}\pdfgentounicode=1
+
+3. H (title page: the address of the author)
+   old: \author{Plamen Stoychev\\[2pt] {\normalsize Information Physics Institute, Sofia}\\ {\normalsize ORCID 0009-0006-7994-1816}}
+   new: \author{Plamen Stoychev\\[2pt] {\normalsize Information Physics Institute, Sofia}\\ {\normalsize ORCID 0009-0006-7994-1816}\\ {\normalsize\texttt{plamen.stoychev@informationphysicsinstitute.net}}}
+
+4. H (title page: the draft number and the DOI)
+   old: \date{Draft 5, 1 December 2026}
+   new: \date{Draft 6, 1 December 2026\\[2pt] {\normalsize Zenodo: \href{https://doi.org/10.5281/zenodo.24726489}{doi:10.5281/zenodo.24726489}}}
+
+5. R (the doubling by the signs as a matter of fixed strings and translation: one mechanism for the chain and the ring)
+   old: On the ring the algebra $\F[u]/(u^C-1)$ is a product of local rings, and the order of the step matrix is found in each of them.
+   new: On the ring the algebra $\F[u]/(u^C-1)$ is a product of local rings, and the order of the step matrix is found in each of them. \n The doubling by the signs has one mechanism on the chain and on the ring. If the matrix of a Clifford unitary $U$ has the order $P$, then $U^{P}$ is a phase times a Pauli string that $U$ fixes (Lemma~\ref{lem:residue}); so the signs can double the period only if the matrix has a fixed vector other than zero. \n The chain has one exactly when $3$ divides $N+1$, and the ring exactly when $3$ divides $C$. \n On the homogeneous ring that string is invariant under translation, and no fixed string other than the identity is; so the period is not doubled. One reversed field removes the invariance, and the period doubles exactly when $3$ divides $C$.
+
+6. R (Table 1: the mark is an asterisk, which a reader of the text layer cannot take for a digit)   [14 places]
+   old: ^{\dagger}$
+   new: ^{\ast}$
+
+7. R (Table 1: the caption)
+   old: A dagger marks the sizes with $3\mid N+1$
+   new: An asterisk marks the sizes with $3\mid N+1$
+
+8. R (the unitary itself: what the odd part means for the sizes that are powers of two)
+   old: and the largest period in that range is $108086391056891901$, at $C=121$. \n Appendix~F of Ref.~\cite{VK} rests on two facts that it quotes:
+   new: and the largest period in that range is $108086391056891901$, at $C=121$. \n By Remark~\ref{rem:odd} the period is the power of two in $C$ times a number that depends on the odd part of $C$ alone, so the sizes $2^n$ are not representative of the others. \n Appendix~F of Ref.~\cite{VK} rests on two facts that it quotes:
+
+9. L (Hunziker, Machiavelo and Park, now read; the open mark goes)
+   old: \tocheck{Not read: M.~Hunziker, A.~Machiavelo and J.~Park, Chebyshev polynomials over finite fields and reversibility of $\sigma$-automata on square grids, Theor. Comput. Sci. 320, 465 (2004). As described in Ref.~\cite{Zaidenberg}, its results concern the existence of harmonic functions on square toric boards. To be read before submission.}
+   new: Hunziker, Machiavelo and Park~\cite{HMP} study the reversibility of the automata on square grids over prime fields; their criterion is the same equation $x+x^{-1}+y+y^{-1}=1$ in roots of unity, and periods are not treated there.
+
+10. R (a remark: the period of the ring by the odd part of the circumference)
+   old: \begin{proof} Compare \eqref{eq:C} for $w=v+1$, $c=q$ with \eqref{eq:A} in the three cases of $e$. \end{proof}
+   new: \begin{proof} Compare \eqref{eq:C} for $w=v+1$, $c=q$ with \eqref{eq:A} in the three cases of $e$. \end{proof} \n  \n \begin{rem}[the odd part of the circumference]\label{rem:odd} \n By \eqref{eq:C}, $L(2^wc)=2^w\,L(c)$ for every odd $c\ge3$ and every $w\ge0$, and $L(2^w)=3\cdot2^{w-1}$ for $w\ge1$. \n Indeed, for odd $c\ge3$ the right-hand side of \eqref{eq:C} is $2^{w}\lcm\{3,o(d)\}$ if $3\nmid c$, where $c$ itself is a divisor greater than $3$, and $2^{w+1}\lcm\{3,o(d)\}$ if $3\mid c$; here $d$ runs over the divisors $d>3$ of $c$, and the numbers $o(d)$ are odd by Remark~\ref{rem:o}. \n So the ratio $L(C)/C$ depends on the odd part of $C$ alone. It is $3/2$ for the powers of two, and $2$, $3$, $9/7$ and $34$ for the odd parts $3$, $5$, $7$ and $15$; for the odd part $121$ it is about $8.9\cdot10^{14}$. \n For the chain the corresponding statement is Corollary~\ref{cor:families}. \n \end{rem}
+
+11. R (the subscript of the automaton without field, written out: "gl" was read as "g1")   [10 places]
+   old: \mathrm{gl}
+   new: \mathrm{glider}
+
+12. S (Section 9: the name of the statement on data)
+   old: The scripts and their outputs are in the archive named in the statement on data and code.
+   new: The scripts and their outputs are in the archive named in the data availability statement.
+
+13. S, L (the sentence on the quoted statements: one more reference; the names of the scripts go to the supplement)
+   old: The statements quoted from Refs.~\cite{AVG,SNBER,SHG,VT,Sutner,RCB,VK,AVDG,SVW,GUWZ,G,Zaidenberg,Sutner2,BR,PNB} were checked against the text of the PDFs (\texttt{facts3f}, \texttt{facts3i}, \texttt{facts3l}, \texttt{facts3p}, \texttt{facts3q}, \texttt{facts3r}, \texttt{facts3s});
+   new: The statements quoted from Refs.~\cite{AVG,SNBER,SHG,VT,Sutner,RCB,VK,AVDG,SVW,GUWZ,G,Zaidenberg,Sutner2,BR,PNB,HMP} were checked against the text of the PDFs by scripts;
+
+14. H (data availability statement: the DOI; one open mark for another)
+   old: They are openly available in the archive \tocheck{repository and DOI, to be assigned at deposit}.
+   new: They are openly available at Zenodo, \href{https://doi.org/10.5281/zenodo.24726489}{doi:10.5281/zenodo.24726489}. \tocheck{The DOI is reserved; the record has to be published, with the archive of the scripts in it, before submission.} The checks are listed statement by statement in the supplementary material.
+
+15. O (what is not audited)
+   old: and the revisions that followed the reading of Ref.~\cite{Sutner} and of the later literature (drafts~4 and 5), have not been audited.}
+   new: and the revisions that followed the reading of Ref.~\cite{Sutner}, of the later literature and of an independent review (drafts~4 to 6), have not been audited.}
+
+16. L (the bibliography: one entry)
+   old: \bibitem{PNB} H.~Poulsen Nautrup and H.~J.~Briegel, Measurement-based quantum computation from Clifford quantum cellular automata, arXiv:2312.13185v2 (2024).
+   new: \bibitem{PNB} H.~Poulsen Nautrup and H.~J.~Briegel, Measurement-based quantum computation from Clifford quantum cellular automata, arXiv:2312.13185v2 (2024). \n \bibitem{HMP} M.~Hunziker, A.~Machiavelo, and J.~Park, Chebyshev polynomials over finite fields and reversibility of $\sigma$-automata on square grids, Theor. Comput. Sci. \textbf{320}, 465 (2004).
+
+17. S (Section 9: the summary that replaces the list)
+   new: For the chain \eqref{eq:model} and the ring \eqref{eq:ring} every other lemma, theorem, corollary and remark was checked, at every $N$ from $2$ to $128$ and at every $C$ from $3$ to $130$ unless a smaller range is named here. \n The smaller ranges are these: Theorem~\ref{thm:B} for general unitaries with the matrix $M$, on products $pU_F$ with random Pauli strings $p$ for $N\le40$; Corollary~\ref{cor:rev} at every site for $N\le40$ and at the sites $1$, $2$, $3$ for $N\le128$; Lemma~\ref{lem:localorders} for $d\le33$ and small $w$; Corollary~\ref{cor:chainring} for $N\le64$; the matrix identity of Remark~\ref{rem:weak} and the rule for the matrix at the head of Sec.~\ref{sec:other} for $N\le12$. \n Corollary~\ref{cor:general} was checked for the circuit of Ref.~\cite{VK}; for the example of Ref.~\cite{PNB} the conjugacy and the order of its matrix were checked. \n The orders $P(N)$ for $N\le41$ and $L(C)$ for $C\le130$ were recomputed by a second implementation, and Tables~\ref{tab:chain} and \ref{tab:ring} were written from the stored results by a script. \n The dated prediction for Theorem~\ref{thm:G}(d) was not met at $C$ divisible by $4$; the proof above uses the corrected argument. \n The findings of the three audits and of one review were recomputed before the text was changed. \n The supplementary material lists the checks statement by statement, with the names of the scripts.
+
+18. S (the supplement: one phrase of the list)
+   old: the proof above uses the corrected argument
+   new: the proof in the paper uses the corrected argument
+
+19. S, R, L (the supplement: three items added to the list)
+   new: \item Remark~\ref{rem:odd}: $C=3$ to $130$ (\texttt{facts3t} T4). The fixed strings of the ring and their behaviour under translation, as used in the paragraph on the method in Sec.~\ref{sec:intro}: from the explicit matrix for $C=3$ to $130$ (\texttt{facts3t} T5, T7). \n \item The findings of a review of draft~5 were recomputed before the text was changed; among them the period at $N=35$, by the formula and by iteration of the recurrence (\texttt{facts3t} T1 to T3). \n \item The statements quoted from Refs.~\cite{AVG,SNBER,SHG,VT,Sutner,RCB,VK,AVDG,SVW,GUWZ,G,Zaidenberg,Sutner2,BR,PNB,HMP}: against the text of the PDFs (\texttt{facts3f}, \texttt{facts3i}, \texttt{facts3l}, \texttt{facts3p}, \texttt{facts3q}, \texttt{facts3r}, \texttt{facts3s}, \texttt{facts3t} T6). \n 
+

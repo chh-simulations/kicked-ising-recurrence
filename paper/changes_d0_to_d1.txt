@@ -1,0 +1,179 @@
+changes_d0_to_d1.txt   written by patch_T3_paper_d1.py
+
+From draft 0 (md5 d26d1ed34b72feb59c94f98b5cbbaf7c) to draft 1 (md5 fab4a12d4e54bb93b29cd0f158eebef3) of T3_paper.tex.
+The same changes are made in the version for the class of the journal (md5 7170d5b505f63c6ad9b45baaed85b8f7 to 0b0f02c0ea3a4fdeb06d0ebdded9bdb0).
+E, U, I, G, L: findings of the second audit (AUDIT2_T3_paper_report.md). O: changes of the session.
+43 changes of the text, 3 of the two headers and the date.
+
+1. I1 (macro for the vector of a Pauli string)   [1 place]
+   old: \DeclareMathOperator{\val}{val} \n 
+   new: \DeclareMathOperator{\val}{val} \n \DeclareMathOperator{\vect}{vec} \n 
+
+2. L2 (a clause of the abstract that is false on its own)   [1 place]
+   old: The period is the order $P(N)$ of a $2N\times2N$ matrix over the field of two elements, which we obtain from the factorisation of $N+1$ and from the multiplicative orders of the roots of explicit quadratic equations over finite fields; the signs of the Pauli strings double it exactly when $3$ divides $N+1$.
+   new: The period is the order $P(N)$ of a $2N\times2N$ matrix over the field of two elements, doubled by the signs of the Pauli strings exactly when $3$ divides $N+1$. The order $P(N)$ is obtained from the factorisation of $N+1$ and from the multiplicative orders of the roots of explicit quadratic equations over finite fields.
+
+3. U3 (the range of the checks in the abstract)   [1 place]
+   old: The theorems were checked by exact computation on chains of up to $128$ qubits and rings of up to $130$ sites.
+   new: For the models of the paper the statements were checked by exact computation on chains of up to $128$ qubits and rings of up to $130$ sites; the statements for general Clifford unitaries, and for a field reversed at an arbitrary site of the chain, were checked on smaller ranges.
+
+4. E2 (the order of a linear map; the signs)   [1 place]
+   old: A linear map on a finite space has a finite order, so some power of $U_F$ is a multiple of the identity. The least such power is the recurrence period $\Trec$.
+   new: The matrix of this map is invertible and so has a finite order $P$; then $U_F^{P}$ is a phase times a Pauli string, and $U_F^{2P}$ is a multiple of the identity (Lemma~\ref{lem:residue}). The least power of $U_F$ that is a multiple of the identity is the recurrence period $\Trec$.
+
+5. O (an earlier paper of the same group, found on 1 December and not yet read)   [1 place]
+   old: They are not monotonic in $N$, and Ref.~\cite{AVG} gives no formula for them.
+   new: They are not monotonic in $N$, and Ref.~\cite{AVG} gives no formula for them. \n \tocheck{The earlier paper of the same group on exact recurrences, Quantum 10, 2074 (2026), arXiv:2508.09933, is to be read and cited here.}
+
+6. U1 (the words closed form)   [1 place]
+   old: This paper gives the periods in closed form, with the signs, and proves them.
+   new: This paper gives a formula for the periods at every size, with the signs, and proves it. The formula reduces each period to the factorisation of the size and to the numbers $o(d)$ defined below.
+
+7. I1 (the letter v: the vector of a string in the paragraph on the method)   [1 place]
+   old: The product of a Pauli string with its images over a full period has the vector $(1+M+\dots+M^{P-1})\,v$, and this sum
+   new: The product of a Pauli string $p$ with its images over a full period has the vector $(1+M+\dots+M^{P-1})\,\vect(p)$, where $\vect(p)$ is the vector of $p$, and this sum
+
+8. I1 (the letter v: definition of the vector of a string)   [1 place]
+   old: with $v(UpU^{-1})=M_U\,v(p)$, where $v(p)$ is the vector of $p$; it preserves
+   new: with $\vect(UpU^{-1})=M_U\,\vect(p)$, where $\vect(p)$ is the vector of $p$; it preserves
+
+9. L1 (clauses that begin with a symbol: Theorem 1)   [1 place]
+   old: where $e=v+2$ if $3\mid q$; $e=v+1$ if $q>1$ and $3\nmid q$; and $e=v$ if $q=1$. The least common multiple of an empty set is $1$.
+   new: where the exponent is $e=v+2$ if $3\mid q$, is $e=v+1$ if $q>1$ and $3\nmid q$, and is $e=v$ if $q=1$. The least common multiple of an empty set is $1$.
+
+10. U2 (the family of the source paper: the sentence taken over from the note)   [1 place]
+   old: The family of Ref.~\cite{AVG} (its Eqs.~(32), (33)) is $J=h=b_1=b_N=\pi/4$ with $g$ a multiple of $\pi/4$; since
+   new: The Clifford members of the family of Ref.~\cite{AVG} (its Eqs.~(32), (33)) are $J=h=b_1=b_N=\pi/4$ with $g$ a multiple of $\pi/4$; since
+
+11. U2 (the same sentence: its end, now in the plural)   [1 place]
+   old: Theorems~\ref{thm:B} and \ref{thm:G}(a,b) cover it.
+   new: Theorems~\ref{thm:B} and \ref{thm:G}(a,b) cover them.
+
+12. U4 (what the second implementation recomputes)   [1 place]
+   old: and the entries were recomputed by a second implementation.
+   new: and the orders $P(N)$ and $L(C)$ were recomputed by a second implementation.
+
+13. U2 (the word introduces; the family of the source paper)   [1 place]
+   old: Reference~\cite{AVG} introduces the family \eqref{eq:model} with $g$ a multiple of $\pi/4$, defines the recurrence period, and reports the nine values for $N=2$ to $10$ in a figure.
+   new: For the Clifford regime Ref.~\cite{AVG} restricts the chain \eqref{eq:model}, which it calls a well known model, to the family $J=h=b_1=b_N=\pi/4$ with $g$ a rational multiple of $\pi$ (its Eq.~(32)), whose Clifford members are those with $g$ a multiple of $\pi/4$ (its Eq.~(33)). It defines the recurrence period and reports the nine values for $N=2$ to $10$ in a figure.
+
+14. O (a line too wide in the class of the journal)   [1 place]
+   old: In Ref.~\cite{SNBER} the automaton $T_f$ is defined by $X_i\mapsto X_{i-1}Y_iX_{i+1}$, $Z_i\mapsto X_i$ on a ring, and the signs of Pauli strings are left out throughout.
+   new: In Ref.~\cite{SNBER} the automaton $T_f$ acts on a ring by $X_i\mapsto X_{i-1}Y_iX_{i+1}$ and $Z_i\mapsto X_i$, and the signs of Pauli strings are left out throughout.
+
+15. I6 (the open point on Ref. [8] names every place)   [1 place]
+   old: \tocheck{This paragraph rests on version 1 of the arXiv paper. The journal version is to be read before submission.}
+   new: \tocheck{All statements about Ref.~\cite{VK}, here, in the abstract, in the introduction and after Corollary~\ref{cor:general}, rest on version 1 of the arXiv paper. The journal version is to be read before submission.}
+
+16. E1, I4 (what Ref. [4] takes from Refs. [5] and [6])   [1 place]
+   old: The characteristic polynomial of the path over $\F$ with its factorisation, and the rule that gives the order of a matrix over $\F$ from its Jordan blocks, are in Ref.~\cite{VT}, which credits them to Refs.~\cite{Sutner} and \cite{GuanHe}.
+   new: The characteristic polynomial of the path over $\F$ and its factorisation are in Ref.~\cite{VT} (Theorems~3.1 to 3.6 there), which takes its Theorems~3.1 and 3.2 from Ref.~\cite{Sutner}. The rule that gives the order of a matrix over $\F$ from its Jordan blocks is Theorem~2.3 of Ref.~\cite{VT}, which attributes the relation to Ref.~\cite{GuanHe}.
+
+17. O (a formula too wide for a line in the class of the journal: displayed)   [1 place]
+   old: By \eqref{eq:pifactor}, $l^N\pi_{N+1}(\tau)=(l\tau)^{2^v-1}\bigl(l^{(q-1)/2}g_q(\tau)\bigr)^{2^{v+1}}$, since $N=(2^v-1)+2^{v+1}(q-1)/2$.
+   new: By \eqref{eq:pifactor}, \n \[ \n l^N\pi_{N+1}(\tau)=(l\tau)^{2^v-1}\bigl(l^{(q-1)/2}g_q(\tau)\bigr)^{2^{v+1}}, \n \] \n since $N=(2^v-1)+2^{v+1}(q-1)/2$.
+
+18. G3 (the values o(5) and o(7) shown)   [1 place]
+   old: found by computation in the fields with $2^4$ and $2^6$ elements.
+   new: because $G_5(l)=l^4+l^3+l^2+l+1$ and $G_7(l)=l^6+l^3+1=(l^9+1)/(l^3+1)$, whose roots have the orders $5$ and $9$.
+
+19. I1 (the letter v: Lemma 9)   [1 place]
+   old: has the vector $(1+M_U+\dots+M_U^{n-1})\,v(p)$.
+   new: has the vector $(1+M_U+\dots+M_U^{n-1})\,\vect(p)$.
+
+20. I1 (the letter v: proof of Theorem 2)   [1 place]
+   old: with $v(p')=\langle v(p),\mathsf q\rangle\mathsf q=\mathsf q$;
+   new: with $\vect(p')=\langle \vect(p),\mathsf q\rangle\mathsf q=\mathsf q$;
+
+21. L3 (a sentence that begins with a label)   [1 place]
+   old: (iii) is Lemma~\ref{lem:sign}.
+   new: Part (iii) is Lemma~\ref{lem:sign}.
+
+22. G2 (the matrix of the circuit of Ref. [8] derived)   [1 place]
+   old: and has the same order. It is the matrix of the circuit of Ref.~\cite{VK}, Eq.~(33).
+   new: and has the same order. It is the matrix of the circuit of Ref.~\cite{VK}, Eq.~(33), which on the ring is \n \begin{equation} \n U_f=\exp\Bigl(\frac{i\pi}{3\sqrt3}\sum_s(-X_s+Y_s-Z_s)\Bigr)\,\exp\Bigl(\frac{i\pi}{4}\sum_sZ_sZ_{s+1}\Bigr). \n \label{eq:vk} \n \end{equation} \n Indeed, the one-site factor equals $\frac12\bigl(1+i(-X+Y-Z)\bigr)$, because $(-X+Y-Z)^2=3$, and conjugation by it sends $X$ to $Z$ and $Z$ to $-Y$. \n The other factor fixes $Z_s$ and sends $X_s$ to a sign times $Z_{s-1}X_sZ_{s+1}$. So $U_fZ_sU_f^{-1}=-Y_s$ and $U_fX_sU_f^{-1}=\pm Y_{s-1}Z_sY_{s+1}$. \n The vectors of these images, $(1\,|\,1)$ and $(u+u^{-1}\,|\,1+u+u^{-1})$, are the columns of $M_{\mathrm{SDKI}}$, and $U_f$ commutes with the translation.
+
+23. L1 (clauses that begin with a symbol: Lemma 14)   [1 place]
+   old: The order of $M_C$ over $R_f$ is: $3\cdot2^{\max(w-1,0)}$ if $d=1$; $2^{w+1}$ if $d=3$; and $2^w$ times the order of a root of $\lambda^2+(1+\zeta+\zeta^{-1})\lambda+1$ if $d>3$.
+   new: The order of $M_C$ over $R_f$ is $3\cdot2^{\max(w-1,0)}$ if $d=1$, it is $2^{w+1}$ if $d=3$, and it is $2^w$ times the order of a root of $\lambda^2+(1+\zeta+\zeta^{-1})\lambda+1$ if $d>3$.
+
+24. L1 (clauses that begin with a symbol: proof of Theorem 4)   [1 place]
+   old: is invariant under translation: $x$ and $z$ are $0$ or the all-ones vector $\Omega$.
+   new: is invariant under translation, so that $x$ and $z$ are $0$ or the all-ones vector $\Omega$.
+
+25. G1 (the reason for the invariance in Corollary 4)   [1 place]
+   old: The vector $\mathsf r$ of the string $R$ of Lemma~\ref{lem:residue} is invariant under translation, so both its components are $0$ or $\Omega$;
+   new: Since $U$ commutes with the translation, so does the string $R$ of Lemma~\ref{lem:residue}, as in the proof of Theorem~\ref{thm:D}. Its vector $\mathsf r$ is therefore invariant under translation, so both its components are $0$ or $\Omega$;
+
+26. I3 (the letter k in the proof of Lemma 15)   [1 place]
+   old: $k\mapsto L-k$ permutes the exponents
+   new: $j\mapsto L-j$ permutes the exponents
+
+27. I1 (the letter v: proof of Theorem 5, first place)   [1 place]
+   old: is a phase times a Pauli string with vector $S\,v(X_s)$.
+   new: is a phase times a Pauli string with vector $S\,\vect(X_s)$.
+
+28. I1 (the letter v: proof of Theorem 5, second place)   [1 place]
+   old: so $S\,v(X_s)\ne0$ by
+   new: so $S\,\vect(X_s)\ne0$ by
+
+29. G4 (a line in the proof of Theorem 7(a))   [1 place]
+   old: The order of $l$ modulo $\Phi$ is $N+1$ for $N\ge2$, and $l^{N+1}+1=(l+1)\Phi$ is not divisible by $\Phi^2$, while its square is; so the order of $M_0$ is $2(N+1)$.
+   new: The order of $l$ modulo $\Phi$ is $N+1$ for $N\ge2$, and the order modulo $\Phi^2$ is a multiple of it. Now $l^{N+1}+1=(l+1)\Phi$ is not divisible by $\Phi^2$, while its square is; so the order of $M_0$ is $2(N+1)$.
+
+30. I2 (the letter a in one sentence of the proof of Theorem 7(c))   [1 place]
+   old: With $N=2^ab$, $b$ odd, the factor $l+1$ has multiplicity $2^{a+1}$, the power of two in $2N$.
+   new: With $N=2^{\alpha}b$, $b$ odd, the factor $l+1$ has multiplicity $2^{\alpha+1}$, the power of two in $2N$.
+
+31. I1 (the letter v: proof of Theorem 7(d), first place)   [1 place]
+   old: $S\,v(X_j)=(\sigma u^j|\sigma u^j)$
+   new: $S\,\vect(X_j)=(\sigma u^j|\sigma u^j)$
+
+32. I1 (the letter v: proof of Theorem 7(d), second place)   [1 place]
+   old: the string with vector $S\,v(X_j)$;
+   new: the string with vector $S\,\vect(X_j)$;
+
+33. L1 (clauses that begin with a symbol: the list of checks)   [1 place]
+   old: (\texttt{facts3n} S3); $s=1,2,3$ for $N=2$ to $128$,
+   new: (\texttt{facts3n} S3); the sites $s=1,2,3$ for $N=2$ to $128$,
+
+34. G3 (the check of the two polynomials named)   [1 place]
+   old: Corollary~\ref{cor:families}: sizes up to $128$ (\texttt{facts3e}, \texttt{facts3n} S6).
+   new: Corollary~\ref{cor:families}: sizes up to $128$ (\texttt{facts3e}, \texttt{facts3n} S6); the polynomials $G_5$ and $G_7$ (\texttt{facts3p} S4).
+
+35. G2 (the check of the derivation named)   [1 place]
+   old: Corollary~\ref{cor:general}: the circuit of Ref.~\cite{VK} for $C=3$ to $130$ (\texttt{facts3m}).
+   new: Corollary~\ref{cor:general}: the circuit of Ref.~\cite{VK} for $C=3$ to $130$ (\texttt{facts3m}); its one-site gate and the images of $X_s$ and $Z_s$, dense for $C=3,4,5$ (\texttt{facts3p} S3).
+
+36. U4 (what the second implementation recomputes: the list of checks; the audits)   [1 place]
+   old: written from the stored results and recomputed by a second implementation (\texttt{facts3o}).
+   new: written from the stored results, with the orders $P(N)$ and $L(C)$ recomputed by a second implementation (\texttt{facts3o}). \n \item The findings of the two audits were recomputed before the text was changed; the scripts are \texttt{facts3n} and \texttt{facts3p}.
+
+37. E1, U2 (the new quotation checks named)   [1 place]
+   old: (\texttt{facts3f}, \texttt{facts3i}, \texttt{facts3l}); for Ref.~\cite{VK}
+   new: (\texttt{facts3f}, \texttt{facts3i}, \texttt{facts3l}, \texttt{facts3p}); for Ref.~\cite{VK}
+
+38. O (the statement on AI use: the auditor is a separate agent)   [1 place]
+   old: and that the proofs are audited by a separate instance of the model that has not seen the work.
+   new: and that the proofs are audited by a separate AI agent that has not seen the work.
+
+39. O (the statement on AI use: two audits)   [1 place]
+   old: One such audit was made, of the first version of the proofs; its findings and their outcomes are in the archive. \tocheck{The changes made after that audit, among them Corollary~\ref{cor:general}, and the new text of this draft have not been audited.}
+   new: Two such audits were made, of the first version of the proofs and of the first draft of this paper; the findings and the outcome of each are in the archive. \tocheck{The corrections made after the second audit have not been audited.}
+
+40. I5 (first audit F3: the polynomial g_q beside the field g)   [15 places]
+   old: g_q
+   new: \theta_q
+
+41. I5 (first audit F3: the matrix M_g of the ring without field)   [8 places]
+   old: M_g
+   new: M_{\mathrm{gl}}
+
+42. I5 (first audit F3: its order L_g)   [2 places]
+   old: L_g
+   new: L_{\mathrm{gl}}
+
+43. I5 (first audit F3: the string Pi beside the polynomials pi_n)   [8 places]
+   old: \Pi
+   new: \mathcal{Y}
+

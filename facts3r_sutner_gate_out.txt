@@ -1,0 +1,98 @@
+facts3r_sutner_gate.py   python 3.13.18   NMAX = 128  CMAX = 130  BF_MAX = 2200000
+
+N0  stored tables, and the identity Mat^n = [[pi_{n+1}, pi_n], [pi_n, pi_{n-1}]] on explicit matrices
+[PASS] N0a stored tables cover N = 2..128 (P and T) and C = 3..130 (L): got (True, True, True), expected (True, True, True) (tol 0)
+[PASS] N0b the identity for N = 2..12 and every n from 0 to 3 P(N) + 1 (number of violations): got 0, expected 0 (tol 0)
+[PASS] N0c the order of the explicit matrix Mat for N = 2..12 equals the stored P(N): got [4, 12, 10, 24, 18, 24, 28, 60, 62, 48, 126], expected [4, 12, 10, 24, 18, 24, 28, 60, 62, 48, 126] (tol 0)
+[PASS] N0d the identity Mat^(-n) = Mat^n + pi_n(S+) S+ (on both blocks), same range (number of violations): got 0, expected 0 (tol 0)
+
+N1  paths P_N, N = 2..128, rule sigma+
+[PASS] N1a pi_{N+1}(1 + x) annihilates e_1 under S+, has degree N, and e_1 is cyclic (number of N): got (127, 127), expected (127, 127) (tol 0)
+[PASS] N1b [P1] the order of Mat in F_2[S+], that is per+(P_N), equals the stored P(N) (number of N): got 127, expected 127 (tol 0)
+[PASS] N1c wper+(P_N): pi_w(S+) = 0 and pi_(w/r)(S+) != 0 for every prime r of w (number of N): got 127, expected 127 (tol 0)
+[PASS] N1d brute force on vectors where P(N) <= BF_MAX: (wper+, per+) as found in N1b, N1c (sizes, agreeing): got (88, 88), expected (88, 88) (tol 0)
+      sizes iterated: 88 of 127; the largest period iterated: 2097150 (N = 40)
+[PASS] N1e [P3] per+ = wper+ if 3 | N + 1, per+ = 2 wper+ otherwise (number of N): got 127, expected 127 (tol 0)
+[PASS] N1f [P4] the stored recurrence time T_rec(N) equals 2 wper+(P_N) (number of N): got 127, expected 127 (tol 0)
+[PASS] N1g the nine published values 8, 12, 10, 48, 18, 24, 56, 60, 62 as 2 wper+(P_N), N = 2..10: got [8, 12, 10, 48, 18, 24, 56, 60, 62], expected [8, 12, 10, 48, 18, 24, 56, 60, 62] (tol 0)
+[PASS] N1h the kernel of S+ is spanned by the pattern on the sites not divisible by 3 if 3 | N + 1, and is zero otherwise (number of N): got 127, expected 127 (tol 0)
+
+N2  the number D of Theorem 5.2, for odd p from 1 to 129
+[PASS] N2a pi_p is the square of a squarefree polynomial, for odd p = 5..129 (number of p): got 63, expected 63 (tol 0)
+[PASS] N2b [P8] D(p), the least n with rho'(1 + x) | pi_n, equals P(p - 1) / 2^(1 + [3 | p]) (number of p): got 63, expected 63 (tol 0)
+[PASS] N2c the same by iteration where the value is at most BF_MAX (number agreeing of number iterated): got 34, expected 34 (tol 0)
+[PASS] N2d D(5), D(7), D(9), D(11), D(13), D(15): the orders o(5), o(7), o(9), o(11), o(13), lcm(o(5), o(15)): got [5, 9, 7, 31, 63, 85], expected [5, 9, 7, 31, 63, 85] (tol 0)
+
+N3  formula (6) of Sutner as printed, against wper+(P_N)
+[PASS] N3a [P2] sizes N at which the printed formula (6) differs from wper+(P_N): got [3, 7, 15, 31, 63, 127], expected [3, 7, 15, 31, 63, 127] (tol 0)
+[PASS] N3b at these sizes (N + 1 a power of two) the printed value is twice wper+(P_N): got [True, True, True, True, True, True], expected [True, True, True, True, True, True] (tol 0)
+[PASS] N3c with 3 . 2^(k-1) in the first case, as in the introduction of the paper, (6) holds at every N: got 127, expected 127 (tol 0)
+[PASS] N3d Corollary 5.3, per+(P_(2^k - 1)) = 3 . 2^k, against the stored P at N = 3, 7, 15, 31, 63, 127: got [12, 24, 48, 96, 192, 384], expected [12, 24, 48, 96, 192, 384] (tol 0)
+[PASS] N3e at N = 1 (not a size of the paper): per+ = wper+ = 3 by iteration: got (3, 3), expected (3, 3) (tol 0)
+
+N4  cycles C_m, m = 3..130, rule sigma+
+[PASS] N4a [P5] the order of the matrix M_C, that is per+(C_m), equals the stored L(m) (number of m): got 128, expected 128 (tol 0)
+[PASS] N4b wper+(C_m): pi_w(S+) = 0 and pi_(w/r)(S+) != 0 for every prime r of w (number of m): got 128, expected 128 (tol 0)
+[PASS] N4c brute force where L(m) <= BF_MAX: (wper+, per+) as found in N4a, N4b (sizes, agreeing): got (93, 93), expected (93, 93) (tol 0)
+[PASS] N4d [P6] sizes m at which the printed formula (7) differs from wper+(C_m): got [4, 8, 16, 32, 64, 128], expected [4, 8, 16, 32, 64, 128] (tol 0)
+[PASS] N4e at these sizes (m a power of two) the printed value is twice wper+(C_m): got [True, True, True, True, True, True], expected [True, True, True, True, True, True] (tol 0)
+[PASS] N4f wper+(C_m) at m = 4, 8, 16, 32, 64, 128 is 3 . 2^(k-2), and per+ is 3 m / 2: got [(3, 6), (6, 12), (12, 24), (24, 48), (48, 96), (96, 192)], expected [(3, 6), (6, 12), (12, 24), (24, 48), (48, 96), (96, 192)] (tol 0)
+[PASS] N4g [P7] per+(C_m) = 2 wper+(C_m) exactly when m is 2 or 4 modulo 6 (number of m): got 128, expected 128 (tol 0)
+
+N5  rule sigma (no field): paths and cycles
+[PASS] N5a the order of [[A, 1], [1, 0]] on the path is 2 (N + 1), N = 2..128 (number of N): got 127, expected 127 (tol 0)
+[PASS] N5b [P9] the order of [[u + 1/u, 1], [1, 0]] on the cycle is m for m even and 2 m for m odd (number of m): got 128, expected 128 (tol 0)
+
+Q1  K. Sutner, Theor. Comput. Sci. 230 (2000) 49-73
+[PASS] Q1a journal line, title and author at the head of the paper: got [True, True, True], expected [True, True, True] (tol 0)
+[PASS] Q1b the recurrence of the polynomials pi_n: got 1, expected 1 (tol 0)
+[PASS] Q1c per+ as the maximal period, and as the period of the sequence pi_i(S+): got (1, 1, 1), expected (1, 1, 1) (tol 0)
+[PASS] Q1d the weak period, and its form for a path: got (1, 1), expected (1, 1) (tol 0)
+[PASS] Q1e Proposition 5.2: per+ is wper+ or twice wper+: got 1, expected 1 (tol 0)
+[PASS] Q1f Theorem 5.2: the setting, the number D, and the two cases of formula (6) as in the text layer: got (1, 1, 1), expected (1, 1, 1) (tol 0)
+[PASS] Q1g Theorem 5.2: the relation of period and weak period on paths: got 1, expected 1 (tol 0)
+[PASS] Q1h Corollary 5.3 and the credit for the weak period: got (1, 1), expected (1, 1) (tol 0)
+[PASS] Q1i the introduction: the weak period at 2^k - 1 is 3 . 2^(k-1), the period 3 . 2^k: got 1, expected 1 (tol 0)
+[PASS] Q1j rule sigma on a path: the period is 2m + 2: got 1, expected 1 (tol 0)
+[PASS] Q1k the kernel of S+ named in the proof of Theorem 5.2: got 1, expected 1 (tol 0)
+[PASS] Q1l Section 6: announced as brief; rule sigma on C_m; formula (7) as in the text layer; the relation on cycles: got (1, 1, 1, 1, 1, 1), expected (1, 1, 1, 1, 1, 1) (tol 0)
+[PASS] Q1m open problem 7.2: no algorithm for the depth beyond brute force; the periods per+ named: got (1, 1, 1), expected (1, 1, 1) (tol 0)
+[PASS] Q1n the two references named: Barua and Ramakrishnan (1996), Sutner (1988): got (1, 1), expected (1, 1) (tol 0)
+[PASS] Q1p the minimal polynomial of the path, and the doubling rules of Proposition 2.1 for the binary case: got (1, 1), expected (1, 1) (tol 0)
+[PASS] Q1q the rule: an additive binary automaton on a graph; sigma sums over the neighbours, sigma+ over the closed neighbourhood: got (1, 1, 1), expected (1, 1, 1) (tol 0)
+[PASS] Q1r the depth dep+ is introduced as the analogue of the depth, through divisibility of the polynomials pi+: got (1, 1), expected (1, 1) (tol 0)
+[PASS] Q1o words that do not occur in the paper: clifford, pauli, quantum, unitary, stabilizer, ising: got [0, 0, 0, 0, 0, 0], expected [0, 0, 0, 0, 0, 0] (tol 0)
+
+Q2  J. Guetschow, arXiv:1001.1062v1
+[PASS] Q2a arXiv stamp, title, and the DOI of the journal version: got [True, True, True], expected [True, True, True] (tol 0)
+[PASS] Q2b Eq. (9): the fractal automaton, its matrix as in the text layer, and its trace: got 1, expected 1 (tol 0)
+[PASS] Q2c the three classes by the trace: got (1, 1), expected (1, 1) (tol 0)
+[PASS] Q2d finite chains: no general theory for the ends; the glider automaton mirrors: got (1, 1), expected (1, 1) (tol 0)
+[PASS] Q2e the conclusion: periodic boundary conditions done in its Ref. [1]; other boundaries open: got 1, expected 1 (tol 0)
+[PASS] Q2g the word stem "period" occurs 11 times: 8 on periodic automata, "time periods", and twice on periodic boundaries in the conclusion (no period on a ring): got (11, 2, 1), expected (11, 2, 1) (tol 0)
+[PASS] Q2f its Ref. [1] is Schlingemann, Vogts, Werner: got 1, expected 1 (tol 0)
+
+Q3  J. Guetschow, S. Uphoff, R. F. Werner, Z. Zimboras, arXiv:0906.3195v2
+[PASS] Q3a arXiv stamp and title: got [True, True], expected [True, True] (tol 0)
+[PASS] Q3b Theorem II.5: the automata as 2 x 2 matrices of Laurent polynomials: got 1, expected 1 (tol 0)
+[PASS] Q3c Proposition II.13: constant trace c gives the period c + 2: got 1, expected 1 (tol 0)
+[PASS] Q3d the fractal automata are left to a later publication; Eq. (17) is the matrix of the fractal example: got (1, 1), expected (1, 1) (tol 0)
+[PASS] Q3e the phrases "periodic boundary" and "torus" do not occur; the word "finite" (not "infinite") occurs next to "chain" only in the passage on the Jordan-Wigner transformation: got (0, 0, True), expected (0, 0, True) (tol 0)
+
+Q4  D.-M. Schlingemann, H. Vogts, R. F. Werner, arXiv:0804.4447v1
+[PASS] Q4a arXiv stamp and title: got [True, True], expected [True, True] (tol 0)
+[PASS] Q4b Section 4 treats periodic boundary conditions on tori: got 1, expected 1 (tol 0)
+[PASS] Q4c every occurrence of the word stem "period" is in "periodic boundary" (stem, phrase): got (True, True), expected (True, True) (tol 0)
+      occurrences: 15
+
+Q5  the booklet of Cellular Automata '86 (MIT, 16-18 June 1986), page 27
+[PASS] Q5a the booklet: 84 pages; the head names the conference: got (84, True), expected (84, True) (tol 0)
+[PASS] Q5b page 27: the two titles and the authors: got 1, expected 1 (tol 0)
+[PASS] Q5c page 27: the sentences on additive rules, the last being on cycle lengths: got (1, 1, 1, True), expected (1, 1, 1, True) (tol 0)
+
+Q6  the word "Sutner" in the PDFs of the other papers held
+[PASS] Q6a occurrences in AVG, SNBER, SHG, RCB, VK (arXiv v1), AVDG, VK (Phys. Rev. X), and in the three of Q2 to Q4: got [0, 0, 0, 0, 0, 0, 0, 0, 0, 0], expected [0, 0, 0, 0, 0, 0, 0, 0, 0, 0] (tol 0)
+[PASS] Q6b it occurs in Vadali and Turner (at least once): got True, expected True (tol 0)
+[PASS] Q6c the journal data of the three papers of Q2 to Q4, as printed in the reference list of VK (Phys. Rev. X): got (1, 1, 1), expected (1, 1, 1) (tol 0)
+
+SUMMARY: 69 PASS, 0 WARN, 0 FAIL   [14 s]

@@ -1,0 +1,25 @@
+facts3m_vk_circuit.py   LMAX = 130
+
+S0. Gates
+[PASS] S0a the one-site gate exp(i pi/(3 sqrt 3) (-X + Y - Z)) equals (1 + i(-X + Y - Z))/2, max deviation: got 1.1102230246251565e-16, expected 0.0 (tol 1e-15)
+      recorded: one-site gate: X -> +Z, Z -> -Y
+[PASS] S0b the one-site gate sends X and Z to signed Pauli matrices (a Clifford gate): got True, expected True (tol 0)
+[PASS] S0c dense U p U^-1 against the tableau image with its sign, L = 3, 4, 5 (24 generators), max deviation: got 1.1102230246251565e-16, expected 0.0 (tol 1e-12)
+[PASS] S0d the tableau of one step is symplectic with Hermitian images, L = 3 to 12: got True, expected True (tol 0)
+
+S1. Pred-14(a): the matrix
+      recorded: sizes at which the matrix of p -> U p U^-1 equals M_SDKI: 128; sizes at which it is the inverse of M_SDKI: 0 (of 128)
+[PASS] S1a one of the two conjugations has the matrix [[u + 1/u, 1], [u + 1 + 1/u, 1]] at every size 3 to 130: got 128, expected 128 (tol 0)
+      recorded: L = 7, sites from 0, U p U^-1 without signs: Z3 -> Y3;  Y3 -> Y2 X3 Y4;  X3 -> Y2 Z3 Y4
+      recorded: L = 7, sites from 0, U^-1 p U without signs: Z3 -> Z2 X3 Z4;  Y3 -> Z3;  X3 -> Z2 Y3 Z4
+[PASS] S1b Eq. (34) of the paper (Z_s -> Y_s, Y_s -> Y_(s-1) X_s Y_(s+1), X_s -> Y_(s-1) Z_s Y_(s+1)) holds without signs for exactly one of the two conjugations, L = 7: got 1, expected 1 (tol 0)
+[PASS] S1c M_SDKI = s M_C s^-1 with s = [[1, 0], [1, 1]], sizes 3 to 130 (repeat of facts3j S1a): got 128, expected 128 (tol 0)
+
+S2. Pred-14(b): the recurrence period with the signs
+[PASS] S2a reference, dense unitary, L = 3 to 9: least n with U_f^n a multiple of the identity equals L(C): got [6, 6, 15, 12, 9, 12, 42], expected [6, 6, 15, 12, 9, 12, 42] (tol 0)
+[PASS] S2b exact, tableau with phases: U_f^L(C) is a multiple of the identity, so the period is L(C); number of sizes 3 to 130: got 128, expected 128 (tol 0)
+[PASS] S2c at the sizes 4, 8, ..., that are powers of two the period is 3L/2 (the bound of their Theorem 1 is 12 L): got [6, 12, 24, 48, 96, 192], expected [6, 12, 24, 48, 96, 192] (tol 0)
+      recorded: sizes 3 to 130 with period above 12 L: 94 of 128; the smallest are [15, 17, 19, 21, 23, 25, 27, 29]; largest period L(121) = 108086391056891901
+[PASS] S2d the sizes up to 16 with period above 12 L, and the period at L = 15 (the linear bound does not extend to all sizes): got ([15], 510), expected ([15], 510) (tol 0)
+
+SUMMARY: 11 PASS, 0 WARN, 0 FAIL   (95 s)

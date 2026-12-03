@@ -1,0 +1,16 @@
+single-site VK gate: X-> (0, 1, 0)  Z-> (1, 1, 3)
+tableau == dense conjugation (signs incl.): 66 ok, 0 bad
+chain dense periods N=2..8: [8, 12, 10, 48, 18, 24, 56]
+ring dense periods C=3..8: [6, 6, 15, 12, 9, 12]
+VK dense periods C=3..8: [6, 6, 15, 12, 9, 12]
+chain g=0 dense N=2..7: [6, 8, 10, 12, 14, 16]
+chain g=pi/2 dense N=2..7: [6, 8, 10, 12, 14, 16]
+chain nofield dense N=2..7: [8, 12, 16, 20, 24, 28]
+ring nofield dense C=3..8: [12, 4, 20, 6, 28, 8]
+N=4: U^10 = i*1 ? True
+N=4 char poly coeffs (rounded): [ 1.      +0.j        0.707107+0.707107j  0.      -0.j
+ -0.      +0.j        0.      +0.j        0.707107+0.707107j
+ -0.      +1.j       -0.      +0.j       -0.      +0.j
+ -0.      +0.j       -0.      -1.j        0.707107-0.707107j
+ -0.      +0.j       -0.      +0.j       -0.      -0.j
+  0.707107-0.707107j  1.      +0.j      ]
